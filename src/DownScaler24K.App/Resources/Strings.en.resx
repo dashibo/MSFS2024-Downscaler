@@ -1,0 +1,879 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Theme_Label" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Nav_Package" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Nav_Backups" xml:space="preserve">
+    <value>Backups</value>
+  </data>
+  <data name="Package_Pick" xml:space="preserve">
+    <value>Choose folder …</value>
+  </data>
+  <data name="Package_PickTitle" xml:space="preserve">
+    <value>Choose folder (one mod or a folder with many mods)</value>
+  </data>
+  <data name="Package_Other" xml:space="preserve">
+    <value>Other folder …</value>
+  </data>
+  <data name="Package_Rescan" xml:space="preserve">
+    <value>Read again</value>
+  </data>
+  <data name="Package_Drop" xml:space="preserve">
+    <value>or drag a folder here</value>
+  </data>
+  <data name="Package_Empty_Title" xml:space="preserve">
+    <value>No folder open yet</value>
+  </data>
+  <data name="Package_Empty_Text" xml:space="preserve">
+    <value>Choose a mod folder or a folder with many mods (e.g. Community or your add-on linker's library), or drag it here. All mods inside are found – also in subfolders and through links – and can be reduced in one go.</value>
+  </data>
+  <data name="Scan_Starting" xml:space="preserve">
+    <value>Reading folder …</value>
+  </data>
+  <data name="Scan_Progress" xml:space="preserve">
+    <value>Analysing … {0} of {1} textures read</value>
+  </data>
+  <data name="Scan_Cancelled" xml:space="preserve">
+    <value>Reading cancelled</value>
+  </data>
+  <data name="Scan_Failed" xml:space="preserve">
+    <value>The folder could not be read: {0}</value>
+  </data>
+  <data name="Scan_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Chip_Creator" xml:space="preserve">
+    <value>by {0}</value>
+  </data>
+  <data name="Chip_Linked" xml:space="preserve">
+    <value>linked</value>
+  </data>
+  <data name="Analysis_Title" xml:space="preserve">
+    <value>Analysis</value>
+  </data>
+  <data name="Analysis_Summary" xml:space="preserve">
+    <value>{0} textures · {1} · formats {2} · {3} with, {4} without mipmaps · {5} uncompressed · {6} exterior colour, {7} exterior normal/material, {8} cockpit</value>
+  </data>
+  <data name="Group_Pixels" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="Group_File" xml:space="preserve">
+    <value>{0} file · {1}</value>
+  </data>
+  <data name="Group_Files" xml:space="preserve">
+    <value>{0} files · {1}</value>
+  </data>
+  <data name="Group_AllMipmaps" xml:space="preserve">
+    <value>all with mipmaps</value>
+  </data>
+  <data name="Group_NoMipmaps" xml:space="preserve">
+    <value>no mipmaps</value>
+  </data>
+  <data name="Group_SomeMipmaps" xml:space="preserve">
+    <value>{0} with, {1} without mipmaps</value>
+  </data>
+  <data name="Msg_NoManifest_Title" xml:space="preserve">
+    <value>No manifest.json found.</value>
+  </data>
+  <data name="Msg_NoManifest_Text" xml:space="preserve">
+    <value>The chosen folder is probably not the main folder of a package. Choose the folder that contains manifest.json and layout.json.</value>
+  </data>
+  <data name="Msg_Nested_Title" xml:space="preserve">
+    <value>Nested package found.</value>
+  </data>
+  <data name="Msg_Nested_Text" xml:space="preserve">
+    <value>This subfolder contains another package with its own manifest.json: {0}. Probably a packaging mistake by the author.</value>
+  </data>
+  <data name="Msg_Unsupported_Title" xml:space="preserve">
+    <value>{0} textures cannot be processed.</value>
+  </data>
+  <data name="Msg_Unsupported_Text" xml:space="preserve">
+    <value>They stay unchanged. You see the reason in the list under “With problems”.</value>
+  </data>
+  <data name="Msg_NoMipmaps_Title" xml:space="preserve">
+    <value>{0} textures have no mipmaps.</value>
+  </data>
+  <data name="Msg_NoMipmaps_Text" xml:space="preserve">
+    <value>When reduced they are recalculated in the correct colour space and compressed again in the same format. A minimal loss of quality is possible. {0} textures can be reduced losslessly.</value>
+  </data>
+  <data name="Msg_AllMipmaps_Title" xml:space="preserve">
+    <value>All textures have mipmaps.</value>
+  </data>
+  <data name="Msg_AllMipmaps_Text" xml:space="preserve">
+    <value>Reducing is lossless, nothing is compressed again.</value>
+  </data>
+  <data name="Msg_Uncompressed_Title" xml:space="preserve">
+    <value>{0} uncompressed textures found.</value>
+  </data>
+  <data name="Msg_Uncompressed_Text" xml:space="preserve">
+    <value>They use many times the memory. With the option “Compress uncompressed textures” they are compressed to BC7 or BC5.</value>
+  </data>
+  <data name="Msg_Links_Title" xml:space="preserve">
+    <value>Linked folders inside the package skipped.</value>
+  </data>
+  <data name="Msg_Links_Text" xml:space="preserve">
+    <value>These folders are links and were not searched: {0}</value>
+  </data>
+  <data name="Filter_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Filter_WithoutMipmaps" xml:space="preserve">
+    <value>Without mipmaps</value>
+  </data>
+  <data name="Filter_Problems" xml:space="preserve">
+    <value>With problems</value>
+  </data>
+  <data name="List_Title" xml:space="preserve">
+    <value>Textures</value>
+  </data>
+  <data name="List_Summary" xml:space="preserve">
+    <value>{0} of {1} shown</value>
+  </data>
+  <data name="List_Search" xml:space="preserve">
+    <value>Search texture</value>
+  </data>
+  <data name="Col_Texture" xml:space="preserve">
+    <value>Texture</value>
+  </data>
+  <data name="Col_Resolution" xml:space="preserve">
+    <value>Resolution</value>
+  </data>
+  <data name="Col_Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Mipmaps_None" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="Note_ExtensionMismatch" xml:space="preserve">
+    <value>{0} content with a different file extension</value>
+  </data>
+  <data name="Category_ExteriorColor" xml:space="preserve">
+    <value>Exterior · colour</value>
+  </data>
+  <data name="Category_ExteriorNormalMaterial" xml:space="preserve">
+    <value>Exterior · normal/material</value>
+  </data>
+  <data name="Category_Cockpit" xml:space="preserve">
+    <value>Cockpit</value>
+  </data>
+  <data name="Role_Color" xml:space="preserve">
+    <value>Colour</value>
+  </data>
+  <data name="Role_Normal" xml:space="preserve">
+    <value>Normal map</value>
+  </data>
+  <data name="Role_Material" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="Role_Linear" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="Simulator_Unknown" xml:space="preserve">
+    <value>Simulator unknown</value>
+  </data>
+  <data name="Thumbs_Title" xml:space="preserve">
+    <value>Livery thumbnails</value>
+  </data>
+  <data name="Thumbs_Oversized" xml:space="preserve">
+    <value>{0} thumbnail(s) wider than {1} px. They are only shown in the selection menu but make it load slower. Reducing them follows in a later step.</value>
+  </data>
+  <data name="Thumbs_Fine" xml:space="preserve">
+    <value>All thumbnails have a usual size.</value>
+  </data>
+  <data name="Backups_Empty_Title" xml:space="preserve">
+    <value>No backups yet</value>
+  </data>
+  <data name="Backups_Empty_Text" xml:space="preserve">
+    <value>When you use “Replace directly with backup”, the app keeps the originals here. One click restores a package.</value>
+  </data>
+  <data name="Footer_Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="Target_Original" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="Convert_Title" xml:space="preserve">
+    <value>Reduce</value>
+  </data>
+  <data name="Convert_Hint" xml:space="preserve">
+    <value>Target size of the longer side per category. Textures are only made smaller, never larger; steps that would not reduce anything are greyed out.</value>
+  </data>
+  <data name="Convert_CategoryInfo" xml:space="preserve">
+    <value>{0} textures, largest {1}</value>
+  </data>
+  <data name="Convert_CategoryEmpty" xml:space="preserve">
+    <value>no textures</value>
+  </data>
+  <data name="Convert_OutputFolder" xml:space="preserve">
+    <value>Output folder (the original stays unchanged)</value>
+  </data>
+  <data name="Convert_OutputPick" xml:space="preserve">
+    <value>Choose output folder</value>
+  </data>
+  <data name="Convert_OutputResult" xml:space="preserve">
+    <value>Result: {0}</value>
+  </data>
+  <data name="Convert_NoteComplete" xml:space="preserve">
+    <value>To use it, copy the inner folder “{0}” into the Community folder and replace the original.</value>
+  </data>
+  <data name="Summary_Plan" xml:space="preserve">
+    <value>{0} of {1} textures will be reduced · textures {2} → {3} (−{4} %)</value>
+  </data>
+  <data name="Summary_PlanResample" xml:space="preserve">
+    <value> · {0} of them recalculated (not lossless)</value>
+  </data>
+  <data name="Method_Lossless" xml:space="preserve">
+    <value>Lossless</value>
+  </data>
+  <data name="Method_Resample" xml:space="preserve">
+    <value>Recalculated → {0}</value>
+  </data>
+  <data name="Method_AlreadySmall" xml:space="preserve">
+    <value>Already small enough</value>
+  </data>
+  <data name="Method_Original" xml:space="preserve">
+    <value>Rule: original</value>
+  </data>
+  <data name="Method_Unsupported" xml:space="preserve">
+    <value>Not readable</value>
+  </data>
+  <data name="Col_Method" xml:space="preserve">
+    <value>Method</value>
+  </data>
+  <data name="Run_Start" xml:space="preserve">
+    <value>Reduce</value>
+  </data>
+  <data name="Run_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Run_OpenOutput" xml:space="preserve">
+    <value>Open output folder</value>
+  </data>
+  <data name="Run_Progress" xml:space="preserve">
+    <value>Reducing … {0} of {1} files</value>
+  </data>
+  <data name="Run_Cancelled" xml:space="preserve">
+    <value>Reducing cancelled. Nothing was written.</value>
+  </data>
+  <data name="Run_Failed_Title" xml:space="preserve">
+    <value>Reducing failed.</value>
+  </data>
+  <data name="Run_Done_Title" xml:space="preserve">
+    <value>Done.</value>
+  </data>
+  <data name="Run_Done_Text" xml:space="preserve">
+    <value>{0} textures reduced losslessly, {1} recalculated, all checked. Textures {2} → {3}. The output is in {4}. Always activate only one version of the package in the Community folder.</value>
+  </data>
+  <data name="Run_DoneStatus" xml:space="preserve">
+    <value>Done: {0} textures reduced · {1} → {2}</value>
+  </data>
+  <data name="Dlg_Title" xml:space="preserve">
+    <value>DownScaler24K</value>
+  </data>
+  <data name="Dlg_Exists" xml:space="preserve">
+    <value>The output folder already exists:{0}{1}{0}{0}Replace it with the new result?</value>
+  </data>
+  <data name="Dlg_ExistsForeign" xml:space="preserve">
+    <value>The output folder already exists and was not created by DownScaler24K:{0}{1}{0}{0}It will not be overwritten. Choose another output folder.</value>
+  </data>
+  <data name="Dlg_InsideSource" xml:space="preserve">
+    <value>The output folder is inside the package. Choose a folder outside of it.</value>
+  </data>
+  <data name="Dlg_Community" xml:space="preserve">
+    <value>The output folder is inside a Community folder. The simulator can also find mods in subfolders and would then load the original and the copy at the same time.{0}{0}Save there anyway?</value>
+  </data>
+  <data name="Dlg_NoSpace" xml:space="preserve">
+    <value>There is not enough free space on the target drive. Needed: {0}, free: {1}.</value>
+  </data>
+  <data name="Filter_Changing" xml:space="preserve">
+    <value>Will be reduced</value>
+  </data>
+  <data name="Filter_Unchanged" xml:space="preserve">
+    <value>Unchanged</value>
+  </data>
+  <data name="List_MipCount" xml:space="preserve">
+    <value>{0} mipmaps</value>
+  </data>
+  <data name="List_NoMips" xml:space="preserve">
+    <value>without mipmaps</value>
+  </data>
+  <data name="Method_Compress" xml:space="preserve">
+    <value>Compressed → {0}</value>
+  </data>
+  <data name="Convert_Mipmaps" xml:space="preserve">
+    <value>Textures without mipmaps</value>
+  </data>
+  <data name="Mipmaps_Keep" xml:space="preserve">
+    <value>As original (without mipmaps)</value>
+  </data>
+  <data name="Mipmaps_Generate" xml:space="preserve">
+    <value>Generate mipmaps</value>
+  </data>
+  <data name="Convert_MipmapsHint" xml:space="preserve">
+    <value>Generated mipmaps make the file about 33 % larger but reduce shimmering at a distance.</value>
+  </data>
+  <data name="Convert_Compress" xml:space="preserve">
+    <value>Compress uncompressed textures</value>
+  </data>
+  <data name="Preset_Quality" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="Preset_Balanced" xml:space="preserve">
+    <value>Balanced</value>
+  </data>
+  <data name="Preset_SaveVram" xml:space="preserve">
+    <value>Save VRAM</value>
+  </data>
+  <data name="Preset_AiTraffic" xml:space="preserve">
+    <value>AI traffic</value>
+  </data>
+  <data name="Preset_Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Preset_Label" xml:space="preserve">
+    <value>Preset</value>
+  </data>
+  <data name="Preset_Save" xml:space="preserve">
+    <value>Save …</value>
+  </data>
+  <data name="Preset_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Preset_SaveTitle" xml:space="preserve">
+    <value>Save preset</value>
+  </data>
+  <data name="Preset_SavePrompt" xml:space="preserve">
+    <value>Name for the current setting of the three categories:</value>
+  </data>
+  <data name="Preset_NameTaken" xml:space="preserve">
+    <value>This name belongs to a built-in preset. Choose another name.</value>
+  </data>
+  <data name="Dlg_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Dlg_NameEmpty" xml:space="preserve">
+    <value>Enter a name.</value>
+  </data>
+  <data name="Rules_NoOverrides" xml:space="preserve">
+    <value>No settings of your own for single textures.</value>
+  </data>
+  <data name="Rules_Overrides" xml:space="preserve">
+    <value>{0} textures with their own setting.</value>
+  </data>
+  <data name="Rules_Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Rules_ContextHint" xml:space="preserve">
+    <value>Right-click in the list changes target or category of the marked textures. Mark several with Ctrl or Shift.</value>
+  </data>
+  <data name="Filter_Overridden" xml:space="preserve">
+    <value>Own settings</value>
+  </data>
+  <data name="Menu_TargetHeader" xml:space="preserve">
+    <value>Target for {0} marked textures</value>
+  </data>
+  <data name="Menu_UseRule" xml:space="preserve">
+    <value>Use the category rule</value>
+  </data>
+  <data name="Menu_Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Menu_CategoryAuto" xml:space="preserve">
+    <value>Detect automatically</value>
+  </data>
+  <data name="Chip_Own" xml:space="preserve">
+    <value>own</value>
+  </data>
+  <data name="Category_Changed" xml:space="preserve">
+    <value>{0} (changed)</value>
+  </data>
+  <data name="Mode_Label" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="Mode_Copy" xml:space="preserve">
+    <value>Copy – complete package</value>
+  </data>
+  <data name="Mode_Replace" xml:space="preserve">
+    <value>Replace directly with backup</value>
+  </data>
+  <data name="Replace_BackupFolder" xml:space="preserve">
+    <value>Backup folder for the originals</value>
+  </data>
+  <data name="Replace_Note" xml:space="preserve">
+    <value>Automatic: on the same drive as each mod – the originals are only moved, which is fast. Use “…” to choose a fixed folder. Under “Backups” you can restore everything.</value>
+  </data>
+  <data name="Sim_None" xml:space="preserve">
+    <value>✓ MSFS 2020 and MSFS 2024 are not running.</value>
+  </data>
+  <data name="Sim_Running" xml:space="preserve">
+    <value>✕ {0} is running. Replacing is only possible after closing it.</value>
+  </data>
+  <data name="Run_StartReplace" xml:space="preserve">
+    <value>Reduce and replace</value>
+  </data>
+  <data name="Dlg_SimRunning" xml:space="preserve">
+    <value>{0} is running. Close the simulator before files in the package are replaced or restored.</value>
+  </data>
+  <data name="Dlg_ConfirmReplace" xml:space="preserve">
+    <value>{0} textures will be replaced in the package. The originals are moved to:{1}{2}{1}{1}Continue?</value>
+  </data>
+  <data name="Dlg_AlreadyReduced" xml:space="preserve">
+    <value>This package has already been reduced (backup from {0}).{1}{1}A new run starts from the original: the originals are restored first, then the package is reduced again with the current rules. Continue?</value>
+  </data>
+  <data name="Dlg_ConfirmRestore" xml:space="preserve">
+    <value>The originals of “{0}” are brought back from the backup from {1}. The reduced files are deleted.{2}{2}Continue?</value>
+  </data>
+  <data name="Msg_Reduced_Title" xml:space="preserve">
+    <value>This package has already been reduced.</value>
+  </data>
+  <data name="Msg_Reduced_Text" xml:space="preserve">
+    <value>The originals are in the backup from {0} ({1}). A new run with “Replace directly” to a smaller size automatically starts from the original. For a larger size than now, click “Restore” first. A copy would start from the reduced files.</value>
+  </data>
+  <data name="Msg_Reduced_Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Chip_Reduced" xml:space="preserve">
+    <value>reduced · backup available</value>
+  </data>
+  <data name="Run_Replaced_Title" xml:space="preserve">
+    <value>Replaced.</value>
+  </data>
+  <data name="Run_Replaced_Text" xml:space="preserve">
+    <value>{0} textures replaced and checked, textures {1} → {2}. The originals are in {3}.</value>
+  </data>
+  <data name="Run_ReplacedStatus" xml:space="preserve">
+    <value>Replaced: {0} textures · {1} → {2}</value>
+  </data>
+  <data name="Restore_Running" xml:space="preserve">
+    <value>Restoring originals …</value>
+  </data>
+  <data name="Restore_Done_Title" xml:space="preserve">
+    <value>Restored.</value>
+  </data>
+  <data name="Restore_Done_Text" xml:space="preserve">
+    <value>{0} files brought back, the backup was removed.</value>
+  </data>
+  <data name="Restore_Partial_Text" xml:space="preserve">
+    <value>{0} files brought back. {1} files were changed since reducing (e.g. by an update) and were left alone; their originals stay in the backup.</value>
+  </data>
+  <data name="Restore_Failed_Title" xml:space="preserve">
+    <value>Restoring failed.</value>
+  </data>
+  <data name="Backups_Title" xml:space="preserve">
+    <value>Backups</value>
+  </data>
+  <data name="Backups_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Backups_Summary" xml:space="preserve">
+    <value>{0} backups · {1} of originals kept</value>
+  </data>
+  <data name="Backups_Created" xml:space="preserve">
+    <value>Created {0}</value>
+  </data>
+  <data name="Backups_Files" xml:space="preserve">
+    <value>{0} files · textures {1} → {2}</value>
+  </data>
+  <data name="Backups_Incomplete" xml:space="preserve">
+    <value>incomplete – restoring recommended</value>
+  </data>
+  <data name="Backups_Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Backups_OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Backups_Missing" xml:space="preserve">
+    <value>Package not found</value>
+  </data>
+  <data name="Preset_All" xml:space="preserve">
+    <value>All {0}</value>
+  </data>
+  <data name="Convert_NoUpscale" xml:space="preserve">
+    <value>Rule {0} would be larger – stays original (never enlarged)</value>
+  </data>
+  <data name="Convert_CategoryInfoOne" xml:space="preserve">
+    <value>{0} texture, largest {1}</value>
+  </data>
+  <data name="Col_Sim" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Col_Textures" xml:space="preserve">
+    <value>Textures</value>
+  </data>
+  <data name="Col_Before" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="Col_After" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="Col_Saved" xml:space="preserve">
+    <value>Savings</value>
+  </data>
+  <data name="Col_Hints" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Columns_Title" xml:space="preserve">
+    <value>Show columns</value>
+  </data>
+  <data name="Columns_Hint" xml:space="preserve">
+    <value>Right-click: show or hide more columns</value>
+  </data>
+  <data name="Format_2024" xml:space="preserve">
+    <value>2024 format</value>
+  </data>
+  <data name="Format_2020" xml:space="preserve">
+    <value>2020 format</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings_LangSystem" xml:space="preserve">
+    <value>Automatic (Windows language)</value>
+  </data>
+  <data name="Settings_LanguageHint" xml:space="preserve">
+    <value>Automatic: German on a German Windows, English otherwise.</value>
+  </data>
+  <data name="Settings_RestartNeeded" xml:space="preserve">
+    <value>Takes effect after restarting the app.</value>
+  </data>
+  <data name="Settings_Restart" xml:space="preserve">
+    <value>Restart now</value>
+  </data>
+  <data name="Settings_Backup" xml:space="preserve">
+    <value>Backup folder for “Replace directly”</value>
+  </data>
+  <data name="Settings_BackupAuto" xml:space="preserve">
+    <value>Automatic: on the same drive as the package (fast, never inside the Community folder)</value>
+  </data>
+  <data name="Settings_BackupFixed" xml:space="preserve">
+    <value>Fixed folder</value>
+  </data>
+  <data name="Settings_BackupPick" xml:space="preserve">
+    <value>Choose backup folder</value>
+  </data>
+  <data name="Settings_BackupHint" xml:space="preserve">
+    <value>If the fixed folder is on a different drive than the package, the originals are copied instead of moved. That takes longer.</value>
+  </data>
+  <data name="Settings_Columns" xml:space="preserve">
+    <value>Table columns</value>
+  </data>
+  <data name="Settings_ColumnsHint" xml:space="preserve">
+    <value>Right-click on a column header to show or hide additional columns.</value>
+  </data>
+  <data name="Settings_ResetColumns" xml:space="preserve">
+    <value>Reset columns</value>
+  </data>
+  <data name="Scan_ProgressMods" xml:space="preserve">
+    <value>{0} of {1} mods read · {2}</value>
+  </data>
+  <data name="Mods_Title" xml:space="preserve">
+    <value>Mods found</value>
+  </data>
+  <data name="Mods_Summary" xml:space="preserve">
+    <value>{0} mods · {1} textures · {2} mods get reduced · savings {3}</value>
+  </data>
+  <data name="Mods_Hint" xml:space="preserve">
+    <value>Only ticked mods are reduced; unticked ones stay unchanged and are hidden in the texture list. Clicking a mod shows only its textures in the list.</value>
+  </data>
+  <data name="Mods_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Mods_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Mods_Linked" xml:space="preserve">
+    <value>linked → {0}</value>
+  </data>
+  <data name="Mods_HintNoMips" xml:space="preserve">
+    <value>{0} without mipmaps</value>
+  </data>
+  <data name="Mods_HintUncompressed" xml:space="preserve">
+    <value>{0} uncompressed</value>
+  </data>
+  <data name="Mods_HintUnsupported" xml:space="preserve">
+    <value>{0} not readable</value>
+  </data>
+  <data name="Mods_HintNested" xml:space="preserve">
+    <value>nested package</value>
+  </data>
+  <data name="Mods_HintThumbs" xml:space="preserve">
+    <value>thumbnail oversized</value>
+  </data>
+  <data name="Col_Mod" xml:space="preserve">
+    <value>Mod</value>
+  </data>
+  <data name="List_AllMods" xml:space="preserve">
+    <value>All mods</value>
+  </data>
+  <data name="Chip_Mods" xml:space="preserve">
+    <value>{0} mods</value>
+  </data>
+  <data name="Chip_LinkedMods" xml:space="preserve">
+    <value>{0} linked</value>
+  </data>
+  <data name="Chip_ReducedMods" xml:space="preserve">
+    <value>{0} already reduced</value>
+  </data>
+  <data name="Summary_Mods" xml:space="preserve">
+    <value>{0} of {1} mods selected · </value>
+  </data>
+  <data name="Run_StartMods" xml:space="preserve">
+    <value>Reduce {0} mods</value>
+  </data>
+  <data name="Run_StartReplaceMods" xml:space="preserve">
+    <value>Reduce and replace {0} mods</value>
+  </data>
+  <data name="Run_ProgressMod" xml:space="preserve">
+    <value>Mod {0} of {1}: {2} · {3} of {4} files</value>
+  </data>
+  <data name="Run_ReplacedMods_Text" xml:space="preserve">
+    <value>{0} mods replaced and checked ({1} textures), textures {2} → {3}. The originals are in {4}.</value>
+  </data>
+  <data name="Run_ReplacedSkipped" xml:space="preserve">
+    <value>Skipped (already reduced): {0}.</value>
+  </data>
+  <data name="Run_ReplacedFailed" xml:space="preserve">
+    <value>Failed: {0}.</value>
+  </data>
+  <data name="Run_CancelledMods" xml:space="preserve">
+    <value>Cancelled – mods already replaced keep their backup and can be restored under “Backups”.</value>
+  </data>
+  <data name="Dlg_ConfirmReplaceMods" xml:space="preserve">
+    <value>{0} mods will be reduced directly ({1} textures). The originals are moved to:{2}{3}{4}{2}{2}Continue?</value>
+  </data>
+  <data name="Dlg_SkipReduced" xml:space="preserve">
+    <value>{0} mods have already been reduced and are skipped. Restore them first if they should be reduced with the new rules.</value>
+  </data>
+  <data name="Dlg_NothingToReplace" xml:space="preserve">
+    <value>All selected mods have already been reduced. Restore them first (“Restore all” or under “Backups”).</value>
+  </data>
+  <data name="Dlg_ConfirmRestoreMods" xml:space="preserve">
+    <value>The originals of {0} mods are brought back from their backups. The reduced files are deleted.{1}{1}Continue?</value>
+  </data>
+  <data name="Restore_RunningMod" xml:space="preserve">
+    <value>Restoring originals … mod {0} of {1}: {2}</value>
+  </data>
+  <data name="Restore_DoneMods_Text" xml:space="preserve">
+    <value>{0} mods restored.</value>
+  </data>
+  <data name="Restore_PartialMods" xml:space="preserve">
+    <value>In {0} mods files were changed since reducing; their originals stay in the backup.</value>
+  </data>
+  <data name="Msg_ReducedMods_Title" xml:space="preserve">
+    <value>{0} mods have already been reduced.</value>
+  </data>
+  <data name="Msg_ReducedMods_Text" xml:space="preserve">
+    <value>Their originals are in the backup. Replacing directly skips them; a copy would start from the reduced files.</value>
+  </data>
+  <data name="Msg_Reduced_RestoreAll" xml:space="preserve">
+    <value>Restore all</value>
+  </data>
+  <data name="Convert_NoteMods" xml:space="preserve">
+    <value>Same subfolders as in the chosen folder. Keep only one version of a mod active in the simulator.</value>
+  </data>
+  <data name="Convert_OutputResultMods" xml:space="preserve">
+    <value>Result: all mods in this folder, e.g. {0}</value>
+  </data>
+  <data name="Dlg_ExistsMods" xml:space="preserve">
+    <value>{0} mods are already in the output folder.{1}{1}Replace them with the new result? Other mods there stay unchanged.</value>
+  </data>
+  <data name="Run_DoneModsText" xml:space="preserve">
+    <value>{0} mods written and checked: {1} textures reduced losslessly, {2} recalculated. Textures {3} → {4}. The mods are in {5} under their original names. Keep only one version of a mod active in the simulator.</value>
+  </data>
+  <data name="Run_CancelledCopy" xml:space="preserve">
+    <value>Cancelled – mods already finished keep their copy, the interrupted one was discarded.</value>
+  </data>
+  <data name="Progress_Overall" xml:space="preserve">
+    <value>Overall: {0} %</value>
+  </data>
+  <data name="Progress_Current" xml:space="preserve">
+    <value>{0}: {1} %</value>
+  </data>
+  <data name="Progress_File" xml:space="preserve">
+    <value>File: {0}</value>
+  </data>
+  <data name="Output_BlockedTitle" xml:space="preserve">
+    <value>An output folder already exists.</value>
+  </data>
+  <data name="Output_Blocked" xml:space="preserve">
+    <value>“{0}” already exists. Move or delete this folder first – as long as it is there, you cannot continue.</value>
+  </data>
+  <data name="Msg_NoTextures_Title" xml:space="preserve">
+    <value>{0} mods without textures hidden.</value>
+  </data>
+  <data name="Msg_NoTextures_Text" xml:space="preserve">
+    <value>There is nothing to reduce in them: {0}.</value>
+  </data>
+  <data name="Settings_Reports" xml:space="preserve">
+    <value>Troubleshooting</value>
+  </data>
+  <data name="Settings_ReportsOption" xml:space="preserve">
+    <value>Save a text report after every run</value>
+  </data>
+  <data name="Settings_ReportsHint" xml:space="preserve">
+    <value>Only needed for troubleshooting. The report is then saved in the output folder (or in the backup when replacing directly).</value>
+  </data>
+  <data name="Result_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Replace_BackupAuto" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Replace_BackupFixedNote" xml:space="preserve">
+    <value>Fixed backup folder – saved in the settings and used for every run. If it is on another drive than a mod, that mod's originals are copied instead of moved (takes longer). Under “Backups” you can restore everything.</value>
+  </data>
+  <data name="Dlg_BackupInside" xml:space="preserve">
+    <value>The backup folder must not be inside the chosen folder or a mod – the backups would otherwise be read as mods. Choose a folder outside.</value>
+  </data>
+  <data name="Backups_DeleteAll" xml:space="preserve">
+    <value>Delete all backups</value>
+  </data>
+  <data name="Backups_DeleteAllHint" xml:space="preserve">
+    <value>Deletes all backups found for good. Afterwards no mod can be restored any more.</value>
+  </data>
+  <data name="Dlg_DeleteAllBackups" xml:space="preserve">
+    <value>Warning: {0} backups ({1} of original textures) will be deleted for good.{2}{2}The mods keep their reduced textures but can NOT be set back to the original afterwards. This cannot be undone.{2}{2}Really delete all backups?</value>
+  </data>
+  <data name="Dlg_DeleteIncomplete" xml:space="preserve">
+    <value>{0} of them are incomplete (replacing was interrupted). Those mods may be only partly reduced and can then no longer be repaired.</value>
+  </data>
+  <data name="Dlg_DeleteFailed" xml:space="preserve">
+    <value>These backups could not be deleted:{0}{1}</value>
+  </data>
+  <data name="Format_Packed" xml:space="preserve">
+    <value>packed</value>
+  </data>
+  <data name="Method_PackedNoLevel" xml:space="preserve">
+    <value>Packed – kept</value>
+  </data>
+  <data name="Method_Empty" xml:space="preserve">
+    <value>Empty – kept</value>
+  </data>
+  <data name="Msg_Empty_Title" xml:space="preserve">
+    <value>{0} empty texture files (0 bytes).</value>
+  </data>
+  <data name="Msg_Empty_Text" xml:space="preserve">
+    <value>They are like that in the original. There is nothing to reduce; they are taken over unchanged.</value>
+  </data>
+  <data name="Msg_Packed_Title" xml:space="preserve">
+    <value>{0} textures are packed (MSFS 2024 format with packed mip levels).</value>
+  </data>
+  <data name="Msg_Packed_Text" xml:space="preserve">
+    <value>They are reduced losslessly by taking over the smaller stored levels 1:1. Recalculating or creating mipmaps is not possible for them – without a fitting level they stay unchanged.</value>
+  </data>
+  <data name="Convert_CompressHint" xml:space="preserve">
+    <value>{0} uncompressed textures found. Compressing takes long (warning when switched on).</value>
+  </data>
+  <data name="Convert_CompressNone" xml:space="preserve">
+    <value>No uncompressed textures found – nothing to compress.</value>
+  </data>
+  <data name="Dlg_CompressWarning" xml:space="preserve">
+    <value>Warning: compressing takes a long time.{2}{2}{0} uncompressed textures are recalculated and compressed to BC (not lossless). Estimated time: {1} – depending on the processor it can be much longer.{2}{2}Do you really want to switch this on?</value>
+  </data>
+  <data name="Time_Minutes" xml:space="preserve">
+    <value>about {0} min</value>
+  </data>
+  <data name="Time_UnderMinute" xml:space="preserve">
+    <value>under 1 min</value>
+  </data>
+  <data name="Time_Remaining" xml:space="preserve">
+    <value>Time left: {0}</value>
+  </data>
+  <data name="Time_Estimating" xml:space="preserve">
+    <value>Estimating time left …</value>
+  </data>
+  <data name="Missing_Title" xml:space="preserve">
+    <value>Please set first (marked with a red *):</value>
+  </data>
+  <data name="Missing_Tooltip" xml:space="preserve">
+    <value>Still has to be set</value>
+  </data>
+  <data name="Missing_Preset" xml:space="preserve">
+    <value>Choose a preset – or a target size for every category</value>
+  </data>
+  <data name="Missing_Mods" xml:space="preserve">
+    <value>Tick at least one mod</value>
+  </data>
+  <data name="Missing_Output" xml:space="preserve">
+    <value>Output folder: {0}</value>
+  </data>
+  <data name="Run_CompressChecked" xml:space="preserve">
+    <value>Checked afterwards: {0} compressed textures really are in BC format and smaller than before.</value>
+  </data>
+  <data name="Run_CompressFailed" xml:space="preserve">
+    <value>Compression check: {0} textures are NOT compressed correctly: {1}</value>
+  </data>
+  <data name="Dlg_UnexpectedError" xml:space="preserve">
+    <value>Unexpected error – the action was stopped.{0}{0}{1}</value>
+  </data>
+  <data name="Dlg_BusyRunning" xml:space="preserve">
+    <value>Reducing or restoring is running right now. Wait until it has finished.</value>
+  </data>
+  <data name="Scan_FailedTitle" xml:space="preserve">
+    <value>Reading the folder failed.</value>
+  </data>
+  <data name="Run_RereadNeeded" xml:space="preserve">
+    <value>The folder could not be read again afterwards – the view still shows the state before the run. Please click “Read again”.</value>
+  </data>
+  <data name="Window_Minimize" xml:space="preserve">
+    <value>Minimize</value>
+  </data>
+  <data name="Window_Maximize" xml:space="preserve">
+    <value>Maximize</value>
+  </data>
+  <data name="Window_Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Window_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Mode_CopyAddOn" xml:space="preserve">
+    <value>Copy – as add-on mod</value>
+  </data>
+  <data name="Convert_NoteAddOn" xml:space="preserve">
+    <value>Add-on mod “{0}” with only the reduced textures including their .json/.FLAGS, its own manifest.json and layout.json. Put it into the Community folder (or Addon Linker) next to the original – the original stays unchanged and active. Create it again after an update of the original.</value>
+  </data>
+  <data name="Convert_NoteModsAddOn" xml:space="preserve">
+    <value>One add-on mod “zzz-downscaler24k-&lt;name&gt;” per mod with only the reduced textures including their .json/.FLAGS, its own manifest.json and layout.json. Put them next to the originals – the originals stay unchanged and active. Create them again after an update of an original.</value>
+  </data>
+  <data name="Run_Done_TextAddOn" xml:space="preserve">
+    <value>{0} textures reduced losslessly, {1} recalculated, all checked. Textures {2} → {3}. The add-on mod is in {4}. Put it next to the original into the Community folder (or Addon Linker); the original stays active.</value>
+  </data>
+  <data name="Run_DoneModsTextAddOn" xml:space="preserve">
+    <value>{0} add-on mods written and checked: {1} textures reduced losslessly, {2} recalculated. Textures {3} → {4}. They are in {5}. Put them next to the originals; the originals stay active.</value>
+  </data>
+  <data name="Run_CancelledPartial" xml:space="preserve">
+    <value>Reducing cancelled.</value>
+  </data>
+  <data name="Output_BlockedForeign" xml:space="preserve">
+    <value>“{0}” already contains files that were not made by DownScaler24K. Choose another (empty) output folder – this one is not touched.</value>
+  </data>
+</root>

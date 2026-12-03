@@ -1,0 +1,16 @@
+<Window x:Class="DownScaler24K.App.Views.NameDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:DownScaler24K.App.Resources"
+        Width="420" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <StackPanel Margin="20">
+        <TextBlock x:Name="Prompt" TextWrapping="Wrap" Margin="0,0,0,8" />
+        <TextBox x:Name="Input" />
+        <TextBlock x:Name="Error" Foreground="{DynamicResource SystemFillColorCriticalBrush}" Margin="0,6,0,0" Visibility="Collapsed"
+                   Text="{x:Static res:Strings.Dlg_NameEmpty}" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="{x:Static res:Strings.Dlg_Save}" IsDefault="True" Click="OnOk" Style="{DynamicResource AccentButtonStyle}" MinWidth="100" Margin="0,0,8,0" />
+            <Button Content="{x:Static res:Strings.Run_Cancel}" IsCancel="True" MinWidth="100" />
+        </StackPanel>
+    </StackPanel>
+</Window>

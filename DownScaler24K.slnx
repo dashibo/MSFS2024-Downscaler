@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DownScaler24K.App/DownScaler24K.App.csproj" />
+    <Project Path="src/DownScaler24K.Core/DownScaler24K.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DownScaler24K.Core.Tests/DownScaler24K.Core.Tests.csproj" />
+  </Folder>
+</Solution>
