@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+publish/
+
+# Example add-on packages are large third-party content and stay local.
+Beispiele/
+
+# Built releases are published under GitHub Releases, not in the repository.
+release/

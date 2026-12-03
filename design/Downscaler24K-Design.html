@@ -1,0 +1,446 @@
+<title>DownScaler24K Design</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Windows-11 app window (WPF Fluent, ThemeMode=System) with nav rail: Bibliothek / Paket / Backups; footer action bar */
+:root{
+  --bg:#f3f3f3;--layer:#f9f9f9;--card:#ffffff;--card2:#fbfbfb;--stroke:#e5e5e5;--stroke2:#d1d1d1;
+  --fg:#1b1b1b;--fg2:#5d5d5d;--fg3:#8a8a8a;--accent:#005fb8;--accent-h:#196ebf;--on-accent:#ffffff;--sel:#e6eef8;--gold:#a87900;
+  --ok:#0f7b0f;--ok-bg:#dff6dd;--warn:#8a5300;--warn-bg:#fff4ce;--err:#c42b1c;--err-bg:#fde7e9;--neu:#5d5d5d;--neu-bg:#ededed;--page:#e8e9ec;
+  --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;--font-d:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--mono:"Cascadia Mono",Consolas,ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#202020;--layer:#272727;--card:#2b2b2b;--card2:#2f2f2f;--stroke:#3a3a3a;--stroke2:#474747;
+  --fg:#ffffff;--fg2:#c8c8c8;--fg3:#9a9a9a;--accent:#60cdff;--accent-h:#5ab9e6;--on-accent:#000000;--sel:#2f3c46;--gold:#f5c542;
+  --ok:#6ccb5f;--ok-bg:#2a3a26;--warn:#fce100;--warn-bg:#433519;--err:#ff99a4;--err-bg:#442726;--neu:#c8c8c8;--neu-bg:#363636;--page:#161616;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#202020;--layer:#272727;--card:#2b2b2b;--card2:#2f2f2f;--stroke:#3a3a3a;--stroke2:#474747;
+  --fg:#ffffff;--fg2:#c8c8c8;--fg3:#9a9a9a;--accent:#60cdff;--accent-h:#5ab9e6;--on-accent:#000000;--sel:#2f3c46;--gold:#f5c542;
+  --ok:#6ccb5f;--ok-bg:#2a3a26;--warn:#fce100;--warn-bg:#433519;--err:#ff99a4;--err-bg:#442726;--neu:#c8c8c8;--neu-bg:#363636;--page:#161616;color-scheme:dark}
+body{background:var(--page);color:var(--fg);font-family:var(--font);font-size:14px;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand .s{color:var(--accent)}.brand .k{color:var(--gold);font-weight:700}
+.top{max-width:1320px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top h1{font-family:var(--font-d);font-size:20px;font-weight:600;margin:0}
+.top p{margin:2px 0 0;color:var(--fg2);font-size:13px}
+.win{position:relative;max-width:1320px;margin:0 auto;background:var(--bg);border:1px solid var(--stroke2);border-radius:8px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.18)}
+.tb{height:40px;display:flex;align-items:center;gap:10px;padding-left:14px;font-size:13px}
+.tb .sp{flex:1}
+.cap{display:flex;height:100%}.cap span{width:46px;display:grid;place-items:center;color:var(--fg2)}
+.cap span:hover{background:var(--stroke)}.cap span:last-child:hover{background:#c42b1c;color:#fff}
+.body{display:grid;grid-template-columns:184px minmax(0,1fr)}
+.nav{display:flex;flex-direction:column;gap:2px;padding:6px}
+.nav button{border:none;background:transparent;justify-content:flex-start;padding:8px 10px;color:var(--fg);position:relative;font-size:14px}
+.nav button:hover{background:var(--stroke)}
+.nav button.on{background:var(--card)}.nav button.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--accent)}
+.nav .badge{margin-left:auto;font-size:11px;background:var(--accent);color:var(--on-accent);border-radius:8px;padding:0 6px}
+.main{padding:4px 16px 0 6px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.main section{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{background:var(--card);border:1px solid var(--stroke);border-radius:8px;min-width:0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 16px}
+.h2{font-family:var(--font-d);font-size:15px;font-weight:600}
+.lbl{font-size:12px;color:var(--fg2);margin-bottom:5px}
+.hint{font-size:11.5px;color:var(--fg3);margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:4px;background:var(--neu-bg);color:var(--neu);white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.warn{background:var(--warn-bg);color:var(--warn)}.chip.acc{background:var(--sel);color:var(--accent)}.chip.err{background:var(--err-bg);color:var(--err)}
+button{font:inherit;font-size:13px;color:var(--fg);background:var(--card2);border:1px solid var(--stroke2);border-radius:4px;padding:5px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+button:hover{background:var(--layer)}button:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+button.pri{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:600}button.pri:hover{background:var(--accent-h)}
+button.lnk{border:none;background:none;color:var(--accent);padding:2px 4px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--layer);border:1px solid var(--stroke);border-radius:5px;padding:2px;gap:2px}
+.seg button{border:none;background:transparent;padding:4px 12px;border-radius:4px;color:var(--fg2)}
+.seg button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.seg.sm button{padding:3px 9px;font-size:12px}
+.tg{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;user-select:none}
+.tg i{width:40px;height:20px;border-radius:10px;border:1px solid var(--fg2);position:relative;flex:none}
+.tg i::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--fg2);top:3px;left:4px;transition:left .15s}
+.tg.on i{background:var(--accent);border-color:var(--accent)}.tg.on i::after{left:22px;background:var(--on-accent)}
+.field{font-family:var(--mono);font-size:12px;background:var(--card2);border:1px solid var(--stroke2);border-bottom:2px solid var(--fg3);border-radius:4px;padding:6px 10px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:6px;font-size:13px;border:1px solid var(--stroke)}
+.ib.warn{background:var(--warn-bg)}.ib.ok{background:var(--ok-bg)}.ib.err{background:var(--err-bg)}.ib.info{background:var(--sel)}
+.ib b{font-weight:600}.ib svg{flex:none;margin-top:1px}
+.ana{padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.anh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.ang{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.ang>div{background:var(--layer);border:1px solid var(--stroke);border-radius:6px;padding:8px 10px;min-width:0}
+.ang .res{font-family:var(--font-d);font-size:18px;font-weight:600}
+.ang .res small{font-family:var(--font);font-size:12px;font-weight:400;color:var(--fg2);margin-left:6px}
+.ang .d{font-size:12px;color:var(--fg2);margin-top:2px}
+.ang .na{opacity:.55}
+.scan{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--fg2);flex-wrap:wrap}
+.rules{display:grid;grid-template-columns:minmax(150px,auto) minmax(0,1fr);gap:8px 16px;align-items:center}
+.rules .rl b{display:block;font-weight:600;font-size:13px}.rules .rl span{font-size:12px;color:var(--fg2)}
+.tree{font-family:var(--mono);font-size:12px;line-height:1.65;background:var(--layer);border:1px solid var(--stroke);border-radius:6px;padding:8px 12px;overflow-x:auto;white-space:pre;color:var(--fg2)}
+.tree b{color:var(--fg);font-weight:600}.tree em{font-style:normal;color:var(--accent)}
+.split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px}
+.lh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--stroke)}
+.search{flex:1;min-width:140px;font-size:13px;color:var(--fg3);background:var(--card2);border:1px solid var(--stroke2);border-radius:4px;padding:5px 10px}
+.tw{overflow:auto;max-height:440px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--card);text-align:left;font-weight:600;color:var(--fg2);font-size:12px;padding:7px 8px;border-bottom:1px solid var(--stroke);white-space:nowrap;z-index:1}
+td{padding:6px 8px;border-bottom:1px solid var(--stroke);white-space:nowrap;vertical-align:top}
+tr.r{cursor:pointer}tr.r:hover td{background:var(--layer)}
+tr.sel td{background:var(--sel)}tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+tr.dim td{color:var(--fg3)}
+.nm{max-width:250px;overflow:hidden;text-overflow:ellipsis}.sub{display:block;font-size:11px;color:var(--fg3);overflow:hidden;text-overflow:ellipsis}
+.cb{width:16px;height:16px;border-radius:3px;border:1px solid var(--fg2);display:inline-grid;place-items:center;margin-top:1px}
+.cb.on{background:var(--accent);border-color:var(--accent)}.cb.on::after{content:"";width:8px;height:4px;border:solid var(--on-accent);border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.bar{height:6px;border-radius:3px;background:var(--stroke);min-width:80px;margin-top:5px}.bar div{height:6px;border-radius:3px;background:var(--accent)}
+.pv{display:flex;flex-direction:column;gap:10px;padding:12px;min-width:0}
+.pvh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pvh .t{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stage{position:relative;aspect-ratio:1/1;max-width:100%;border-radius:6px;overflow:hidden;border:1px solid var(--stroke);touch-action:none}
+.stage canvas{width:100%;height:100%;display:block;cursor:ew-resize}
+.tag{position:absolute;top:8px;font-size:11px;padding:2px 8px;border-radius:4px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.knob{position:absolute;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);display:grid;place-items:center;pointer-events:none;color:#333}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.kv div{background:var(--layer);border-radius:4px;padding:6px 9px;min-width:0}
+.kv small{display:block;font-size:11px;color:var(--fg2)}.kv span{font-size:13px}
+.ft{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 16px;margin-top:10px;background:var(--layer);border-top:1px solid var(--stroke)}
+.ft .s{font-size:13px;color:var(--fg2)}.ft .s b{color:var(--fg);font-weight:600}
+.pb{flex:1;min-width:120px;height:4px;border-radius:2px;background:var(--stroke)}.pb div{height:4px;border-radius:2px;background:var(--accent);width:0}
+.menu{position:absolute;z-index:20;background:var(--card);border:1px solid var(--stroke2);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:4px;min-width:200px;font-size:13px}
+.menu .mh{padding:6px 10px 4px;font-size:11px;color:var(--fg2)}
+.menu button{display:flex;width:100%;border:none;background:transparent;padding:6px 10px;justify-content:space-between}
+.menu button:hover:not(:disabled){background:var(--layer)}.menu button:disabled{color:var(--fg3);cursor:not-allowed}
+.menu hr{border:none;border-top:1px solid var(--stroke);margin:4px 0}
+.src{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.src>div{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 10px;border:1px solid var(--stroke);border-radius:6px;background:var(--layer)}
+.src .p{font-family:var(--mono);font-size:12px;color:var(--fg2);flex:1;min-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{padding:36px 20px;text-align:center;color:var(--fg2);font-size:13px}
+.empty b{display:block;color:var(--fg);font-size:15px;font-family:var(--font-d);margin-bottom:4px}
+.icons{max-width:1320px;margin:18px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
+.ic-info{background:var(--bg);border:1px solid var(--stroke);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--fg2)}
+.ic-info b{display:block;color:var(--fg);font-weight:600;margin-bottom:3px}
+.ic-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.ic-tile{border-radius:8px;padding:16px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px;border:1px solid var(--stroke)}
+.ic-tile small{flex-basis:100%;font-size:12px}
+.ic-tile.light{background:#f3f3f3;color:#5d5d5d}.ic-tile.dark{background:#202020;color:#c8c8c8}
+.notes{max-width:1320px;margin:12px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;font-size:13px;color:var(--fg2)}
+.notes div{background:var(--bg);border:1px solid var(--stroke);border-radius:8px;padding:12px 14px}
+.notes b{color:var(--fg);display:block;margin-bottom:3px;font-weight:600}
+@media (max-width:900px){.body{grid-template-columns:minmax(0,1fr)}.nav{flex-direction:row;overflow-x:auto}.nav button.on::before{left:10px;right:10px;top:auto;bottom:2px;width:auto;height:3px}.main{padding:4px 12px 0}.split{grid-template-columns:minmax(0,1fr)}.tb .by{display:none}.icons{grid-template-columns:minmax(0,1fr)}.rules{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.tg i::after{transition:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ico" viewBox="0 0 256 256"><rect x="8" y="8" width="240" height="240" rx="54" fill="#0C2F52"/><rect x="40" y="40" width="176" height="176" rx="14" fill="#1767B8"/><rect x="40" y="128" width="88" height="88" rx="10" fill="#2F8EEA"/><rect x="40" y="172" width="44" height="44" rx="7" fill="#7CC6FF"/><rect x="40" y="194" width="22" height="22" rx="4" fill="#FFFFFF"/><g transform="translate(164 92) rotate(225) scale(0.96) translate(-50 -50)" fill="#FFFFFF"><path d="M50 4C54 4 56.5 9 56.5 16V38L93 59V67L56.5 56V78L69 87V93L50 88L31 93V87L43.5 78V56L7 67V59L43.5 38V16C43.5 9 46 4 50 4Z"/></g></symbol></svg>
+
+<div class="top">
+  <div><h1 class="brand">Down<span class="s">Scaler</span><span class="k">24K</span> · Design-Vorschau</h1><p>WPF-Fluent-Stil von Windows 11. Alles ist klickbar. Die zehn Pakete und ihre Texturdaten stammen aus deinem Ordner „Beispiele“.</p></div>
+  <label class="tg" id="tgSim"><i></i>Demo: Simulator läuft</label>
+</div>
+
+<div class="win" id="win">
+  <div class="tb">
+    <svg width="18" height="18" aria-hidden="true"><use href="#ico"/></svg>
+    <span class="brand">Down<span class="s">Scaler</span><span class="k">24K</span><span class="by" style="color:var(--fg2)"> - by kobiwaldi v1.0</span></span>
+    <span class="sp"></span>
+    <span style="color:var(--fg2);font-size:12px">Design</span>
+    <div class="seg sm" id="thSeg"><button class="on" data-t="system">System</button><button data-t="light">Hell</button><button data-t="dark">Dunkel</button></div>
+    <div class="cap" aria-hidden="true"><span>&#x2013;</span><span>&#x25A1;</span><span>&#x2715;</span></div>
+  </div>
+  <div class="body">
+    <nav class="nav" id="nav">
+      <button data-v="lib"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5h3v11H2zM6.5 2.5h3v11h-3zM11 3.2l2.6-.7 2 10.7-2.6.6z" fill="none" stroke="currentColor"/></svg>Bibliothek</button>
+      <button data-v="pkg"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 4.5v7L8 14.5 2 11.5v-7zM2 4.5l6 3 6-3M8 7.5v7" fill="none" stroke="currentColor"/></svg>Paket</button>
+      <button data-v="bak"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5v2.5H5M8 5v3.2l2.2 1.4" fill="none" stroke="currentColor"/></svg>Backups<span class="badge" id="bakN" hidden></span></button>
+    </nav>
+    <div class="main">
+      <section id="vLib">
+        <div class="card row" style="align-items:flex-start">
+          <div style="flex:1;min-width:240px"><div class="h2">Quellen</div>
+            <div class="src" id="srcList"></div>
+            <div class="hint">Verknüpfte Pakete (z. B. von einem Addon-Linker) erkennt die App und zählt sie nur einmal.</div></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><button>Ordner hinzufügen</button><button id="rescan">Neu scannen</button></div>
+        </div>
+        <div class="card">
+          <div class="lh"><span class="h2">Pakete nach Einsparung</span><span style="font-size:12px;color:var(--fg2)" id="libRules"></span><div class="search">Paket suchen</div></div>
+          <div class="tw" style="max-height:520px"><table><thead><tr><th>Paket</th><th>Sim</th><th>Ort</th><th style="text-align:right">Texturen</th><th style="text-align:right">Vorher</th><th style="text-align:right">Nachher</th><th style="min-width:130px">Einsparung</th><th>Hinweise</th></tr></thead><tbody id="libBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="vPkg" hidden>
+        <div class="card row">
+          <button class="lnk" id="backLib">← Bibliothek</button>
+          <div style="flex:1;min-width:220px">
+            <div class="h2" id="pkgTitle"></div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--fg2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="pkgPath"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px" id="pkgChips"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><button id="pickBtn">Paket wählen …</button><span style="font-size:11px;color:var(--fg3)">oder Ordner hierher ziehen</span></div>
+        </div>
+        <div class="card ana" id="ana"></div>
+        <div class="card ana">
+          <div class="anh"><span class="h2">Regeln</span>
+            <div class="seg sm" id="preSeg"><button data-p="q">Qualität</button><button data-p="b" class="on">Ausgewogen</button><button data-p="v">VRAM sparen</button><button data-p="k">KI-Verkehr</button><button data-p="c">Benutzerdefiniert</button></div></div>
+          <div class="rules" id="rules"></div>
+          <div class="hint">Die Kategorie schlägt die App aus Ordner, Dateiname und .json vor. Du kannst jede Kategorie frei einstellen, z. B. das Cockpit trotzdem verkleinern. Einzelne Texturen änderst du per Rechtsklick in der Liste.</div>
+        </div>
+        <div class="card row" style="align-items:flex-start">
+          <div id="mipBox"><div class="lbl">Texturen ohne Mipmaps</div><div class="seg sm" id="mipSeg"><button class="on" data-m="keep">Wie Original</button><button data-m="gen">Mipmaps erzeugen</button></div><div class="hint" id="mipHint"></div></div>
+          <div><div class="lbl">Unkomprimierte Texturen</div><label class="tg on" id="tgComp"><i></i>Komprimieren</label><div class="hint" id="compHint"></div></div>
+          <div><div class="lbl">Ausführung</div><div class="seg sm" id="modeSeg"><button class="on" data-m="copy">Kopie erzeugen</button><button data-m="replace">Direkt ersetzen mit Backup</button></div></div>
+          <div id="outBox"><div class="lbl">Ausgabe-Inhalt</div><div class="seg sm" id="outSeg"><button class="on" data-o="full">Komplettes Paket</button><button data-o="diff">Nur geänderte Dateien</button></div></div>
+        </div>
+        <div class="card row" style="align-items:flex-start">
+          <div style="flex:1;min-width:260px"><div class="lbl" id="outLbl"></div>
+            <div style="display:flex;gap:6px"><div class="field" style="flex:1" id="outPath"></div><button aria-label="Ordner ändern">…</button></div>
+            <div style="font-size:12px;color:var(--fg2);margin-top:6px" id="outNote"></div></div>
+          <div style="flex:1.3;min-width:0;flex-basis:320px"><div class="lbl" id="treeLbl"></div><div class="tree" id="tree"></div></div>
+        </div>
+        <div id="ib" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div class="split">
+          <div class="card" style="display:flex;flex-direction:column;min-width:0">
+            <div class="lh"><div class="seg sm" id="fSeg"><button class="on" data-f="all">Alle</button><button data-f="do">Wird geändert</button><button data-f="skip">Unverändert</button></div><div class="search">Textur suchen</div></div>
+            <div class="tw"><table><thead><tr><th style="width:24px"></th><th>Textur</th><th>Kategorie</th><th>Format</th><th>Auflösung</th><th>Mipmaps</th><th>Ziel</th><th>Methode</th><th style="text-align:right">Größe</th></tr></thead><tbody id="tb"></tbody></table></div>
+          </div>
+          <div class="card pv">
+            <div class="pvh"><span class="t" id="pvName"></span><div class="seg sm" id="zSeg"><button class="on" data-z="fit">Einpassen</button><button data-z="1">1:1</button><button data-z="2">200 %</button></div></div>
+            <div class="pvh" id="chBox"><span style="font-size:12px;color:var(--fg2)">Kanal</span><div class="seg sm" id="chSeg"><button class="on" data-c="rgb">RGB</button><button data-c="0">R · AO</button><button data-c="1">G · Rauheit</button><button data-c="2">B · Metall</button><button data-c="3">A</button></div></div>
+            <div class="stage" id="stage"><canvas id="cv" width="640" height="640" aria-label="Vorher-Nachher-Vergleich der gewählten Textur"></canvas>
+              <span class="tag" style="left:8px" id="tagB"></span><span class="tag" style="right:8px" id="tagA"></span>
+              <div class="knob" id="knob"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4 2 8l4 4M10 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div></div>
+            <div class="kv" id="kv"></div>
+          </div>
+        </div>
+        <div class="card ana" id="thumbs"></div>
+      </section>
+
+      <section id="vBak" hidden>
+        <div class="card ana"><div class="anh"><span class="h2">Backups</span><span style="font-size:12px;color:var(--fg2)">Gespeichert in …\Beispiele\DownScaler24K_Backup · gleiches Laufwerk wie die Pakete</span></div><div id="bakList"></div></div>
+      </section>
+    </div>
+  </div>
+  <div class="ft" id="ft"></div>
+  <div class="menu" id="menu" hidden></div>
+</div>
+
+<section class="icons" aria-label="App-Icon">
+  <div class="ic-info"><b>App-Icon</b>Die Quadrate sind die Mip-Kette 8K → 4K → 2K → 1K. Das Flugzeug sinkt diagonal von groß nach klein und steht für das Verkleinern. Der dunkle Hintergrund ist in beiden Themes gleich, damit das Icon auf heller und dunkler Taskleiste wirkt.</div>
+  <div class="ic-row">
+    <div class="ic-tile light"><svg width="128" height="128" aria-hidden="true"><use href="#ico"/></svg><svg width="48" height="48" aria-hidden="true"><use href="#ico"/></svg><svg width="32" height="32" aria-hidden="true"><use href="#ico"/></svg><svg width="16" height="16" aria-hidden="true"><use href="#ico"/></svg><small>Heller Hintergrund</small></div>
+    <div class="ic-tile dark"><svg width="128" height="128" aria-hidden="true"><use href="#ico"/></svg><svg width="48" height="48" aria-hidden="true"><use href="#ico"/></svg><svg width="32" height="32" aria-hidden="true"><use href="#ico"/></svg><svg width="16" height="16" aria-hidden="true"><use href="#ico"/></svg><small>Dunkler Hintergrund</small></div>
+  </div>
+</section>
+<div class="notes">
+  <div><b>Verlustfrei</b>Die Textur hat fertige Mipmaps. Die App übernimmt die passende Stufe Bit für Bit, ohne neu zu komprimieren.</div>
+  <div><b>Neu kodiert</b>Die Textur hat keine Mipmaps. Die App rechnet sie farbraumrichtig herunter und komprimiert sie im selben Format neu. Mipmaps entstehen nur mit „Mipmaps erzeugen“.</div>
+  <div><b>Komprimiert</b>Eine unkomprimierte Textur wird nach BC7 (Farbe, Material) oder BC5 (Normal Map) komprimiert. In deinen Beispielen kommt keine vor.</div>
+  <div><b>Unverändert</b>Die Textur ist schon so klein wie das Ziel, oder die Regel sagt „Original“. Hochskalieren gibt es nicht.</div>
+</div>
+
+<script>
+const LIB=[
+{id:"ifly-aircraft-737max8-ACA-C-GEHI",grp:"MS20 Format",title:"Air Canada C-GEHI",ct:"LIVERY",nested:0,other:19,dirs:["SimObjects\\Airplanes\\ifly-aircraft-737max8-ACA-C-GEHI-166Seats\\texture.C-GEHI"],t:[["IFLY737MAX8_FUSELAGE1.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX8_FUSELAGE1_M.PNG","BC3",8192,8192,1,"M",0,0],["IFLY737MAX8_FUSELAGE1_N.PNG","BC5",8192,8192,14,"M",0,0],["IFLY737MAX8_FUSELAGE2.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX8_FUSELAGE2_M.PNG","BC3",8192,8192,1,"M",0,0],["IFLY737MAX8_FUSELAGE2_N.PNG","BC5",8192,8192,14,"M",0,0],["IFLY737MAX8_FUSELAGE3.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX8_FUSELAGE3_M.PNG","BC3",8192,8192,1,"M",0,0],["IFLY737MAX8_FUSELAGE3_N.PNG","BC5",8192,8192,14,"M",0,0],["IFLY737MAX_CABIN01.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_CABIN01FLOOR_D.PNG","BC1",1024,1024,1,"M",0,0],["IFLY737MAX_CABIN02.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_CABIN02_M.PNG","BC3",4096,4096,1,"M",0,0],["IFLY737MAX_CABIN03.PNG","BC1",2048,2048,1,"A",0,0],["IFLY737MAX_CABIN03_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_CABIN04.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_CABIN04_D.PNG","BC1",512,512,1,"M",0,0],["IFLY737MAX_CABIN04_L.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_CABIN04_M.PNG","BC3",4096,4096,1,"M",0,0],["IFLY737MAX_CABIN05.PNG","BC1",2048,2048,1,"A",0,0],["IFLY737MAX_CABIN05_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_CABIN06.PNG","BC1",2048,2048,1,"A",0,0],["IFLY737MAX_CABIN06_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_CABIN08.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_CABIN08_D.PNG","BC3",1024,1024,1,"M",0,0],["IFLY737MAX_CABINFLOOR_DETAIL.PNG","BC3",512,512,1,"M",0,0],["IFLY737MAX_CABINSEAT01.PNG","BC3",2048,2048,1,"A",0,0],["IFLY737MAX_CABINSEAT01_M.PNG","BC1",2048,2048,12,"M",0,0],["IFLY737MAX_CABINSEAT05.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_CABINSEAT06L.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_CABINSEAT06L_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_CABINSEAT06R.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_CABINSEAT06R_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_CABINSEAT07L.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_CABINSEAT07L_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_CABINSEAT07R.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_CABINSEAT07R_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_CABINSEAT07_D.PNG","BC3",512,512,1,"M",0,0],["IFLY737MAX_CABINSEAT07_DM.PNG","BC3",512,512,1,"M",0,0],["IFLY737MAX_CABINSEAT07_DN.PNG","BC5",512,512,10,"M",0,0],["IFLY737MAX_CABINSEAT09.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_CABINSEATBELT.PNG","BC3",256,256,1,"A",0,0],["IFLY737MAX_CABIN_TEXT01.PNG","BC3",2048,2048,1,"A",0,0],["IFLY737MAX_CABIN_TEXT02.PNG","BC3",2048,2048,12,"A",0,0],["IFLY737MAX_COVER01.PNG","BC3",2048,2048,1,"A",0,0],["IFLY737MAX_CUSTOM01.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_CUSTOM01_M.PNG","BC3",1024,1024,1,"M",0,0],["IFLY737MAX_CUSTOM01_N.PNG","BC5",1024,1024,11,"M",0,0],["IFLY737MAX_CUSTOM02.PNG","BC3",2048,2048,1,"A",0,0],["iFly737MAX_Custom03.png","BC3",8192,8192,1,"A",0,0],["IFLY737MAX_ENGINEBLADE.PNG","BC3",2048,2048,1,"A",0,0],["IFLY737MAX_ENGINEL.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_ENGINEL_M.PNG","BC3",4096,4096,1,"M",0,0],["IFLY737MAX_ENGINEL_N.PNG","BC5",8192,8192,14,"M",0,0],["IFLY737MAX_ENGINER.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_ENGINER_M.PNG","BC3",4096,4096,1,"M",0,0],["IFLY737MAX_ENGINER_N.PNG","BC5",4096,4096,13,"M",0,0],["IFLY737MAX_ENGINE_TEXT_01.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_FUSELAGEDECAL01.PNG","BC3",256,256,1,"A",0,0],["IFLY737MAX_FUSELAGEDECAL01_M.PNG","BC3",256,256,9,"M",0,0],["IFLY737MAX_FUSELAGEDECAL01_N.PNG","BC5",256,256,9,"M",0,0],["IFLY737MAX_FUSELAGEDECAL02.PNG","BC3",512,512,1,"A",0,0],["IFLY737MAX_FUSELAGEDECAL02_M.PNG","BC3",512,512,1,"M",0,0],["IFLY737MAX_FUSELAGEDECAL02_N.PNG","BC5",512,512,10,"M",0,0],["IFLY737MAX_FUSELAGE_TEXT_01.PNG","BC3",2048,2048,1,"A",0,0],["IFLY737MAX_FUSELAGE_TEXT_02.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_LAVATORY01.PNG","BC1",2048,2048,1,"A",0,0],["IFLY737MAX_LAVATORY02.PNG","BC1",2048,2048,1,"A",0,0],["IFLY737MAX_LAVATORY03.PNG","BC1",2048,2048,1,"A",0,0],["IFLY737MAX_LAVATORY04.PNG","BC1",2048,2048,1,"A",0,0],["IFLY737MAX_PITOTPROBE.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_PITOTPROBE_M.PNG","BC3",1024,1024,1,"M",0,0],["IFLY737MAX_TAIL.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_TAIL_M.PNG","BC3",4096,4096,1,"M",0,0],["IFLY737MAX_TAIL_N.PNG","BC5",8192,8192,14,"M",0,0],["IFLY737MAX_TIREC.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_TIRELR.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_TIRELR_M.PNG","BC3",1024,1024,1,"M",0,0],["IFLY737MAX_VC_P123.PNG","BC3",2048,2048,1,"V",0,0],["IFLY737MAX_VC_P123BG01.PNG","BC1",4096,4096,1,"V",0,0],["IFLY737MAX_VC_P123BG01_M.PNG","BC3",4096,4096,1,"V",0,0],["IFLY737MAX_VC_P123BG01_N.PNG","BC5",4096,4096,13,"V",0,0],["IFLY737MAX_VC_P123_TEXT.PNG","BC3",1024,1024,1,"V",0,0],["IFLY737MAX_VC_WALL06.PNG","BC1",512,512,1,"V",0,0],["IFLY737MAX_VC_WALL07.PNG","BC3",4096,4096,1,"V",0,0],["IFLY737MAX_VC_YOKE01.PNG","BC3",2048,2048,1,"V",0,0],["IFLY737MAX_VC_YOKE01_M.PNG","BC3",2048,2048,1,"V",0,0],["IFLY737MAX_VC_YOKE01_N.PNG","BC5",2048,2048,12,"V",0,0],["IFLY737MAX_WALLDECAL_D.PNG","BC3",1024,1024,1,"M",0,0],["IFLY737MAX_WALLDECAL_DM.PNG","BC1",1024,1024,11,"M",0,0],["IFLY737MAX_WINDOWS.PNG","BC3",2048,2048,1,"A",0,0],["IFLY737MAX_WINDOWS_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_WINDSHIELD_UV.PNG","BC3",512,512,1,"A",0,0],["IFLY737MAX_WING01.PNG","BC3",8192,8192,1,"A",0,0],["IFLY737MAX_WING01_M.PNG","BC3",8192,8192,1,"M",0,0],["IFLY737MAX_WINGLETL.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_WINGLETL_M.PNG","BC3",4096,4096,1,"M",0,0],["IFLY737MAX_WINGLETR.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_WINGLETR_M.PNG","BC3",4096,4096,1,"M",0,0],["IFLY737MAX_WINGTEXT01.PNG","BC3",8192,8192,1,"A",0,0]],th:[["SimObjects\\Airplanes\\ifly-aircraft-737max8-ACA-C-GEHI-166Seats\\texture.C-GEHI\\thumbnail.JPG",160,58,166248],["SimObjects\\Airplanes\\ifly-aircraft-737max8-ACA-C-GEHI-166Seats\\texture.C-GEHI\\thumbnail_small.JPG",160,58,166248]]},
+{id:"ifly-aircraft-737max8-ACA-CFTJV",grp:"MS20 Format",title:"Livery Air Canada C-FTJV",ct:"LIVERY",nested:0,other:9,dirs:["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_166seat\\texture.CFTJV"],t:[["IFLY737MAX8_FUSELAGE1.PNG","BC7",4096,4096,1,"A",0,0],["IFLY737MAX8_FUSELAGE2.PNG","BC7",4096,4096,1,"A",0,0],["IFLY737MAX8_FUSELAGE3.PNG","BC7",4096,4096,1,"A",0,0],["IFLY737MAX_CABIN02.PNG","BC7",4096,4096,1,"A",0,0],["IFLY737MAX_CABIN04.PNG","BC7",4096,4096,1,"A",0,0],["IFLY737MAX_CABIN04_L.PNG","BC7",4096,4096,1,"A",0,0],["IFLY737MAX_CABINSEAT02.PNG","BC7",2048,2048,1,"A",0,0],["IFLY737MAX_CABINSEAT06L.PNG","BC7",1024,1024,1,"A",0,0],["IFLY737MAX_CABINSEAT06R.PNG","BC7",1024,1024,1,"A",0,0],["IFLY737MAX_CABINSEAT07L.PNG","BC7",4096,4096,1,"A",0,0],["IFLY737MAX_CABINSEAT07R.PNG","BC7",4096,4096,1,"A",0,0],["IFLY737MAX_CABINSEAT08L.PNG","BC7",1024,1024,1,"A",0,0],["IFLY737MAX_CABINSEAT08R.PNG","BC7",1024,1024,1,"A",0,0],["IFLY737MAX_CABINSEAT09.PNG","BC7",4096,4096,1,"A",0,0],["IFLY737MAX_CUSTOM02.PNG","BC7",2048,2048,1,"A",0,0],["IFLY737MAX_ENGINEL.PNG","BC7",4096,4096,1,"A",0,0],["IFLY737MAX_ENGINER.PNG","BC7",4096,4096,1,"A",0,0],["IFLY737MAX_ENGINE_TEXT_01.PNG","BC7",1024,1024,1,"A",0,0],["IFLY737MAX_FUSELAGE_TEXT_01.PNG","BC7",2048,2048,1,"A",0,0],["IFLY737MAX_FUSELAGE_TEXT_03.PNG","BC7",2048,2048,1,"A",0,0],["IFLY737MAX_TAIL.PNG","BC7",4096,4096,1,"A",0,0],["IFLY737MAX_TIREC.PNG","BC7",1024,1024,1,"A",0,0],["IFLY737MAX_TIREC_M.PNG","BC7",1024,1024,1,"M",0,0],["IFLY737MAX_TIRELR.PNG","BC7",1024,1024,1,"A",0,0],["IFLY737MAX_WINDOWS.PNG","BC7",2048,2048,1,"A",0,0],["IFLY737MAX_WINDOWS_M.PNG","BC7",2048,2048,1,"M",0,0],["IFLY737MAX_WING01.PNG","BC3",8192,8192,14,"A",0,0],["IFLY737MAX_WINGLETL.PNG","BC7",2048,2048,1,"A",0,0],["IFLY737MAX_WINGLETR.PNG","BC7",2048,2048,1,"A",0,0],["IFLY737MAX_WINGTEXT01.PNG","BC7",8192,8192,1,"A",0,0]],th:[["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_166seat\\texture.CFTJV\\thumbnail.JPG",160,58,182154],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_166seat\\texture.CFTJV\\thumbnail.png",720,344,176377],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_166seat\\texture.CFTJV\\thumbnail_button.png",830,260,155433],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_166seat\\texture.CFTJV\\thumbnail_popup.png",1400,1400,843872],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_166seat\\texture.CFTJV\\thumbnail_side.png",930,340,216567],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_166seat\\texture.CFTJV\\thumbnail_small.JPG",160,58,106156],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_166seat\\texture.CFTJV\\thumbnail_small.png",600,216,99504],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_178seat\\texture.CFTJV\\thumbnail.JPG",160,58,182154],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_178seat\\texture.CFTJV\\thumbnail.png",720,344,176377],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_178seat\\texture.CFTJV\\thumbnail_button.png",830,260,155433],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_178seat\\texture.CFTJV\\thumbnail_popup.png",1400,1400,843872],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_178seat\\texture.CFTJV\\thumbnail_side.png",930,340,216567],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_178seat\\texture.CFTJV\\thumbnail_small.JPG",160,58,106156],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_178seat\\texture.CFTJV\\thumbnail_small.png",600,216,99504],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_189seat\\Texture.CFTJV\\thumbnail.JPG",160,58,182154],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_189seat\\Texture.CFTJV\\thumbnail.png",720,344,176377],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_189seat\\Texture.CFTJV\\thumbnail_button.png",830,260,155433],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_189seat\\Texture.CFTJV\\thumbnail_popup.png",1400,1400,843872],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_189seat\\Texture.CFTJV\\thumbnail_side.png",930,340,216567],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_189seat\\Texture.CFTJV\\thumbnail_small.JPG",160,58,106156],["SimObjects\\Airplanes\\ifly-aircraft-737max8-aca-cftjv_189seat\\Texture.CFTJV\\thumbnail_small.png",600,216,99504]]},
+{id:"ifly-aircraft-737max8-ROU-C-FTJV",grp:"MS20 Format",title:"Air Canada Rouge C-FTJV",ct:"LIVERY",nested:1,other:22,dirs:["SimObjects\\Airplanes\\ifly-aircraft-737max8-ROU-C-FTJV-166Seats\\texture.C-FTJV"],t:[["IFLY737MAX8_FUSELAGE1.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX8_FUSELAGE1_M.PNG","BC3",8192,8192,1,"M",0,0],["IFLY737MAX8_FUSELAGE1_N.PNG","BC5",8192,8192,14,"M",0,0],["IFLY737MAX8_FUSELAGE2.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX8_FUSELAGE2_M.PNG","BC3",8192,8192,1,"M",0,0],["IFLY737MAX8_FUSELAGE2_N.PNG","BC5",8192,8192,14,"M",0,0],["IFLY737MAX8_FUSELAGE3.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX8_FUSELAGE3_M.PNG","BC3",8192,8192,1,"M",0,0],["IFLY737MAX8_FUSELAGE3_N.PNG","BC5",8192,8192,14,"M",0,0],["IFLY737MAX_CABIN01.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_CABIN01FLOOR_D.PNG","BC1",1024,1024,1,"M",0,0],["IFLY737MAX_CABIN02.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_CABIN02_M.PNG","BC3",4096,4096,1,"M",0,0],["IFLY737MAX_CABIN03.PNG","BC1",2048,2048,1,"A",0,0],["IFLY737MAX_CABIN03_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_CABIN04.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_CABIN04_D.PNG","BC1",512,512,1,"M",0,0],["IFLY737MAX_CABIN04_L.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_CABIN04_M.PNG","BC3",4096,4096,1,"M",0,0],["IFLY737MAX_CABIN05.PNG","BC1",2048,2048,1,"A",0,0],["IFLY737MAX_CABIN05_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_CABIN06.PNG","BC1",2048,2048,1,"A",0,0],["IFLY737MAX_CABIN06_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_CABIN08.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_CABIN08_D.PNG","BC3",1024,1024,1,"M",0,0],["IFLY737MAX_CABINFLOOR_DETAIL.PNG","BC3",512,512,1,"M",0,0],["IFLY737MAX_CABINSEAT01.PNG","BC3",2048,2048,1,"A",0,0],["IFLY737MAX_CABINSEAT01_M.PNG","BC1",2048,2048,12,"M",0,0],["IFLY737MAX_CABINSEAT05.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_CABINSEAT06L.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_CABINSEAT06L_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_CABINSEAT06R.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_CABINSEAT06R_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_CABINSEAT07L.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_CABINSEAT07L_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_CABINSEAT07R.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_CABINSEAT07R_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_CABINSEAT07_D.PNG","BC3",512,512,1,"M",0,0],["IFLY737MAX_CABINSEAT07_DM.PNG","BC3",512,512,1,"M",0,0],["IFLY737MAX_CABINSEAT07_DN.PNG","BC5",512,512,10,"M",0,0],["IFLY737MAX_CABINSEAT09.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_CABINSEATBELT.PNG","BC3",256,256,1,"A",0,0],["IFLY737MAX_CABIN_TEXT01.PNG","BC3",2048,2048,1,"A",0,0],["IFLY737MAX_CABIN_TEXT02.PNG","BC3",2048,2048,12,"A",0,0],["IFLY737MAX_COVER01.PNG","BC3",2048,2048,1,"A",0,0],["IFLY737MAX_CUSTOM01.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_CUSTOM01_M.PNG","BC3",1024,1024,1,"M",0,0],["IFLY737MAX_CUSTOM01_N.PNG","BC5",1024,1024,11,"M",0,0],["IFLY737MAX_CUSTOM02.PNG","BC3",2048,2048,1,"A",0,0],["iFly737MAX_Custom03.png","BC3",8192,8192,1,"A",0,0],["IFLY737MAX_ENGINEBLADE.PNG","BC3",2048,2048,1,"A",0,0],["IFLY737MAX_ENGINEL.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_ENGINEL_M.PNG","BC3",4096,4096,1,"M",0,0],["IFLY737MAX_ENGINEL_N.PNG","BC5",8192,8192,14,"M",0,0],["IFLY737MAX_ENGINER.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_ENGINER_M.PNG","BC3",4096,4096,1,"M",0,0],["IFLY737MAX_ENGINER_N.PNG","BC5",4096,4096,13,"M",0,0],["IFLY737MAX_ENGINE_TEXT_01.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_FUSELAGEDECAL01.PNG","BC3",256,256,1,"A",0,0],["IFLY737MAX_FUSELAGEDECAL01_M.PNG","BC3",256,256,9,"M",0,0],["IFLY737MAX_FUSELAGEDECAL01_N.PNG","BC5",256,256,9,"M",0,0],["IFLY737MAX_FUSELAGEDECAL02.PNG","BC3",512,512,1,"A",0,0],["IFLY737MAX_FUSELAGEDECAL02_M.PNG","BC3",512,512,1,"M",0,0],["IFLY737MAX_FUSELAGEDECAL02_N.PNG","BC5",512,512,10,"M",0,0],["IFLY737MAX_FUSELAGE_TEXT_01.PNG","BC3",2048,2048,1,"A",0,0],["IFLY737MAX_FUSELAGE_TEXT_02.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_LAVATORY01.PNG","BC1",2048,2048,1,"A",0,0],["IFLY737MAX_LAVATORY02.PNG","BC1",2048,2048,1,"A",0,0],["IFLY737MAX_LAVATORY03.PNG","BC1",2048,2048,1,"A",0,0],["IFLY737MAX_LAVATORY04.PNG","BC1",2048,2048,1,"A",0,0],["IFLY737MAX_PITOTPROBE.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_PITOTPROBE_M.PNG","BC3",1024,1024,1,"M",0,0],["IFLY737MAX_TAIL.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_TAIL_M.PNG","BC3",4096,4096,1,"M",0,0],["IFLY737MAX_TAIL_N.PNG","BC5",8192,8192,14,"M",0,0],["IFLY737MAX_TIREC.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_TIRELR.PNG","BC3",1024,1024,1,"A",0,0],["IFLY737MAX_TIRELR_M.PNG","BC3",1024,1024,1,"M",0,0],["IFLY737MAX_VC_P123.PNG","BC3",2048,2048,1,"V",0,0],["IFLY737MAX_VC_P123BG01.PNG","BC1",4096,4096,1,"V",0,0],["IFLY737MAX_VC_P123BG01_M.PNG","BC3",4096,4096,1,"V",0,0],["IFLY737MAX_VC_P123BG01_N.PNG","BC5",4096,4096,13,"V",0,0],["IFLY737MAX_VC_P123_TEXT.PNG","BC3",1024,1024,1,"V",0,0],["IFLY737MAX_VC_WALL06.PNG","BC1",512,512,1,"V",0,0],["IFLY737MAX_VC_WALL07.PNG","BC3",4096,4096,1,"V",0,0],["IFLY737MAX_VC_YOKE01.PNG","BC3",2048,2048,1,"V",0,0],["IFLY737MAX_VC_YOKE01_M.PNG","BC3",2048,2048,1,"V",0,0],["IFLY737MAX_VC_YOKE01_N.PNG","BC5",2048,2048,12,"V",0,0],["IFLY737MAX_WALLDECAL_D.PNG","BC3",1024,1024,1,"M",0,0],["IFLY737MAX_WALLDECAL_DM.PNG","BC1",1024,1024,11,"M",0,0],["IFLY737MAX_WINDOWS.PNG","BC3",2048,2048,1,"A",0,0],["IFLY737MAX_WINDOWS_M.PNG","BC3",2048,2048,1,"M",0,0],["IFLY737MAX_WINDSHIELD_UV.PNG","BC3",512,512,1,"A",0,0],["IFLY737MAX_WING01.PNG","BC3",8192,8192,1,"A",0,0],["IFLY737MAX_WING01_M.PNG","BC3",8192,8192,1,"M",0,0],["IFLY737MAX_WINGLETL.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_WINGLETL_M.PNG","BC3",4096,4096,1,"M",0,0],["IFLY737MAX_WINGLETR.PNG","BC3",4096,4096,1,"A",0,0],["IFLY737MAX_WINGLETR_M.PNG","BC3",4096,4096,1,"M",0,0],["IFLY737MAX_WINGTEXT01.PNG","BC3",8192,8192,1,"A",0,0]],th:[["SimObjects\\Airplanes\\ifly-aircraft-737max8-ROU-C-FTJV-166Seats\\texture.C-FTJV\\thumbnail.JPG",160,58,166248],["SimObjects\\Airplanes\\ifly-aircraft-737max8-ROU-C-FTJV-166Seats\\texture.C-FTJV\\thumbnail_small.JPG",160,58,166248]]},
+{id:"tfdi-md11-D-ALCD",grp:"MS24 Format",title:"TFDi Design MD-11 GE Lufthansa D-ALCD",ct:"LIVERY",nested:0,other:3,dirs:["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Fscabral\\Lufthansa D-ALCD\\texture.exterior","Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Fscabral\\Lufthansa D-ALCD\\texture.interior"],t:[["TF_MD11_DOORS_INT_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_ENGINES_GE_COMMON_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_ENGINES_GE_COMMON_COMP.PNG","BC7",4096,4096,13,"M",0,0],["TF_MD11_FASTENERS_BARE_ALBD.PNG","BC7",1024,1024,11,"A",0,0],["TF_MD11_FREIGHTER_DOOR_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_FUSE1_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE1_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_FUSE2_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE2_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_FUSE3_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE3_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_GE_FAN_BLUR_ALBD.PNG","BC7",1024,1024,11,"A",0,0],["TF_MD11_NACELLES_GE_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_NACELLES_GE_COMP.PNG","BC7",4096,4096,13,"M",0,0],["TF_MD11_PIP_FAIRINGS_ALBD.PNG","BC7",1024,1024,11,"A",0,0],["TF_MD11_PROBES_ALBD.PNG","BC7",2048,2048,12,"A",0,0],["TF_MD11_RIVETS_PAINT_ALBD.PNG","BC7",1024,1024,11,"A",0,0],["TF_MD11_RIVETS_PAINT_COMP.PNG","BC7",1024,1024,11,"M",0,0],["TF_MD11_STAB_ALBD.PNG","BC7",2048,2048,12,"A",0,0],["TF_MD11_STAB_COMP.PNG","BC7",2048,2048,12,"M",0,0],["TF_MD11_TAIL_GE_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_TAIL_GE_COMP.PNG","BC7",4096,4096,13,"M",0,0],["TF_MD11_WINDSHIELD_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_WINDSHIELD_COMP.PNG","BC7",4096,4096,13,"M",0,0],["TF_MD11_WINGS_INT_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_WINGS_INT_COMP.PNG","BC7",4096,4096,13,"M",0,0],["TF_MD11_WINGS_MAIN_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_WINGS_MAIN_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_CARGO_CABIN_ULD_LABELS.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_DOORS_INT_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_FLOOR_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_FWDPANEL_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_FWDPANEL_COMP.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_KNOBS_ALBD.PNG","BC7",2048,2048,12,"V",0,1],["TF_MD11_VC_MISCPANELS_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_MISCPANELS_COMP.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_MISC_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_MISC_COMP.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_OVERHEAD_CARGO_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_OVERHEAD_CARGO_COMP.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_OVERHEAD_PAX_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_OVERHEAD_PAX_COMP.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_PEDESTALPANELS_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_PEDESTALPANELS_COMP.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_PEDESTAL_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_PEDESTAL_COMP.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_REG_CARD_ALBD.PNG","BC7",512,512,10,"V",0,1],["TF_MD11_VC_YOKES_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_YOKES_COMP.PNG","BC7",4096,4096,13,"V",0,1]],th:[["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Fscabral\\Lufthansa D-ALCD\\thumbnail\\thumbnail.png",3958,1440,8167157],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Fscabral\\Lufthansa D-ALCD\\thumbnail\\thumbnail_button.png",3958,1440,8167157],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Fscabral\\Lufthansa D-ALCD\\thumbnail\\thumbnail_side.png",3958,1440,8167313]]},
+{id:"tfdi-md11-D-ALCL",grp:"MS24 Format",title:"TFDi Design MD-11 GE Lufthansa D-ALCL",ct:"LIVERY",nested:0,other:3,dirs:["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Fscabral\\Lufthansa D-ALCL\\texture.exterior","Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Fscabral\\Lufthansa D-ALCL\\texture.interior"],t:[["TF_MD11_DOORS_INT_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_ENGINES_GE_COMMON_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_ENGINES_GE_COMMON_COMP.PNG","BC7",4096,4096,13,"M",0,0],["TF_MD11_FASTENERS_BARE_ALBD.PNG","BC7",1024,1024,11,"A",0,0],["TF_MD11_FREIGHTER_DOOR_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_FUSE1_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE1_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_FUSE2_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE2_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_FUSE3_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE3_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_GE_FAN_BLUR_ALBD.PNG","BC7",1024,1024,11,"A",0,0],["TF_MD11_NACELLES_GE_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_NACELLES_GE_COMP.PNG","BC7",4096,4096,13,"M",0,0],["TF_MD11_PIP_FAIRINGS_ALBD.PNG","BC7",1024,1024,11,"A",0,0],["TF_MD11_PROBES_ALBD.PNG","BC7",2048,2048,12,"A",0,0],["TF_MD11_RIVETS_PAINT_ALBD.PNG","BC7",1024,1024,11,"A",0,0],["TF_MD11_RIVETS_PAINT_COMP.PNG","BC7",1024,1024,11,"M",0,0],["TF_MD11_STAB_ALBD.PNG","BC7",2048,2048,12,"A",0,0],["TF_MD11_STAB_COMP.PNG","BC7",2048,2048,12,"M",0,0],["TF_MD11_TAIL_GE_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_TAIL_GE_COMP.PNG","BC7",4096,4096,13,"M",0,0],["TF_MD11_WINDSHIELD_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_WINDSHIELD_COMP.PNG","BC7",4096,4096,13,"M",0,0],["TF_MD11_WINGS_INT_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_WINGS_INT_COMP.PNG","BC7",4096,4096,13,"M",0,0],["TF_MD11_WINGS_MAIN_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_WINGS_MAIN_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_CARGO_CABIN_ULD_LABELS.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_DOORS_INT_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_FLOOR_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_FWDPANEL_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_FWDPANEL_COMP.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_KNOBS_ALBD.PNG","BC7",2048,2048,12,"V",0,1],["TF_MD11_VC_MISCPANELS_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_MISCPANELS_COMP.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_MISC_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_MISC_COMP.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_OVERHEAD_CARGO_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_OVERHEAD_CARGO_COMP.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_OVERHEAD_PAX_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_OVERHEAD_PAX_COMP.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_PEDESTALPANELS_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_PEDESTALPANELS_COMP.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_PEDESTAL_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_PEDESTAL_COMP.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_REG_CARD_ALBD.PNG","BC7",512,512,10,"V",0,1],["TF_MD11_VC_YOKES_ALBD.PNG","BC7",4096,4096,13,"V",0,1],["TF_MD11_VC_YOKES_COMP.PNG","BC7",4096,4096,13,"V",0,1]],th:[["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Fscabral\\Lufthansa D-ALCL\\thumbnail\\thumbnail.png",3958,1440,6199606],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Fscabral\\Lufthansa D-ALCL\\thumbnail\\thumbnail_button.png",3958,1440,6199762],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Fscabral\\Lufthansa D-ALCL\\thumbnail\\thumbnail_side.png",3958,1440,6199606]]},
+{id:"tfdidesign-aircraft-md-11fge-dlh-d-alca",grp:"MS24 Format",title:"TFDi Design MD-11F GE Lufthansa D-ALCA",ct:"LIVERY",nested:0,other:2,dirs:["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\dlh-dalca\\texture.exterior","Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\dlh-dalca\\texture.interior"],t:[["TF_MD11_CARGO_CABIN_ULD_LABELS.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_FREIGHTER_DOOR_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_FUSE1_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE1_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_FUSE2_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE2_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_FUSE3_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE3_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_NACELLES_GE_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_STENCILS_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_TAIL_GE_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_TAIL_GE_COMP.PNG","BC7",4096,4096,13,"M",0,0],["TF_MD11_WINGS_MAIN_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_WING_DECAL.PNG","BC7",2048,2048,12,"A",0,0],["TF_MD11_VC_REG_CARD_ALBD.PNG","BC7",512,512,10,"V",0,1]],th:[["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\dlh-dalca\\thumbnail\\thumbnail.png",720,344,162040],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\dlh-dalca\\thumbnail\\thumbnail_button.png",830,260,153101],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\dlh-dalca\\thumbnail\\thumbnail_popup.png",1400,1400,1438738],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\dlh-dalca\\thumbnail\\thumbnail_side.png",930,340,160255],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\dlh-dalca\\thumbnail\\thumbnail_small.png",600,216,89826]]},
+{id:"tfdidesign-aircraft-md-11fge-md-11fpw-fedex-pack",grp:"MS24 Format",title:"TFDi Design MD-11F GE",ct:"LIVERY",nested:0,other:7,dirs:["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\fdx-common\\Texture.exterior","Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N605FE\\Texture.exterior","Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N605FE\\Texture.interior","Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N607FE\\Texture.exterior","Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N607FE\\Texture.interior","Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N621FE\\Texture.exterior","Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N621FE\\Texture.interior"],t:[["TF_MD11_FREIGHTER_DOOR_ALBD.PNG","BC1",4096,4096,1,"A",0,0],["TF_MD11_FUSE1_F_COMP.PNG","BC1",8192,8192,1,"M",0,0],["TF_MD11_FUSE2_F_COMP.PNG","BC1",8192,8192,1,"M",0,0],["TF_MD11_FUSE3_F_COMP.PNG","BC1",8192,8192,1,"M",0,0],["TF_MD11_STENCILS_ALBD.PNG","BC3",4096,4096,1,"A",0,0],["TF_MD11_TAIL_GE_COMP.PNG","BC1",4096,4096,1,"M",0,0],["TF_MD11_WINGS_MAIN_ALBD.PNG","BC1",4096,4096,1,"A",0,0],["TF_MD11_FUSE1_F_ALBD.PNG","BC1",8192,8192,1,"A",0,1],["TF_MD11_FUSE2_F_ALBD.PNG","BC1",8192,8192,1,"A",0,1],["TF_MD11_FUSE3_F_ALBD.PNG","BC1",8192,8192,1,"A",0,1],["TF_MD11_NACELLES_GE_ALBD.PNG","BC1",4096,4096,1,"A",0,1],["TF_MD11_TAIL_GE_ALBD.PNG","BC1",4096,4096,1,"A",0,1],["TF_MD11_CARGO_CABIN_ULD_LABELS.PNG","BC3",4096,4096,1,"V",0,2],["TF_MD11_VC_REG_CARD_ALBD.PNG","BC3",512,512,1,"V",0,2],["TF_MD11_FUSE1_F_ALBD.PNG","BC1",8192,8192,1,"A",0,3],["TF_MD11_FUSE2_F_ALBD.PNG","BC1",8192,8192,1,"A",0,3],["TF_MD11_FUSE3_F_ALBD.PNG","BC1",8192,8192,1,"A",0,3],["TF_MD11_NACELLES_GE_ALBD.PNG","BC1",4096,4096,1,"A",0,3],["TF_MD11_TAIL_GE_ALBD.PNG","BC1",4096,4096,1,"A",0,3],["TF_MD11_CARGO_CABIN_ULD_LABELS.PNG","BC3",4096,4096,1,"V",0,4],["TF_MD11_VC_REG_CARD_ALBD.PNG","BC3",512,512,1,"V",0,4],["TF_MD11_FUSE1_F_ALBD.PNG","BC1",8192,8192,1,"A",0,5],["TF_MD11_FUSE2_F_ALBD.PNG","BC1",8192,8192,1,"A",0,5],["TF_MD11_FUSE3_F_ALBD.PNG","BC1",8192,8192,1,"A",0,5],["TF_MD11_NACELLES_PW_ALBD.PNG","BC1",4096,4096,1,"A",0,5],["TF_MD11_TAIL_PW_ALBD.PNG","BC1",4096,4096,1,"A",0,5],["TF_MD11_TAIL_PW_COMP.PNG","BC1",4096,4096,1,"M",0,5],["TF_MD11_CARGO_CABIN_ULD_LABELS.PNG","BC3",4096,4096,1,"V",0,6],["TF_MD11_VC_REG_CARD_ALBD.PNG","BC3",512,512,1,"V",0,6]],th:[["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N605FE\\thumbnail\\thumbnail.png",720,344,162778],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N605FE\\thumbnail\\thumbnail_button.png",830,260,125376],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N605FE\\thumbnail\\thumbnail_popup.png",1400,1400,1143286],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N605FE\\thumbnail\\thumbnail_side.png",930,340,169302],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N605FE\\thumbnail\\thumbnail_small.png",600,216,72857],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N607FE\\thumbnail\\thumbnail.png",720,344,159389],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N607FE\\thumbnail\\thumbnail_button.png",830,260,123193],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N607FE\\thumbnail\\thumbnail_popup.png",1400,1400,1120097],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N607FE\\thumbnail\\thumbnail_side.png",930,340,148109],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N607FE\\thumbnail\\thumbnail_small.png",600,216,71275],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N621FE\\thumbnail\\thumbnail.png",720,344,162728],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N621FE\\thumbnail\\thumbnail_button.png",830,260,154442],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N621FE\\thumbnail\\thumbnail_popup.png",1400,1400,1176616],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N621FE\\thumbnail\\thumbnail_side.png",930,340,152508],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_FDX_N621FE\\thumbnail\\thumbnail_small.png",600,216,73737]]},
+{id:"tfdidesign-aircraft-md-11fge-md-11fpw-ups-pack",grp:"MS24 Format",title:"TFDi Design MD-11F GE",ct:"LIVERY",nested:0,other:5,dirs:["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_UPS_N258UP\\Texture.exterior","Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_UPS_N258UP\\Texture.interior","Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_UPS_N284UP\\Texture.exterior","Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_UPS_N284UP\\Texture.interior","Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\ups-common\\Texture.exterior"],t:[["TF_MD11_FUSE1_F_ALBD.PNG","BC1",8192,8192,1,"A",0,0],["TF_MD11_FUSE1_F_COMP.PNG","BC1",8192,8192,1,"M",0,0],["TF_MD11_FUSE2_F_ALBD.PNG","BC1",8192,8192,1,"A",0,0],["TF_MD11_FUSE3_F_ALBD.PNG","BC1",8192,8192,1,"A",0,0],["TF_MD11_FUSE3_F_COMP.PNG","BC1",8192,8192,1,"M",0,0],["TF_MD11_NACELLES_GE_ALBD.PNG","BC1",4096,4096,1,"A",0,0],["TF_MD11_TAIL_GE_ALBD.PNG","BC1",4096,4096,1,"A",0,0],["TF_MD11_TAIL_GE_COMP.PNG","BC1",4096,4096,1,"M",0,0],["TF_MD11_CARGO_CABIN_ULD_LABELS.PNG","BC3",4096,4096,1,"V",0,1],["TF_MD11_VC_REG_CARD_ALBD.PNG","BC3",512,512,1,"V",0,1],["TF_MD11_FUSE1_F_ALBD.PNG","BC1",4096,4096,13,"A",0,2],["TF_MD11_FUSE1_F_COMP.PNG","BC7",4096,4096,13,"M",0,2],["TF_MD11_FUSE2_F_ALBD.PNG","BC1",4096,4096,13,"A",0,2],["TF_MD11_FUSE2_F_COMP.PNG","BC7",4096,4096,13,"M",0,2],["TF_MD11_FUSE3_F_ALBD.PNG","BC1",4096,4096,13,"A",0,2],["TF_MD11_FUSE3_F_COMP.PNG","BC7",4096,4096,13,"M",0,2],["TF_MD11_TAIL_PW_ALBD.PNG","BC1",4096,4096,13,"A",0,2],["TF_MD11_TAIL_PW_COMP.PNG","BC7",4096,4096,13,"M",0,2],["TF_MD11_CARGO_CABIN_ULD_LABELS.PNG","BC3",4096,4096,1,"V",0,3],["TF_MD11_VC_REG_CARD_ALBD.PNG","BC3",512,512,1,"V",0,3],["TF_MD11_FUSE2_F_COMP.PNG","BC1",8192,8192,1,"M",0,4],["TF_MD11_NACELLES_PW_ALBD.PNG","BC1",4096,4096,13,"A",0,4],["TF_MD11_RIVETS_PAINT_ALBD.PNG","BC3",1024,1024,1,"A",0,4],["TF_MD11_RIVETS_PAINT_COMP.PNG","BC1",1024,1024,1,"M",0,4],["TF_MD11_SCREWS_PAINT_ALBD.PNG","BC3",1024,1024,1,"A",0,4],["TF_MD11_SCREWS_PAINT_COMP.PNG","BC1",1024,1024,1,"M",0,4],["TF_MD11_STENCILS_ALBD.PNG","BC3",4096,4096,1,"A",0,4],["TF_MD11_WINGS_MAIN_ALBD.PNG","BC1",4096,4096,1,"A",0,4]],th:[["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_UPS_N258UP\\thumbnail\\thumbnail.png",720,344,160770],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_UPS_N258UP\\thumbnail\\thumbnail_button.png",830,260,131167],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_UPS_N258UP\\thumbnail\\thumbnail_popup.png",1400,1400,1130776],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_UPS_N258UP\\thumbnail\\thumbnail_side.png",930,340,148837],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_UPS_N258UP\\thumbnail\\thumbnail_small.png",600,216,72368],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_UPS_N284UP\\thumbnail\\thumbnail.png",720,344,161039],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_UPS_N284UP\\thumbnail\\thumbnail_button.png",830,260,123592],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_UPS_N284UP\\thumbnail\\thumbnail_popup.png",1400,1400,1131680],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_UPS_N284UP\\thumbnail\\thumbnail_side.png",930,340,171154],["Simobjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\HUES\\HA_UPS_N284UP\\thumbnail\\thumbnail_small.png",600,216,74131]]},
+{id:"tfdidesign-aircraft-md-11fge-n840td",grp:"MS24 Format",title:"FLAGSHIP CARGO GE",ct:"LIVERY",nested:0,other:2,dirs:["SimObjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Hangar226\\N840TD\\texture.exterior"],t:[["TF_MD11_FUSE1_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE1_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_FUSE2_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE2_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_FUSE3_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE3_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_NACELLES_GE_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_STENCILS_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_TAIL_GE_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_TAIL_GE_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_TAIL_PW_COMP.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_WINGS_MAIN_ALBD.PNG","BC7",8192,8192,14,"A",0,0]],th:[["SimObjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Hangar226\\N840TD\\thumbnail\\thumbnail.png",720,344,169077],["SimObjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Hangar226\\N840TD\\thumbnail\\thumbnail_button.png",830,260,151054],["SimObjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Hangar226\\N840TD\\thumbnail\\thumbnail_popup.png",1400,1400,1485350],["SimObjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Hangar226\\N840TD\\thumbnail\\thumbnail_side.png",930,340,160973],["SimObjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Hangar226\\N840TD\\thumbnail\\thumbnail_small.png",600,216,87946]]},
+{id:"tfdidesign-aircraft-md-11fpw-n850td",grp:"MS24 Format",title:"FLAGSHIP PW CARGO",ct:"LIVERY",nested:0,other:2,dirs:["SimObjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Hangar226\\N850TD\\texture.exterior"],t:[["TF_MD11_FUSE1_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE1_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_FUSE2_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE2_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_FUSE3_F_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_FUSE3_F_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_NACELLES_PW_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_STENCILS_ALBD.PNG","BC7",4096,4096,13,"A",0,0],["TF_MD11_TAIL_PW_ALBD.PNG","BC7",8192,8192,14,"A",0,0],["TF_MD11_TAIL_PW_COMP.PNG","BC7",8192,8192,14,"M",0,0],["TF_MD11_WINGS_MAIN_ALBD.PNG","BC7",8192,8192,14,"A",0,0]],th:[["SimObjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Hangar226\\N850TD\\thumbnail\\thumbnail.png",720,344,168787],["SimObjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Hangar226\\N850TD\\thumbnail\\thumbnail_button.png",830,260,149529],["SimObjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Hangar226\\N850TD\\thumbnail\\thumbnail_popup.png",1400,1400,1498533],["SimObjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Hangar226\\N850TD\\thumbnail\\thumbnail_side.png",930,340,165583],["SimObjects\\Airplanes\\TFDi_Design_MD-11\\liveries\\Hangar226\\N850TD\\thumbnail\\thumbnail_small.png",600,216,88488]]}];
+
+const PRE={q:{A:4096,M:4096,V:0},b:{A:4096,M:2048,V:4096},v:{A:2048,M:1024,V:2048},k:{A:1024,M:1024,V:512}};
+const PREN={q:"Qualität",b:"Ausgewogen",v:"VRAM sparen",k:"KI-Verkehr",c:"Benutzerdefiniert"};
+const CATN={A:"Außen · Farbe",M:"Außen · Normal/Material",V:"Cockpit"},CATS={A:"Farbe",M:"Normal/Material",V:"Cockpit"};
+const STEPS=[8192,4096,2048,1024,512,0],THMAX=720;
+const S={view:"lib",pi:0,preset:"b",rules:{...PRE.b},ov:{},gen:false,comp:true,mode:"copy",out:"full",flt:"all",sel:0,zoom:"fit",ch:"rgb",split:.5,scan:-1,done:null,sim:false,thumbs:true,bak:[]};
+const $=id=>document.getElementById(id);
+const kx=v=>v===0?"Original":v>=1024?v/1024+"K":String(v);
+const bpp=f=>f==="BC1"?.5:/RGBA|BGRA/.test(f)?4:1;
+const sz=(w,h,f,m)=>w*h*bpp(f)*(m>1?4/3:1);
+const MB=b=>{const v=b/1048576;return v>=10?Math.round(v).toLocaleString("de-DE"):v>=.1?v.toLocaleString("de-DE",{maximumFractionDigits:1}):"<0,1"};
+const GB=b=>(b/1073741824).toLocaleString("de-DE",{maximumFractionDigits:2})+" GB";
+const sim=P=>P.grp.startsWith("MS24")?"MSFS 2024":"MSFS 2020";
+const con=P=>P.grp.startsWith("MS24")?"KTX2":"DDS";
+const isN=(n,f)=>f==="BC5"||/_N\.PNG$|_N$|NORMAL/i.test(n);
+function plan(P,i){const [n,f,w,h,m,cat,unc,di]=P.t[i];const mx=Math.max(w,h),key=P.id+"|"+i,ovr=key in S.ov,tg=ovr?S.ov[key]:S.rules[cat];
+ const down=tg>0&&mx>tg,cmp=!!unc&&S.comp,sc=down?tg/mx:1,nw=Math.round(w*sc),nh=Math.round(h*sc),k=down?Math.log2(mx/tg):0;
+ const meth=cmp?"comp":down?(m>1?"ok":"warn"):"skip";
+ const nm=meth==="skip"?m:m>1?m-k:(S.gen?Math.log2(Math.max(nw,nh))+1:1);
+ const nf=cmp?(isN(n,f)?"BC5":"BC7"):f;
+ const why=meth!=="skip"?"":tg===0?"Regel: Original":"bereits ≤ "+kx(tg);
+ return{i,n,f,w,h,m,cat,unc,di,mx,tg,ovr,nw,nh,nm,nf,meth,why,b:sz(w,h,f,m),a:meth==="skip"?sz(w,h,f,m):sz(nw,nh,nf,nm)}}
+const rowsOf=P=>P.t.map((_,i)=>plan(P,i));
+const thPlan=t=>{const [p,w,h,b]=t;const big=w>THMAX;const nw=big?THMAX:w,nh=big?Math.round(h*THMAX/w):h;return{p,w,h,b,big,nw,nh,a:big?Math.round(b*(nw*nh)/(w*h)):b}};
+const P=()=>LIB[S.pi];
+const hasBak=id=>S.bak.some(b=>b.id===id);
+function ico(k){const c={ok:"var(--ok)",warn:"var(--warn)",err:"var(--err)",info:"var(--accent)"}[k],bg={ok:"var(--ok-bg)",warn:"var(--warn-bg)",err:"var(--err-bg)",info:"var(--sel)"}[k];
+ return k==="ok"?`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="${c}"/><path d="m4.5 8.2 2.3 2.3 4.7-4.9" fill="none" stroke="${bg}" stroke-width="1.6"/></svg>`:`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="${c}"/><path d="${k==="info"?"M8 7v5M8 4v1.2":"M8 4v5M8 11v1.2"}" stroke="${bg}" stroke-width="1.7"/></svg>`}
+const ib=(k,html)=>`<div class="ib ${k}">${ico(k)}<div>${html}</div></div>`;
+
+function renderNav(){document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
+ $("vLib").hidden=S.view!=="lib";$("vPkg").hidden=S.view!=="pkg";$("vBak").hidden=S.view!=="bak";
+ $("bakN").hidden=!S.bak.length;$("bakN").textContent=S.bak.length;}
+
+function renderLib(){
+ $("srcList").innerHTML=[["Community-Ordner · MSFS 2024","…\\LocalCache\\Packages\\Community",'<span class="chip acc">automatisch gefunden</span><span class="chip">in dieser Vorschau nicht gescannt</span>'],
+  ["Eigener Ordner","…\\Downscaler24K\\Beispiele\\MS24 Format",`<span class="chip">${LIB.filter(p=>p.grp.startsWith("MS24")).length} Pakete</span>`],
+  ["Eigener Ordner","…\\Downscaler24K\\Beispiele\\MS20 Format",`<span class="chip">${LIB.filter(p=>p.grp.startsWith("MS20")).length} Pakete</span>`]]
+  .map(s=>`<div><b style="font-weight:600;font-size:13px">${s[0]}</b><span class="p">${s[1]}</span>${s[2]}</div>`).join("");
+ $("libRules").textContent="berechnet mit Regel „"+PREN[S.preset]+"“";
+ const L=LIB.map((p,pi)=>{const R=rowsOf(p),T=p.th.map(thPlan),b=R.reduce((s,r)=>s+r.b,0)+T.reduce((s,t)=>s+t.b,0),a=R.reduce((s,r)=>s+r.a,0)+(S.thumbs?T.reduce((s,t)=>s+t.a,0):T.reduce((s,t)=>s+t.b,0));
+  return{p,pi,R,T,b,a,sv:b-a}}).sort((x,y)=>y.sv-x.sv);
+ const mxs=Math.max(...L.map(l=>l.sv),1);
+ $("libBody").innerHTML=L.map(l=>{const nm=l.R.filter(r=>r.m===1).length,un=l.R.filter(r=>r.unc).length,bt=l.T.filter(t=>t.big);
+  const h=[nm?`<span class="chip warn">${nm} ohne Mipmaps</span>`:"",un?`<span class="chip warn">${un} unkomprimiert</span>`:"",l.p.nested?'<span class="chip err">verschachteltes Paket</span>':"",bt.length?`<span class="chip warn">Vorschaubild ${bt[0].w} px</span>`:"",hasBak(l.p.id)?'<span class="chip ok">verkleinert · Backup</span>':""].join(" ");
+  return `<tr class="r" data-pi="${l.pi}"><td class="nm" style="max-width:300px">${l.p.title}<span class="sub">${l.p.id}</span></td><td>${sim(l.p).replace("MSFS ","")}</td><td>eigener Ordner</td><td style="text-align:right">${l.R.length}</td><td style="text-align:right">${GB(l.b)}</td><td style="text-align:right">${GB(l.a)}</td><td>${GB(l.sv)} · −${Math.round(l.sv/l.b*100)} %<div class="bar"><div style="width:${Math.round(l.sv/mxs*100)}%"></div></div></td><td style="white-space:normal;min-width:160px">${h||'<span class="sub">keine</span>'}</td></tr>`}).join("");
+ document.querySelectorAll("#libBody tr").forEach(tr=>tr.onclick=()=>openPkg(+tr.dataset.pi));
+ const tb=L.reduce((s,l)=>s+l.b,0),ta=L.reduce((s,l)=>s+l.a,0);
+ $("ft").innerHTML=`<span class="s"><b>${LIB.length} Pakete</b> · ${LIB.reduce((s,p)=>s+p.t.length,0)} Texturen · <b>${GB(tb)} → ${GB(ta)}</b> (−${Math.round((1-ta/tb)*100)} %) mit Regel „${PREN[S.preset]}“</span><span style="flex:1"></span><span class="s">Zeile anklicken, um ein Paket zu öffnen</span>`;
+}
+
+function renderAna(){const p=P(),R=rowsOf(p),el=$("ana");
+ if(S.scan>=0){el.innerHTML=`<div class="scan"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="26 12"><animateTransform attributeName="transform" type="rotate" from="0 8 8" to="360 8 8" dur="0.9s" repeatCount="indefinite"/></circle></svg>Analysiere Paket … ${S.scan} von ${R.length} Texturen gelesen<div class="pb" style="max-width:320px"><div style="width:${Math.round(S.scan/R.length*100)}%"></div></div></div>`;return}
+ const tot=R.reduce((s,r)=>s+r.b,0),wm=R.filter(r=>r.m>1).length,un=R.filter(r=>r.unc).length,fm=[...new Set(R.map(r=>r.f))].join(", ");
+ const cards=STEPS.filter(Boolean).concat([256]).map((w,ix,arr)=>{const g=R.filter(r=>ix===arr.length-1?r.mx<=256:r.mx===w);if(!g.length)return"";
+  const fs=[...new Set(g.map(r=>r.f))].join(", "),m=g.filter(r=>r.m>1).length,go=g.filter(r=>r.meth!=="skip").length;
+  return `<div class="${go?"":"na"}"><div class="res">${ix===arr.length-1?"≤ 256":kx(w)}<small>${ix===arr.length-1?"":w+" px"}</small></div><div class="d">${g.length} ${g.length===1?"Datei":"Dateien"} · ${fs}</div><div class="d">${m===g.length?"alle mit Mipmaps":m===0?"keine Mipmaps":m+" mit, "+(g.length-m)+" ohne Mipmaps"}</div><div class="d" style="color:${go?"var(--accent)":"var(--fg3)"}">${go?go+" werden verkleinert":"bleiben"}</div></div>`}).join("");
+ const cc=["A","M","V"].map(c=>R.filter(r=>r.cat===c).length+" "+CATS[c]).join(" · ");
+ el.innerHTML=`<div class="anh"><span class="h2">Analyse</span><span style="color:var(--fg2);font-size:13px">${R.length} Texturen · ${GB(tot)} · ${con(p)} · Formate ${fm} · ${wm} mit, ${R.length-wm} ohne Mipmaps · ${un} unkomprimiert · ${cc}</span></div><div class="ang">${cards}</div>`}
+
+function renderRules(){const p=P(),R=rowsOf(p);
+ document.querySelectorAll("#preSeg button").forEach(b=>b.classList.toggle("on",b.dataset.p===S.preset));
+ $("rules").innerHTML=["A","M","V"].map(c=>{const g=R.filter(r=>r.cat===c),mx=g.length?Math.max(...g.map(r=>r.mx)):0;
+  return `<div class="rl"><b>${CATN[c]}</b><span>${g.length?g.length+" Texturen, größte "+kx(mx):"keine Texturen in diesem Paket"}</span></div><div class="seg sm" data-cat="${c}">${STEPS.map(v=>`<button data-v="${v}" class="${S.rules[c]===v?"on":""}" ${(!g.length||(v>0&&v>=mx))?"disabled":""}>${kx(v)}</button>`).join("")}</div>`}).join("");
+ document.querySelectorAll("#rules .seg button").forEach(b=>b.onclick=()=>{S.rules[b.parentNode.dataset.cat]=+b.dataset.v;S.preset=matchPreset();S.done=null;renderPkg()})}
+function matchPreset(){for(const k in PRE){const r=PRE[k];if(r.A===S.rules.A&&r.M===S.rules.M&&r.V===S.rules.V)return k}return"c"}
+
+function tree(){const p=P(),R=rowsOf(p),ch=R.filter(r=>r.meth!=="skip"),T=p.th.map(thPlan).filter(t=>t.big&&S.thumbs);
+ const dl=p.dirs.map((d,i)=>({d,all:R.filter(r=>r.di===i).length,c:ch.filter(r=>r.di===i).length}));
+ if(S.mode==="replace"){const lines=dl.filter(x=>x.c).map(x=>`      ├─ ${x.d}\\  <em>${x.c} Originaltexturen</em>`);T.forEach(t=>lines.push(`      ├─ ${t.p.split("\\").slice(0,-1).join("\\")}\\  <em>1 Vorschaubild</em>`));
+  if(lines.length)lines[lines.length-1]=lines[lines.length-1].replace("├─","└─");
+  return `<b>DownScaler24K_Backup\\</b>\n└─ <b>${p.id}\\</b>\n   └─ <b>2026-12-01_14-32\\</b>   <em>Originale vor dem Ersetzen</em>\n      ├─ layout.json\n${lines.join("\n")}`}
+ const sel=S.out==="full"?dl:dl.filter(x=>x.c);const lines=sel.map(x=>`   ├─ ${x.d}\\  <em>${S.out==="full"?x.all+" Texturen, "+x.c+" geändert":x.c+" geänderte Texturen"}</em>`);
+ T.forEach(t=>lines.push(`   ├─ ${t.p.split("\\").slice(0,-1).join("\\")}\\  <em>Vorschaubild verkleinert</em>`));
+ if(lines.length)lines[lines.length-1]=lines[lines.length-1].replace("├─","└─");
+ return `<b>converted_${p.id}\\</b>\n└─ <b>${p.id}\\</b>   <em>(1:1 Name)</em>\n   ├─ layout.json   <em>neu erzeugt</em>\n${S.out==="full"?`   ├─ manifest.json\n   ├─ … ${p.other} weitere Dateien 1:1\n`:""}${lines.join("\n")}`}
+
+function renderOpts(){const p=P(),R=rowsOf(p),base="…\\Beispiele\\"+p.grp;
+ document.querySelectorAll("#modeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.m===S.mode));
+ $("outBox").hidden=S.mode!=="copy";$("mipBox").hidden=!R.some(r=>r.m===1);
+ $("mipHint").textContent=S.gen?"Datei ca. 33 % größer, weniger Flimmern":"Wie im Original: ohne Mipmaps";
+ const un=R.filter(r=>r.unc).length;$("compHint").textContent=un?un+" gefunden → BC7 bzw. BC5":"In diesem Paket keine gefunden";
+ if(S.mode==="copy"){$("outLbl").textContent="Ausgabeordner (Original bleibt unverändert)";$("outPath").textContent=base+"\\converted_"+p.id;
+  $("outNote").textContent=S.out==="full"?"Zum Einspielen den inneren Ordner „"+p.id+"“ in den Community-Ordner kopieren und das Original dabei ersetzen.":"Den inneren Ordner „"+p.id+"“ über das Original kopieren und „Ersetzen“ wählen. Die neue layout.json ist dabei.";
+  $("treeLbl").textContent="Ordnerstruktur der Ausgabe (1:1 wie das Original)"}
+ else{$("outLbl").textContent="Backup-Ordner für die Originale";$("outPath").textContent="…\\Beispiele\\DownScaler24K_Backup\\"+p.id;
+  $("outNote").innerHTML=S.sim?'<span style="color:var(--err)">✕ MSFS 2024 läuft. Ersetzen ist erst nach dem Beenden möglich.</span>':'<span style="color:var(--ok)">✓ MSFS 2020 und 2024 laufen nicht.</span> Gleiches Laufwerk: die Originale werden verschoben, nicht kopiert.';
+  $("treeLbl").textContent="Inhalt des Backups"}
+ $("tree").innerHTML=tree()}
+
+function renderIB(){const p=P(),R=rowsOf(p),nw=R.filter(r=>r.meth==="warn").length,no=R.filter(r=>r.meth==="ok").length,nc=R.filter(r=>r.meth==="comp").length,out=[];
+ if(S.done&&S.done.id===p.id)out.push(S.done.mode==="copy"?ib("ok",`<b>Fertig.</b> ${S.done.n} Dateien geändert, alle geprüft. Die Ausgabe liegt in <span style="font-family:var(--mono)">converted_${p.id}\\${p.id}</span>. Aktiviere im Community-Ordner immer nur eine Version des Pakets.`)
+  :ib("ok",`<b>Ersetzt.</b> ${S.done.n} Dateien geändert und geprüft. Die Originale liegen in <span style="font-family:var(--mono)">DownScaler24K_Backup\\${p.id}</span>. <button class="lnk" data-restore="${p.id}">Wiederherstellen</button>`));
+ if(S.sim&&S.mode==="replace")out.push(ib("err","<b>MSFS 2024 läuft.</b> Beende den Simulator, bevor die App Dateien im Paket ersetzt. „Kopie erzeugen“ geht trotzdem."));
+ if(S.mode==="replace"&&hasBak(p.id)&&!(S.done&&S.done.id===p.id))out.push(ib("info","<b>Dieses Paket ist bereits verkleinert.</b> Ein neuer Lauf startet automatisch vom Original aus dem Backup, nicht von der verkleinerten Fassung."));
+ if(p.nested)out.push(ib("warn","<b>Verschachteltes Paket gefunden.</b> In einem Unterordner liegt ein weiteres Paket mit eigener manifest.json. Vermutlich ein Packfehler des Autors. Die App bearbeitet es mit, meldet es aber im Bericht."));
+ if(!(S.done&&S.done.id===p.id))out.push(nw?ib("warn",`<b>${nw} Texturen haben keine Mipmaps.</b> Sie werden neu berechnet und neu kodiert, dabei ist ein minimaler Qualitätsverlust möglich. ${S.gen?"Dabei erzeugt die App neue Mipmaps.":"Sie bleiben wie im Original ohne Mipmaps."} ${no} Texturen werden verlustfrei übernommen.`)
+  :no?ib("ok",`<b>Alle ${no} betroffenen Texturen haben Mipmaps.</b> Die Verkleinerung ist verlustfrei, es wird nichts neu komprimiert.`):ib("info","<b>Mit diesen Regeln wird nichts verkleinert.</b> Wähle eine kleinere Zielauflösung."));
+ if(nc)out.push(ib("info",`<b>${nc} unkomprimierte Texturen</b> werden komprimiert.`));
+ $("ib").innerHTML=out.join("");
+ document.querySelectorAll("[data-restore]").forEach(b=>b.onclick=()=>restore(b.dataset.restore))}
+
+function renderList(){const p=P(),R=rowsOf(p);
+ const vis=R.filter(r=>S.flt==="all"||(S.flt==="do"?r.meth!=="skip":r.meth==="skip"));
+ $("tb").innerHTML=vis.map(r=>{const chip={ok:'<span class="chip ok">Verlustfrei</span>',warn:'<span class="chip warn">Neu kodiert</span>',comp:'<span class="chip acc">Komprimiert</span>',skip:'<span class="chip">Unverändert</span><span class="sub">'+r.why+'</span>'}[r.meth];
+  const mp=r.meth==="skip"?(r.m>1?String(r.m):"keine"):r.m>1?r.m+" → "+r.nm:(r.nm>1?"keine → "+r.nm:"keine");
+  const res=r.w===r.h?kx(r.w):r.w+"×"+r.h;const nres=r.nw===r.nh?kx(r.nw):r.nw+"×"+r.nh;
+  return `<tr class="r${r.i===S.sel?" sel":""}${r.meth==="skip"?" dim":""}" data-i="${r.i}"><td><span class="cb${r.meth!=="skip"?" on":""}"></span></td><td class="nm">${r.n.replace(/\.PNG$/i,"")}<span class="sub">${p.dirs[r.di].split("\\").slice(-1)[0]}</span></td><td>${CATS[r.cat]}</td><td>${r.f}${r.nf!==r.f?" → "+r.nf:""}</td><td>${res}${r.meth!=="skip"&&r.meth!=="comp"?" → "+nres:""}</td><td>${mp}</td><td>${kx(r.tg)}${r.ovr?' <span class="chip acc" title="Eigene Einstellung">eigene</span>':""}</td><td>${chip}</td><td style="text-align:right">${MB(r.b)}${r.meth!=="skip"?" → "+MB(r.a):""} MB</td></tr>`}).join("")||`<tr><td colspan="9" class="empty">Keine Texturen in dieser Ansicht.</td></tr>`;
+ document.querySelectorAll("#tb tr.r").forEach(tr=>{tr.onclick=()=>{S.sel=+tr.dataset.i;renderList();info();draw()};tr.oncontextmenu=e=>{e.preventDefault();S.sel=+tr.dataset.i;renderList();info();draw();menu(e,S.sel)}})}
+
+function info(){const p=P(),r=plan(p,S.sel);$("pvName").textContent=r.n.replace(/\.PNG$/i,"");
+ $("tagB").textContent="Vorher · "+r.w+" × "+r.h;$("tagA").textContent=r.meth==="skip"?"Unverändert":"Nachher · "+r.nw+" × "+r.nh;
+ $("chBox").hidden=r.cat!=="M"||isN(r.n,r.f);
+ const m={ok:"Mip-Stufe übernommen",warn:"Neu berechnet und kodiert",comp:"Komprimiert",skip:"Nur kopiert"}[r.meth];
+ $("kv").innerHTML=[["Format",r.f+(r.nf!==r.f?" → "+r.nf:"")+" · "+(r.cat==="A"||(r.cat==="V"&&!isN(r.n,r.f))?"sRGB":"linear")],["Mipmaps",r.meth==="skip"?(r.m>1?String(r.m):"keine"):r.m>1?r.m+" → "+r.nm:(r.nm>1?"keine → "+r.nm:"keine")],["Methode",m],["Dateigröße",MB(r.b)+(r.meth!=="skip"?" → "+MB(r.a):"")+" MB"]].map(([a,b])=>`<div><small>${a}</small><span>${b}</span></div>`).join("")}
+
+function renderThumbs(){const p=P(),T=p.th.map(thPlan),big=T.filter(t=>t.big);
+ if(!T.length){$("thumbs").innerHTML='<div class="anh"><span class="h2">Vorschaubilder der Livery</span><span style="font-size:13px;color:var(--fg2)">Keine Vorschaubilder in diesem Paket.</span></div>';return}
+ $("thumbs").innerHTML=`<div class="anh"><span class="h2">Vorschaubilder der Livery</span><span class="chip">eigener Bereich</span><span style="flex:1"></span><label class="tg${S.thumbs?" on":""}" id="tgTh"><i></i>Übergroße mit verkleinern</label></div>
+  ${big.length?ib("warn",`<b>${big.length===1?"Ein Vorschaubild ist":big.length+" Vorschaubilder sind"} übergroß.</b> Sie werden nur im Auswahlmenü gezeigt, verlängern aber dort die Ladezeit. Üblich sind etwa ${THMAX} px Breite; den genauen Richtwert prüfe ich vor der Umsetzung in der SDK-Dokumentation.`):ib("ok","<b>Alle Vorschaubilder haben eine übliche Größe.</b> Hier gibt es nichts zu tun.")}
+  <div class="tw" style="max-height:none"><table><thead><tr><th>Datei</th><th>Abmessung</th><th style="text-align:right">Größe</th><th>Vorschlag</th></tr></thead><tbody>${T.map(t=>`<tr class="${t.big?"":"dim"}"><td class="nm" style="max-width:420px">${t.p.split("\\").slice(-1)[0]}<span class="sub">${t.p.split("\\").slice(0,-1).join("\\")}</span></td><td>${t.w} × ${t.h}</td><td style="text-align:right">${MB(t.b)} MB</td><td>${t.big?(S.thumbs?`→ ${t.nw} × ${t.nh} · ${MB(t.a)} MB`:"nicht verkleinern"):"passt"}</td></tr>`).join("")}</tbody></table></div>`;
+ $("tgTh").onclick=()=>{S.thumbs=!S.thumbs;renderPkg()}}
+
+function renderPkgFooter(){const p=P(),R=rowsOf(p),T=p.th.map(thPlan),ch=R.filter(r=>r.meth!=="skip"),tb=R.reduce((s,r)=>s+r.b,0)+T.reduce((s,t)=>s+t.b,0),ta=R.reduce((s,r)=>s+r.a,0)+T.reduce((s,t)=>s+(S.thumbs?t.a:t.b),0),nt=S.thumbs?T.filter(t=>t.big).length:0;
+ $("ft").innerHTML=`<span class="s"><b>${ch.length}</b> von ${R.length} Texturen${nt?" und "+nt+" Vorschaubild":""} werden geändert · <b>${GB(tb)} → ${GB(ta)}</b> (−${Math.round((1-ta/tb)*100)} %)</span><div class="pb"><div id="pbar"></div></div><button>${S.mode==="copy"?"Ausgabeordner öffnen":"Backup-Ordner öffnen"}</button><button class="pri" id="goBtn"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>${S.mode==="copy"?"Verkleinern":"Verkleinern und ersetzen"}</button>`;
+ $("goBtn").onclick=run}
+
+function renderPkg(){const p=P();
+ $("pkgTitle").textContent=p.title;$("pkgPath").textContent="…\\Beispiele\\"+p.grp+"\\"+p.id;
+ $("pkgChips").innerHTML=`<span class="chip acc">${sim(p)}</span><span class="chip">${con(p)}</span><span class="chip">${p.ct==="LIVERY"?"Livery":p.ct||"Paket"}</span><span class="chip">eigener Ordner</span>${hasBak(p.id)?'<span class="chip ok">verkleinert · Backup vorhanden</span>':""}`;
+ renderAna();if(S.scan>=0)return;renderRules();renderOpts();renderIB();renderList();info();draw();renderThumbs();renderPkgFooter()}
+
+function renderBak(){$("bakList").innerHTML=S.bak.length?`<div class="tw" style="max-height:none"><table><thead><tr><th>Paket</th><th>Erstellt</th><th>Regel</th><th style="text-align:right">Dateien</th><th style="text-align:right">Größe</th><th></th></tr></thead><tbody>${S.bak.map(b=>`<tr><td class="nm">${b.title}<span class="sub">${b.id}</span></td><td>${b.time}</td><td>${b.rule}</td><td style="text-align:right">${b.n}</td><td style="text-align:right">${GB(b.size)}</td><td style="text-align:right"><button data-restore="${b.id}">Wiederherstellen</button></td></tr>`).join("")}</tbody></table></div>`
+  :'<div class="empty"><b>Noch keine Backups</b>Wenn du „Direkt ersetzen mit Backup“ nutzt, sichert die App die Originale hier. Mit einem Klick stellst du ein Paket wieder her.</div>';
+ document.querySelectorAll("#bakList [data-restore]").forEach(b=>b.onclick=()=>restore(b.dataset.restore));
+ $("ft").innerHTML=`<span class="s"><b>${S.bak.length}</b> ${S.bak.length===1?"Backup":"Backups"} · ${GB(S.bak.reduce((s,b)=>s+b.size,0))}</span>`}
+
+function render(){renderNav();if(S.view==="lib")renderLib();else if(S.view==="pkg")renderPkg();else renderBak()}
+
+function openPkg(pi){S.pi=pi;S.sel=0;S.done=null;S.view="pkg";S.flt="all";renderNav();analyze()}
+function analyze(){const N=P().t.length;S.scan=0;S.done=null;render();
+ const iv=setInterval(()=>{S.scan=Math.min(N,S.scan+Math.ceil(N/14));if(S.scan>=N){clearInterval(iv);S.scan=-1;render()}else renderAna()},55)}
+function run(){const p=P();if(S.mode==="replace"&&S.sim){renderIB();$("ib").scrollIntoView({block:"nearest"});return}
+ const R=rowsOf(p),ch=R.filter(r=>r.meth!=="skip"),T=p.th.map(thPlan).filter(t=>t.big&&S.thumbs);let k=0;
+ const iv=setInterval(()=>{k+=5;const pb=$("pbar");if(pb)pb.style.width=k+"%";if(k>=100){clearInterval(iv);
+  if(S.mode==="replace"){S.bak=S.bak.filter(b=>b.id!==p.id);S.bak.unshift({id:p.id,title:p.title,time:"01.12.2026 14:32",rule:PREN[S.preset],n:ch.length+T.length+1,size:ch.reduce((s,r)=>s+r.b,0)+T.reduce((s,t)=>s+t.b,0)})}
+  S.done={id:p.id,mode:S.mode,n:ch.length+T.length};render()}},35)}
+function restore(id){S.bak=S.bak.filter(b=>b.id!==id);if(S.done&&S.done.id===id)S.done=null;render()}
+
+function menu(e,i){const p=P(),r=plan(p,i),m=$("menu"),wb=$("win").getBoundingClientRect();
+ m.innerHTML=`<div class="mh">Ziel für ${r.n.replace(/\.PNG$/i,"")}</div><button data-v="rule">Regel verwenden<span style="color:var(--fg3)">${kx(S.rules[r.cat])}</span></button><hr>${STEPS.map(v=>`<button data-v="${v}" ${v>0&&v>=r.mx?"disabled":""}>${kx(v)}${r.ovr&&S.ov[p.id+"|"+i]===v?"<span>✓</span>":""}</button>`).join("")}`;
+ m.hidden=false;const x=Math.min(e.clientX-wb.left,wb.width-220),y=Math.min(e.clientY-wb.top,wb.height-m.offsetHeight-8);m.style.left=x+"px";m.style.top=y+"px";
+ m.querySelectorAll("button").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const k=p.id+"|"+i;if(b.dataset.v==="rule")delete S.ov[k];else S.ov[k]=+b.dataset.v;m.hidden=true;S.done=null;renderPkg()})}
+document.addEventListener("click",()=>$("menu").hidden=true);
+
+const SZ=1024,src=document.createElement("canvas");src.width=src.height=SZ;
+function pal(id){return /fedex|fdx/i.test(id)?["#f4f4f6","#4d148c","#ff6600","FedEx"]:/ups/i.test(id)?["#f1efe9","#351c15","#ffb500","UPS"]:/ROU/.test(id)?["#f2f2f2","#111111","#f15a29","AIR CANADA rouge"]:/ifly/i.test(id)?["#f2f2f2","#111111","#d22630","AIR CANADA"]:/n8[45]0td/i.test(id)?["#f5f6f8","#0b2a5b","#c8a24a","FLAGSHIP CARGO"]:["#f4f5f7","#0a1d3d","#f9b000","Lufthansa Cargo"]}
+function paint(r){const g=src.getContext("2d"),p=P(),S2=SZ;let rnd=1234+r.i*77;const R=()=>(rnd=(rnd*16807)%2147483647)/2147483647;
+ g.setTransform(1,0,0,1,0,0);
+ if(isN(r.n,r.f)){g.fillStyle="#8080ff";g.fillRect(0,0,S2,S2);for(let y=0;y<S2;y+=128){g.fillStyle="#7a86ff";g.fillRect(0,y,S2,3);g.fillStyle="#8579ff";g.fillRect(0,y+3,S2,2)}for(let x=0;x<S2;x+=256){g.fillStyle="#867fff";g.fillRect(x,0,3,S2)}for(let i=0;i<900;i++){const x=R()*S2,y=R()*S2;g.fillStyle="#9a8cff";g.beginPath();g.arc(x,y,2.2,0,7);g.fill();g.fillStyle="#6676ff";g.beginPath();g.arc(x+1.5,y+1.5,1.3,0,7);g.fill()}return}
+ if(r.cat==="V"){g.fillStyle="#3b3f44";g.fillRect(0,0,S2,S2);for(let y=0;y<S2;y+=256)for(let x=0;x<S2;x+=256){g.fillStyle="#2f3236";g.fillRect(x+8,y+8,240,240);g.strokeStyle="#55595f";g.lineWidth=2;g.strokeRect(x+8,y+8,240,240);
+   g.fillStyle="#e8e8e8";g.font="600 13px 'Segoe UI',Arial";["IRS","HYD","FUEL","ELEC"].forEach((t,k)=>g.fillText(t,x+24+k*55,y+36));
+   for(let k=0;k<4;k++){g.fillStyle="#1d1f22";g.beginPath();g.arc(x+40+k*55,y+90,18,0,7);g.fill();g.strokeStyle="#9a9a9a";g.stroke();g.strokeStyle="#fff";g.beginPath();g.moveTo(x+40+k*55,y+90);g.lineTo(x+40+k*55,y+74);g.stroke()}
+   g.font="10px Consolas,monospace";g.fillStyle="#cfcfcf";["OFF","ALIGN","NAV","ATT"].forEach((t,k)=>g.fillText(t,x+24+k*52,y+130));
+   g.fillStyle="#c9a000";g.fillRect(x+24,y+160,90,28);g.fillStyle="#111";g.font="600 11px Consolas";g.fillText("FAULT",x+48,y+178);g.fillStyle="#2a8a2a";g.fillRect(x+130,y+160,90,28);g.fillStyle="#d8ffd8";g.fillText("ON",x+165,y+178);
+   g.fillStyle="#bdbdbd";g.font="9px Consolas";g.fillText("P/N 411-7720-3  DO NOT REMOVE",x+24,y+222)}return}
+ if(r.cat==="M"){const id=g.createImageData(S2,S2),d=id.data;for(let i=0;i<S2*S2;i++){const n=R(),x=i%S2;d[i*4]=190+n*55;d[i*4+1]=60+n*120*(x/S2);d[i*4+2]=(x>S2*.55?220:25)+n*25;d[i*4+3]=255}g.putImageData(id,0,0);
+  g.strokeStyle="#8a1f6f";g.lineWidth=2;for(let y=64;y<S2;y+=128){g.beginPath();g.moveTo(0,y);g.lineTo(S2,y);g.stroke()}g.font="600 18px Consolas,monospace";g.fillStyle="#3a003a";for(let y=40;y<S2;y+=128)g.fillText("AO · ROUGH · METAL",30,y);return}
+ const c=pal(p.id);g.fillStyle=c[0];g.fillRect(0,0,S2,S2);g.fillStyle=c[1];g.fillRect(0,S2*.62,S2,S2*.38);g.fillStyle=c[2];g.fillRect(0,S2*.6,S2,10);
+ g.fillStyle=c[1];g.font="italic 700 88px 'Segoe UI',Arial,sans-serif";g.fillText(c[3],60,S2*.32);
+ g.font="600 30px 'Segoe UI',Arial,sans-serif";g.fillText(p.id.split("-").slice(-2).join("-").toUpperCase(),S2*.68,S2*.52);
+ g.font="13px Consolas,monospace";g.fillStyle="#555";["NO STEP","RESCUE ↗ CUT HERE","DO NOT PAINT","STATIC PORT – KEEP CLEAR"].forEach((t,i)=>g.fillText(t,60+i*230,S2*.42));
+ for(let i=0;i<14;i++){const x=40+i*70;g.fillStyle="#1d2a3a";g.beginPath();g.roundRect(x,S2*.36,30,44,12);g.fill();g.strokeStyle="#9aa";g.lineWidth=2;g.stroke()}
+ g.strokeStyle="rgba(0,0,0,.28)";g.lineWidth=1.3;for(let x=20;x<S2;x+=160){g.beginPath();g.moveTo(x,0);g.lineTo(x,S2);g.stroke()}
+ g.fillStyle="rgba(0,0,0,.35)";for(let x=8;x<S2;x+=16)for(let y=12;y<S2;y+=160){g.beginPath();g.arc(x,y,1.6,0,7);g.fill()}
+ g.fillStyle=c[0];g.font="11px Consolas,monospace";g.fillText("MSN 48 801 · LN 641 · DO NOT REMOVE PANEL 811AR",60,S2*.74)}
+function draw(){if(S.view!=="pkg"||S.scan>=0)return;const r=plan(P(),S.sel),cv=$("cv"),c=cv.getContext("2d"),W=cv.width;paint(r);
+ const f=r.meth==="skip"||r.meth==="comp"?1:r.mx/Math.max(r.nw,r.nh);let sx=0,sy=0,sw=SZ;if(S.zoom!=="fit"){sw=S.zoom==="1"?320:160;sx=40;sy=r.cat==="V"?20:SZ*.36-30}
+ const lo=document.createElement("canvas"),lw=Math.max(8,Math.round(sw/f));lo.width=lo.height=lw;const lg=lo.getContext("2d");lg.imageSmoothingQuality="high";lg.drawImage(src,sx,sy,sw,sw,0,0,lw,lw);
+ c.clearRect(0,0,W,W);c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(lo,0,0,W,W);
+ c.save();c.beginPath();c.rect(0,0,W*S.split,W);c.clip();c.imageSmoothingEnabled=S.zoom==="fit";c.drawImage(src,sx,sy,sw,sw,0,0,W,W);c.restore();
+ if(S.ch!=="rgb"&&!$("chBox").hidden){const id=c.getImageData(0,0,W,W),d=id.data,k=+S.ch;for(let i=0;i<d.length;i+=4){const v=k===3?d[i+3]:d[i+k];d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}c.putImageData(id,0,0)}
+ c.fillStyle="#fff";c.fillRect(W*S.split-1,0,2,W);$("knob").style.left=S.split*100+"%"}
+
+const st=$("stage");let drag=false;
+st.addEventListener("pointerdown",e=>{drag=true;st.setPointerCapture(e.pointerId);mv(e)});st.addEventListener("pointermove",e=>drag&&mv(e));st.addEventListener("pointerup",()=>drag=false);
+function mv(e){const b=st.getBoundingClientRect();S.split=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width));draw()}
+function seg(id,fn){document.querySelectorAll("#"+id+" button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#"+id+" button").forEach(x=>x.classList.remove("on"));b.classList.add("on");fn(b.dataset)}))}
+seg("thSeg",d=>{if(d.t==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",d.t)});
+seg("preSeg",d=>{S.preset=d.p;if(d.p!=="c")S.rules={...PRE[d.p]};S.done=null;renderPkg()});
+seg("mipSeg",d=>{S.gen=d.m==="gen";S.done=null;renderPkg()});
+seg("modeSeg",d=>{S.mode=d.m;S.done=null;renderPkg()});
+seg("outSeg",d=>{S.out=d.o;renderOpts()});
+seg("fSeg",d=>{S.flt=d.f;renderList()});
+seg("zSeg",d=>{S.zoom=d.z;draw()});
+seg("chSeg",d=>{S.ch=d.c;draw()});
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{S.view=b.dataset.v;if(S.view==="pkg"&&S.scan<0){render()}else render()});
+$("backLib").onclick=()=>{S.view="lib";render()};
+$("pickBtn").onclick=analyze;$("rescan").onclick=()=>render();
+$("tgComp").onclick=()=>{S.comp=!S.comp;$("tgComp").classList.toggle("on",S.comp);renderPkg()};
+$("tgSim").onclick=()=>{S.sim=!S.sim;$("tgSim").classList.toggle("on",S.sim);if(S.view==="pkg")renderPkg()};
+S.pi=LIB.findIndex(p=>p.id==="tfdi-md11-D-ALCD");if(S.pi<0)S.pi=0;
+render();
+</script>

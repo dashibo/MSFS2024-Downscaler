@@ -1,0 +1,129 @@
+﻿<Application x:Class="DownScaler24K.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:DownScaler24K.App.ViewModels"
+             xmlns:v="clr-namespace:DownScaler24K.App.Views"
+             xmlns:conv="clr-namespace:DownScaler24K.App.Services"
+             ThemeMode="System"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Brand colours. The gold brush is swapped by ThemeService for light/dark. -->
+            <SolidColorBrush x:Key="BrandGoldBrush" Color="#A87900" />
+
+            <!-- App icon as vector image (same artwork as Assets/DownScaler24K.ico). -->
+            <DrawingImage x:Key="AppIconImage">
+                <DrawingImage.Drawing>
+                    <DrawingGroup>
+                        <GeometryDrawing Brush="#0C2F52" Geometry="M62,8 H194 A54,54 0 0 1 248,62 V194 A54,54 0 0 1 194,248 H62 A54,54 0 0 1 8,194 V62 A54,54 0 0 1 62,8 Z" />
+                        <GeometryDrawing Brush="#1767B8"><GeometryDrawing.Geometry><RectangleGeometry Rect="40,40,176,176" RadiusX="14" RadiusY="14" /></GeometryDrawing.Geometry></GeometryDrawing>
+                        <GeometryDrawing Brush="#2F8EEA"><GeometryDrawing.Geometry><RectangleGeometry Rect="40,128,88,88" RadiusX="10" RadiusY="10" /></GeometryDrawing.Geometry></GeometryDrawing>
+                        <GeometryDrawing Brush="#7CC6FF"><GeometryDrawing.Geometry><RectangleGeometry Rect="40,172,44,44" RadiusX="7" RadiusY="7" /></GeometryDrawing.Geometry></GeometryDrawing>
+                        <GeometryDrawing Brush="#FFFFFF"><GeometryDrawing.Geometry><RectangleGeometry Rect="40,194,22,22" RadiusX="4" RadiusY="4" /></GeometryDrawing.Geometry></GeometryDrawing>
+                        <GeometryDrawing Brush="#FFFFFF">
+                            <GeometryDrawing.Geometry>
+                                <PathGeometry Figures="M50,4 C54,4 56.5,9 56.5,16 V38 L93,59 V67 L56.5,56 V78 L69,87 V93 L50,88 L31,93 V87 L43.5,78 V56 L7,67 V59 L43.5,38 V16 C43.5,9 46,4 50,4 Z">
+                                    <PathGeometry.Transform>
+                                        <TransformGroup>
+                                            <TranslateTransform X="-50" Y="-50" />
+                                            <ScaleTransform ScaleX="0.96" ScaleY="0.96" />
+                                            <RotateTransform Angle="225" />
+                                            <TranslateTransform X="164" Y="92" />
+                                        </TransformGroup>
+                                    </PathGeometry.Transform>
+                                </PathGeometry>
+                            </GeometryDrawing.Geometry>
+                        </GeometryDrawing>
+                    </DrawingGroup>
+                </DrawingImage.Drawing>
+            </DrawingImage>
+
+            <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+            <!-- Card surface used on every page. -->
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="Padding" Value="16" />
+            </Style>
+
+            <Style x:Key="SectionTitle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Segoe UI Variable Display, Segoe UI" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+
+            <Style x:Key="SecondaryText" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+
+            <BooleanToVisibilityConverter x:Key="BoolToVis" />
+            <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
+            <conv:NullToCollapsedConverter x:Key="NullToCollapsed" />
+            <conv:AllFalseToVisibilityConverter x:Key="AllFalseToVis" />
+            <conv:InverseBoolConverter x:Key="InverseBool" />
+
+            <!-- Checkerboard behind transparent texture areas. -->
+            <DrawingBrush x:Key="CheckerBrush" TileMode="Tile" Viewport="0,0,16,16" ViewportUnits="Absolute">
+                <DrawingBrush.Drawing>
+                    <DrawingGroup>
+                        <GeometryDrawing Brush="#FF8A8A8A" Geometry="M0,0 H16 V16 H0 Z" />
+                        <GeometryDrawing Brush="#FFA8A8A8" Geometry="M0,0 H8 V8 H0 Z M8,8 H16 V16 H8 Z" />
+                    </DrawingGroup>
+                </DrawingBrush.Drawing>
+            </DrawingBrush>
+
+            <!-- Small rounded label, e.g. "MSFS 2024" or "KTX2". -->
+            <DataTemplate x:Key="ChipTemplate" DataType="{x:Type vm:Chip}">
+                <Border x:Name="Bd" CornerRadius="4" Padding="8,2" Margin="0,0,6,4" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                    <TextBlock x:Name="Tx" Text="{Binding Text}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </Border>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Accent}" Value="True">
+                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SystemFillColorAttentionBackgroundBrush}" />
+                        <Setter TargetName="Tx" Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <!-- Fluent-style info bar for analysis messages. -->
+            <DataTemplate x:Key="InfoMessageTemplate" DataType="{x:Type vm:InfoMessage}">
+                <Border x:Name="Bd" CornerRadius="6" Padding="14,10" Margin="0,0,0,10" BorderThickness="1"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" Background="{DynamicResource SystemFillColorAttentionBackgroundBrush}">
+                    <DockPanel>
+                        <TextBlock x:Name="Ic" Text="&#xE946;" FontFamily="{StaticResource IconFont}" FontSize="16" Margin="0,1,12,0" VerticalAlignment="Top"
+                                   Foreground="{DynamicResource SystemFillColorAttentionBrush}" />
+                        <TextBlock TextWrapping="Wrap">
+                            <Run Text="{Binding Title, Mode=OneWay}" FontWeight="SemiBold" /> <Run Text="{Binding Text, Mode=OneWay}" />
+                        </TextBlock>
+                    </DockPanel>
+                </Border>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Severity}" Value="Success">
+                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SystemFillColorSuccessBackgroundBrush}" />
+                        <Setter TargetName="Ic" Property="Text" Value="&#xE73E;" />
+                        <Setter TargetName="Ic" Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Severity}" Value="Warning">
+                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SystemFillColorCautionBackgroundBrush}" />
+                        <Setter TargetName="Ic" Property="Text" Value="&#xE7BA;" />
+                        <Setter TargetName="Ic" Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Severity}" Value="Error">
+                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}" />
+                        <Setter TargetName="Ic" Property="Text" Value="&#xEA39;" />
+                        <Setter TargetName="Ic" Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <!-- Each page view model renders through its view. -->
+            <DataTemplate DataType="{x:Type vm:PackageViewModel}"><v:PackageView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:BackupsViewModel}"><v:BackupsView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><v:SettingsView /></DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

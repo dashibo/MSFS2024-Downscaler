@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>DownScaler24K</title>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="#0C2F52"/>
+  <rect x="40" y="40" width="176" height="176" rx="14" fill="#1767B8"/>
+  <rect x="40" y="128" width="88" height="88" rx="10" fill="#2F8EEA"/>
+  <rect x="40" y="172" width="44" height="44" rx="7" fill="#7CC6FF"/>
+  <rect x="40" y="194" width="22" height="22" rx="4" fill="#FFFFFF"/>
+  <g transform="translate(164 92) rotate(225) scale(0.96) translate(-50 -50)" fill="#FFFFFF">
+    <path d="M50 4C54 4 56.5 9 56.5 16V38L93 59V67L56.5 56V78L69 87V93L50 88L31 93V87L43.5 78V56L7 67V59L43.5 38V16C43.5 9 46 4 50 4Z"/>
+  </g>
+</svg>

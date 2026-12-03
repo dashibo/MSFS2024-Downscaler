@@ -1,0 +1,879 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Theme_Label" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="Nav_Package" xml:space="preserve">
+    <value>Ordner</value>
+  </data>
+  <data name="Nav_Backups" xml:space="preserve">
+    <value>Backups</value>
+  </data>
+  <data name="Package_Pick" xml:space="preserve">
+    <value>Ordner wählen …</value>
+  </data>
+  <data name="Package_PickTitle" xml:space="preserve">
+    <value>Ordner wählen (ein Mod oder ein Ordner mit vielen Mods)</value>
+  </data>
+  <data name="Package_Other" xml:space="preserve">
+    <value>Anderer Ordner …</value>
+  </data>
+  <data name="Package_Rescan" xml:space="preserve">
+    <value>Neu einlesen</value>
+  </data>
+  <data name="Package_Drop" xml:space="preserve">
+    <value>oder Ordner hierher ziehen</value>
+  </data>
+  <data name="Package_Empty_Title" xml:space="preserve">
+    <value>Noch kein Ordner geöffnet</value>
+  </data>
+  <data name="Package_Empty_Text" xml:space="preserve">
+    <value>Wähle einen Mod-Ordner oder einen Ordner mit vielen Mods (z. B. Community oder die Bibliothek deines Addon-Linkers) oder ziehe ihn hierher. Alle Mods darin werden gefunden – auch in Unterordnern und über Verknüpfungen – und lassen sich in einem Rutsch verkleinern.</value>
+  </data>
+  <data name="Scan_Starting" xml:space="preserve">
+    <value>Ordner wird eingelesen …</value>
+  </data>
+  <data name="Scan_Progress" xml:space="preserve">
+    <value>Analysiere … {0} von {1} Texturen gelesen</value>
+  </data>
+  <data name="Scan_Cancelled" xml:space="preserve">
+    <value>Einlesen abgebrochen</value>
+  </data>
+  <data name="Scan_Failed" xml:space="preserve">
+    <value>Der Ordner konnte nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Scan_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Chip_Creator" xml:space="preserve">
+    <value>von {0}</value>
+  </data>
+  <data name="Chip_Linked" xml:space="preserve">
+    <value>verlinkt</value>
+  </data>
+  <data name="Analysis_Title" xml:space="preserve">
+    <value>Analyse</value>
+  </data>
+  <data name="Analysis_Summary" xml:space="preserve">
+    <value>{0} Texturen · {1} · Formate {2} · {3} mit, {4} ohne Mipmaps · {5} unkomprimiert · {6} Außen Farbe, {7} Außen Normal/Material, {8} Cockpit</value>
+  </data>
+  <data name="Group_Pixels" xml:space="preserve">
+    <value>{0} px</value>
+  </data>
+  <data name="Group_File" xml:space="preserve">
+    <value>{0} Datei · {1}</value>
+  </data>
+  <data name="Group_Files" xml:space="preserve">
+    <value>{0} Dateien · {1}</value>
+  </data>
+  <data name="Group_AllMipmaps" xml:space="preserve">
+    <value>alle mit Mipmaps</value>
+  </data>
+  <data name="Group_NoMipmaps" xml:space="preserve">
+    <value>keine Mipmaps</value>
+  </data>
+  <data name="Group_SomeMipmaps" xml:space="preserve">
+    <value>{0} mit, {1} ohne Mipmaps</value>
+  </data>
+  <data name="Msg_NoManifest_Title" xml:space="preserve">
+    <value>Keine manifest.json gefunden.</value>
+  </data>
+  <data name="Msg_NoManifest_Text" xml:space="preserve">
+    <value>Der gewählte Ordner ist vermutlich nicht der Hauptordner eines Pakets. Wähle den Ordner, in dem manifest.json und layout.json liegen.</value>
+  </data>
+  <data name="Msg_Nested_Title" xml:space="preserve">
+    <value>Verschachteltes Paket gefunden.</value>
+  </data>
+  <data name="Msg_Nested_Text" xml:space="preserve">
+    <value>In diesem Unterordner liegt ein weiteres Paket mit eigener manifest.json: {0}. Vermutlich ein Packfehler des Autors.</value>
+  </data>
+  <data name="Msg_Unsupported_Title" xml:space="preserve">
+    <value>{0} Texturen können nicht bearbeitet werden.</value>
+  </data>
+  <data name="Msg_Unsupported_Text" xml:space="preserve">
+    <value>Sie bleiben unverändert. Den Grund siehst du in der Liste unter „Mit Problemen“.</value>
+  </data>
+  <data name="Msg_NoMipmaps_Title" xml:space="preserve">
+    <value>{0} Texturen haben keine Mipmaps.</value>
+  </data>
+  <data name="Msg_NoMipmaps_Text" xml:space="preserve">
+    <value>Sie werden beim Verkleinern farbraumrichtig neu berechnet und im selben Format neu komprimiert. Dabei ist ein minimaler Qualitätsverlust möglich. {0} Texturen lassen sich verlustfrei verkleinern.</value>
+  </data>
+  <data name="Msg_AllMipmaps_Title" xml:space="preserve">
+    <value>Alle Texturen haben Mipmaps.</value>
+  </data>
+  <data name="Msg_AllMipmaps_Text" xml:space="preserve">
+    <value>Die Verkleinerung ist verlustfrei, es wird nichts neu komprimiert.</value>
+  </data>
+  <data name="Msg_Uncompressed_Title" xml:space="preserve">
+    <value>{0} unkomprimierte Texturen gefunden.</value>
+  </data>
+  <data name="Msg_Uncompressed_Text" xml:space="preserve">
+    <value>Sie belegen ein Vielfaches an Speicher. Mit der Option „Unkomprimierte Texturen komprimieren“ werden sie nach BC7 bzw. BC5 komprimiert.</value>
+  </data>
+  <data name="Msg_Links_Title" xml:space="preserve">
+    <value>Verknüpfte Ordner im Paket übersprungen.</value>
+  </data>
+  <data name="Msg_Links_Text" xml:space="preserve">
+    <value>Diese Ordner sind Verknüpfungen und wurden nicht durchsucht: {0}</value>
+  </data>
+  <data name="Filter_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Filter_WithoutMipmaps" xml:space="preserve">
+    <value>Ohne Mipmaps</value>
+  </data>
+  <data name="Filter_Problems" xml:space="preserve">
+    <value>Mit Problemen</value>
+  </data>
+  <data name="List_Title" xml:space="preserve">
+    <value>Texturen</value>
+  </data>
+  <data name="List_Summary" xml:space="preserve">
+    <value>{0} von {1} angezeigt</value>
+  </data>
+  <data name="List_Search" xml:space="preserve">
+    <value>Textur suchen</value>
+  </data>
+  <data name="Col_Texture" xml:space="preserve">
+    <value>Textur</value>
+  </data>
+  <data name="Col_Resolution" xml:space="preserve">
+    <value>Auflösung</value>
+  </data>
+  <data name="Col_Size" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="Mipmaps_None" xml:space="preserve">
+    <value>keine</value>
+  </data>
+  <data name="Note_ExtensionMismatch" xml:space="preserve">
+    <value>{0}-Inhalt mit anderer Dateiendung</value>
+  </data>
+  <data name="Category_ExteriorColor" xml:space="preserve">
+    <value>Außen · Farbe</value>
+  </data>
+  <data name="Category_ExteriorNormalMaterial" xml:space="preserve">
+    <value>Außen · Normal/Material</value>
+  </data>
+  <data name="Category_Cockpit" xml:space="preserve">
+    <value>Cockpit</value>
+  </data>
+  <data name="Role_Color" xml:space="preserve">
+    <value>Farbe</value>
+  </data>
+  <data name="Role_Normal" xml:space="preserve">
+    <value>Normal Map</value>
+  </data>
+  <data name="Role_Material" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="Role_Linear" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="Simulator_Unknown" xml:space="preserve">
+    <value>Simulator unbekannt</value>
+  </data>
+  <data name="Thumbs_Title" xml:space="preserve">
+    <value>Vorschaubilder der Livery</value>
+  </data>
+  <data name="Thumbs_Oversized" xml:space="preserve">
+    <value>{0} Vorschaubild(er) breiter als {1} px. Sie werden nur im Auswahlmenü gezeigt, verlängern dort aber die Ladezeit. Das Verkleinern kommt in einem späteren Schritt.</value>
+  </data>
+  <data name="Thumbs_Fine" xml:space="preserve">
+    <value>Alle Vorschaubilder haben eine übliche Größe.</value>
+  </data>
+  <data name="Backups_Empty_Title" xml:space="preserve">
+    <value>Noch keine Backups</value>
+  </data>
+  <data name="Backups_Empty_Text" xml:space="preserve">
+    <value>Wenn du „Direkt ersetzen mit Backup“ nutzt, sichert die App die Originale hier. Mit einem Klick stellst du ein Paket wieder her.</value>
+  </data>
+  <data name="Footer_Ready" xml:space="preserve">
+    <value>Bereit</value>
+  </data>
+  <data name="Target_Original" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="Convert_Title" xml:space="preserve">
+    <value>Verkleinern</value>
+  </data>
+  <data name="Convert_Hint" xml:space="preserve">
+    <value>Zielgröße der längeren Seite pro Kategorie. Texturen werden nur verkleinert, nie vergrößert; Stufen, die nichts verkleinern würden, sind ausgegraut.</value>
+  </data>
+  <data name="Convert_CategoryInfo" xml:space="preserve">
+    <value>{0} Texturen, größte {1}</value>
+  </data>
+  <data name="Convert_CategoryEmpty" xml:space="preserve">
+    <value>keine Texturen</value>
+  </data>
+  <data name="Convert_OutputFolder" xml:space="preserve">
+    <value>Ausgabeordner (Original bleibt unverändert)</value>
+  </data>
+  <data name="Convert_OutputPick" xml:space="preserve">
+    <value>Ausgabeordner wählen</value>
+  </data>
+  <data name="Convert_OutputResult" xml:space="preserve">
+    <value>Ergebnis: {0}</value>
+  </data>
+  <data name="Convert_NoteComplete" xml:space="preserve">
+    <value>Zum Einspielen den inneren Ordner „{0}“ in den Community-Ordner kopieren und das Original dabei ersetzen.</value>
+  </data>
+  <data name="Summary_Plan" xml:space="preserve">
+    <value>{0} von {1} Texturen werden verkleinert · Texturen {2} → {3} (−{4} %)</value>
+  </data>
+  <data name="Summary_PlanResample" xml:space="preserve">
+    <value> · davon {0} neu berechnet (nicht verlustfrei)</value>
+  </data>
+  <data name="Method_Lossless" xml:space="preserve">
+    <value>Verlustfrei</value>
+  </data>
+  <data name="Method_Resample" xml:space="preserve">
+    <value>Neu berechnet → {0}</value>
+  </data>
+  <data name="Method_AlreadySmall" xml:space="preserve">
+    <value>Bereits klein genug</value>
+  </data>
+  <data name="Method_Original" xml:space="preserve">
+    <value>Regel: Original</value>
+  </data>
+  <data name="Method_Unsupported" xml:space="preserve">
+    <value>Nicht lesbar</value>
+  </data>
+  <data name="Col_Method" xml:space="preserve">
+    <value>Methode</value>
+  </data>
+  <data name="Run_Start" xml:space="preserve">
+    <value>Verkleinern</value>
+  </data>
+  <data name="Run_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Run_OpenOutput" xml:space="preserve">
+    <value>Ausgabeordner öffnen</value>
+  </data>
+  <data name="Run_Progress" xml:space="preserve">
+    <value>Verkleinere … {0} von {1} Dateien</value>
+  </data>
+  <data name="Run_Cancelled" xml:space="preserve">
+    <value>Verkleinern abgebrochen. Es wurde nichts geschrieben.</value>
+  </data>
+  <data name="Run_Failed_Title" xml:space="preserve">
+    <value>Verkleinern fehlgeschlagen.</value>
+  </data>
+  <data name="Run_Done_Title" xml:space="preserve">
+    <value>Fertig.</value>
+  </data>
+  <data name="Run_Done_Text" xml:space="preserve">
+    <value>{0} Texturen verlustfrei verkleinert, {1} neu berechnet, alle geprüft. Texturen {2} → {3}. Die Ausgabe liegt in {4}. Aktiviere im Community-Ordner immer nur eine Version des Pakets.</value>
+  </data>
+  <data name="Run_DoneStatus" xml:space="preserve">
+    <value>Fertig: {0} Texturen verkleinert · {1} → {2}</value>
+  </data>
+  <data name="Dlg_Title" xml:space="preserve">
+    <value>DownScaler24K</value>
+  </data>
+  <data name="Dlg_Exists" xml:space="preserve">
+    <value>Der Ausgabeordner existiert bereits:{0}{1}{0}{0}Soll er durch das neue Ergebnis ersetzt werden?</value>
+  </data>
+  <data name="Dlg_ExistsForeign" xml:space="preserve">
+    <value>Der Ausgabeordner existiert bereits und stammt nicht von DownScaler24K:{0}{1}{0}{0}Er wird nicht überschrieben. Wähle einen anderen Ausgabeordner.</value>
+  </data>
+  <data name="Dlg_InsideSource" xml:space="preserve">
+    <value>Der Ausgabeordner liegt innerhalb des Pakets. Wähle einen Ordner außerhalb.</value>
+  </data>
+  <data name="Dlg_Community" xml:space="preserve">
+    <value>Der Ausgabeordner liegt in einem Community-Ordner. Der Simulator kann Mods auch in Unterordnern finden und lädt dann Original und Kopie gleichzeitig.{0}{0}Trotzdem dort speichern?</value>
+  </data>
+  <data name="Dlg_NoSpace" xml:space="preserve">
+    <value>Auf dem Ziellaufwerk ist nicht genug Platz frei. Benötigt: {0}, frei: {1}.</value>
+  </data>
+  <data name="Filter_Changing" xml:space="preserve">
+    <value>Wird verkleinert</value>
+  </data>
+  <data name="Filter_Unchanged" xml:space="preserve">
+    <value>Unverändert</value>
+  </data>
+  <data name="List_MipCount" xml:space="preserve">
+    <value>{0} Mipmaps</value>
+  </data>
+  <data name="List_NoMips" xml:space="preserve">
+    <value>ohne Mipmaps</value>
+  </data>
+  <data name="Method_Compress" xml:space="preserve">
+    <value>Komprimiert → {0}</value>
+  </data>
+  <data name="Convert_Mipmaps" xml:space="preserve">
+    <value>Texturen ohne Mipmaps</value>
+  </data>
+  <data name="Mipmaps_Keep" xml:space="preserve">
+    <value>Wie Original (ohne Mipmaps)</value>
+  </data>
+  <data name="Mipmaps_Generate" xml:space="preserve">
+    <value>Mipmaps erzeugen</value>
+  </data>
+  <data name="Convert_MipmapsHint" xml:space="preserve">
+    <value>Erzeugte Mipmaps machen die Datei ca. 33 % größer, verringern aber Flimmern auf Entfernung.</value>
+  </data>
+  <data name="Convert_Compress" xml:space="preserve">
+    <value>Unkomprimierte Texturen komprimieren</value>
+  </data>
+  <data name="Preset_Quality" xml:space="preserve">
+    <value>Qualität</value>
+  </data>
+  <data name="Preset_Balanced" xml:space="preserve">
+    <value>Ausgewogen</value>
+  </data>
+  <data name="Preset_SaveVram" xml:space="preserve">
+    <value>VRAM sparen</value>
+  </data>
+  <data name="Preset_AiTraffic" xml:space="preserve">
+    <value>KI-Verkehr</value>
+  </data>
+  <data name="Preset_Custom" xml:space="preserve">
+    <value>Benutzerdefiniert</value>
+  </data>
+  <data name="Preset_Label" xml:space="preserve">
+    <value>Voreinstellung</value>
+  </data>
+  <data name="Preset_Save" xml:space="preserve">
+    <value>Speichern …</value>
+  </data>
+  <data name="Preset_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Preset_SaveTitle" xml:space="preserve">
+    <value>Voreinstellung speichern</value>
+  </data>
+  <data name="Preset_SavePrompt" xml:space="preserve">
+    <value>Name für die aktuelle Einstellung der drei Kategorien:</value>
+  </data>
+  <data name="Preset_NameTaken" xml:space="preserve">
+    <value>Dieser Name gehört zu einer festen Voreinstellung. Wähle einen anderen Namen.</value>
+  </data>
+  <data name="Dlg_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Dlg_NameEmpty" xml:space="preserve">
+    <value>Gib einen Namen ein.</value>
+  </data>
+  <data name="Rules_NoOverrides" xml:space="preserve">
+    <value>Keine eigenen Einstellungen für einzelne Texturen.</value>
+  </data>
+  <data name="Rules_Overrides" xml:space="preserve">
+    <value>{0} Texturen mit eigener Einstellung.</value>
+  </data>
+  <data name="Rules_Reset" xml:space="preserve">
+    <value>Zurücksetzen</value>
+  </data>
+  <data name="Rules_ContextHint" xml:space="preserve">
+    <value>Rechtsklick in der Liste ändert Ziel oder Kategorie der markierten Texturen. Mehrere markierst du mit Strg oder Umschalt.</value>
+  </data>
+  <data name="Filter_Overridden" xml:space="preserve">
+    <value>Eigene Einstellungen</value>
+  </data>
+  <data name="Menu_TargetHeader" xml:space="preserve">
+    <value>Ziel für {0} markierte Texturen</value>
+  </data>
+  <data name="Menu_UseRule" xml:space="preserve">
+    <value>Regel der Kategorie verwenden</value>
+  </data>
+  <data name="Menu_Category" xml:space="preserve">
+    <value>Kategorie</value>
+  </data>
+  <data name="Menu_CategoryAuto" xml:space="preserve">
+    <value>Automatisch erkennen</value>
+  </data>
+  <data name="Chip_Own" xml:space="preserve">
+    <value>eigene</value>
+  </data>
+  <data name="Category_Changed" xml:space="preserve">
+    <value>{0} (geändert)</value>
+  </data>
+  <data name="Mode_Label" xml:space="preserve">
+    <value>Ausführung</value>
+  </data>
+  <data name="Mode_Copy" xml:space="preserve">
+    <value>Kopie – komplettes Paket</value>
+  </data>
+  <data name="Mode_Replace" xml:space="preserve">
+    <value>Direkt ersetzen mit Backup</value>
+  </data>
+  <data name="Replace_BackupFolder" xml:space="preserve">
+    <value>Backup-Ordner für die Originale</value>
+  </data>
+  <data name="Replace_Note" xml:space="preserve">
+    <value>Automatisch: auf demselben Laufwerk wie der jeweilige Mod – die Originale werden nur verschoben, das geht schnell. Über „…“ wählst du einen festen Ordner. Über „Backups“ stellst du alles wieder her.</value>
+  </data>
+  <data name="Sim_None" xml:space="preserve">
+    <value>✓ MSFS 2020 und MSFS 2024 laufen nicht.</value>
+  </data>
+  <data name="Sim_Running" xml:space="preserve">
+    <value>✕ {0} läuft. Ersetzen ist erst nach dem Beenden möglich.</value>
+  </data>
+  <data name="Run_StartReplace" xml:space="preserve">
+    <value>Verkleinern und ersetzen</value>
+  </data>
+  <data name="Dlg_SimRunning" xml:space="preserve">
+    <value>{0} läuft. Beende den Simulator, bevor Dateien im Paket ersetzt oder wiederhergestellt werden.</value>
+  </data>
+  <data name="Dlg_ConfirmReplace" xml:space="preserve">
+    <value>{0} Texturen werden im Paket ersetzt. Die Originale werden verschoben nach:{1}{2}{1}{1}Fortfahren?</value>
+  </data>
+  <data name="Dlg_AlreadyReduced" xml:space="preserve">
+    <value>Dieses Paket ist bereits verkleinert (Backup vom {0}).{1}{1}Ein neuer Lauf startet vom Original: Die Originale werden zuerst wiederhergestellt, danach wird mit den aktuellen Regeln neu verkleinert. Fortfahren?</value>
+  </data>
+  <data name="Dlg_ConfirmRestore" xml:space="preserve">
+    <value>Die Originale von „{0}“ werden aus dem Backup vom {1} zurückgeholt. Die verkleinerten Dateien werden dabei gelöscht.{2}{2}Fortfahren?</value>
+  </data>
+  <data name="Msg_Reduced_Title" xml:space="preserve">
+    <value>Dieses Paket ist bereits verkleinert.</value>
+  </data>
+  <data name="Msg_Reduced_Text" xml:space="preserve">
+    <value>Die Originale liegen im Backup vom {0} ({1}). Ein neuer Lauf mit „Direkt ersetzen“ auf eine kleinere Größe startet automatisch vom Original. Für eine größere Größe als jetzt zuerst „Wiederherstellen“ klicken. Eine Kopie würde von den verkleinerten Dateien ausgehen.</value>
+  </data>
+  <data name="Msg_Reduced_Restore" xml:space="preserve">
+    <value>Wiederherstellen</value>
+  </data>
+  <data name="Chip_Reduced" xml:space="preserve">
+    <value>verkleinert · Backup vorhanden</value>
+  </data>
+  <data name="Run_Replaced_Title" xml:space="preserve">
+    <value>Ersetzt.</value>
+  </data>
+  <data name="Run_Replaced_Text" xml:space="preserve">
+    <value>{0} Texturen ersetzt und geprüft, Texturen {1} → {2}. Die Originale liegen in {3}.</value>
+  </data>
+  <data name="Run_ReplacedStatus" xml:space="preserve">
+    <value>Ersetzt: {0} Texturen · {1} → {2}</value>
+  </data>
+  <data name="Restore_Running" xml:space="preserve">
+    <value>Stelle Originale wieder her …</value>
+  </data>
+  <data name="Restore_Done_Title" xml:space="preserve">
+    <value>Wiederhergestellt.</value>
+  </data>
+  <data name="Restore_Done_Text" xml:space="preserve">
+    <value>{0} Dateien zurückgeholt, das Backup wurde entfernt.</value>
+  </data>
+  <data name="Restore_Partial_Text" xml:space="preserve">
+    <value>{0} Dateien zurückgeholt. {1} Dateien wurden seit dem Verkleinern verändert (z. B. durch ein Update) und blieben unangetastet; ihre Originale bleiben im Backup.</value>
+  </data>
+  <data name="Restore_Failed_Title" xml:space="preserve">
+    <value>Wiederherstellen fehlgeschlagen.</value>
+  </data>
+  <data name="Backups_Title" xml:space="preserve">
+    <value>Backups</value>
+  </data>
+  <data name="Backups_Refresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Backups_Summary" xml:space="preserve">
+    <value>{0} Backups · {1} Originale gesichert</value>
+  </data>
+  <data name="Backups_Created" xml:space="preserve">
+    <value>Erstellt {0}</value>
+  </data>
+  <data name="Backups_Files" xml:space="preserve">
+    <value>{0} Dateien · Texturen {1} → {2}</value>
+  </data>
+  <data name="Backups_Incomplete" xml:space="preserve">
+    <value>unvollständig – Wiederherstellen empfohlen</value>
+  </data>
+  <data name="Backups_Restore" xml:space="preserve">
+    <value>Wiederherstellen</value>
+  </data>
+  <data name="Backups_OpenFolder" xml:space="preserve">
+    <value>Ordner öffnen</value>
+  </data>
+  <data name="Backups_Missing" xml:space="preserve">
+    <value>Paket nicht gefunden</value>
+  </data>
+  <data name="Preset_All" xml:space="preserve">
+    <value>Alles {0}</value>
+  </data>
+  <data name="Convert_NoUpscale" xml:space="preserve">
+    <value>Regel {0} wäre größer – bleibt Original (nie vergrößern)</value>
+  </data>
+  <data name="Convert_CategoryInfoOne" xml:space="preserve">
+    <value>{0} Textur, größte {1}</value>
+  </data>
+  <data name="Col_Sim" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Col_Textures" xml:space="preserve">
+    <value>Texturen</value>
+  </data>
+  <data name="Col_Before" xml:space="preserve">
+    <value>Vorher</value>
+  </data>
+  <data name="Col_After" xml:space="preserve">
+    <value>Nachher</value>
+  </data>
+  <data name="Col_Saved" xml:space="preserve">
+    <value>Einsparung</value>
+  </data>
+  <data name="Col_Hints" xml:space="preserve">
+    <value>Hinweise</value>
+  </data>
+  <data name="Columns_Title" xml:space="preserve">
+    <value>Spalten anzeigen</value>
+  </data>
+  <data name="Columns_Hint" xml:space="preserve">
+    <value>Rechtsklick: weitere Spalten ein- oder ausblenden</value>
+  </data>
+  <data name="Format_2024" xml:space="preserve">
+    <value>2024-Format</value>
+  </data>
+  <data name="Format_2020" xml:space="preserve">
+    <value>2020-Format</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Settings_LangSystem" xml:space="preserve">
+    <value>Automatisch (Windows-Sprache)</value>
+  </data>
+  <data name="Settings_LanguageHint" xml:space="preserve">
+    <value>Automatisch: Deutsch bei deutschem Windows, sonst Englisch.</value>
+  </data>
+  <data name="Settings_RestartNeeded" xml:space="preserve">
+    <value>Wird nach einem Neustart der App wirksam.</value>
+  </data>
+  <data name="Settings_Restart" xml:space="preserve">
+    <value>Jetzt neu starten</value>
+  </data>
+  <data name="Settings_Backup" xml:space="preserve">
+    <value>Backup-Ordner für „Direkt ersetzen“</value>
+  </data>
+  <data name="Settings_BackupAuto" xml:space="preserve">
+    <value>Automatisch: auf demselben Laufwerk wie das Paket (schnell, nie im Community-Ordner)</value>
+  </data>
+  <data name="Settings_BackupFixed" xml:space="preserve">
+    <value>Fester Ordner</value>
+  </data>
+  <data name="Settings_BackupPick" xml:space="preserve">
+    <value>Backup-Ordner wählen</value>
+  </data>
+  <data name="Settings_BackupHint" xml:space="preserve">
+    <value>Liegt der feste Ordner auf einem anderen Laufwerk als das Paket, werden die Originale kopiert statt verschoben. Das dauert länger.</value>
+  </data>
+  <data name="Settings_Columns" xml:space="preserve">
+    <value>Tabellenspalten</value>
+  </data>
+  <data name="Settings_ColumnsHint" xml:space="preserve">
+    <value>Zusätzliche Spalten blendest du mit Rechtsklick auf eine Spaltenüberschrift ein oder aus.</value>
+  </data>
+  <data name="Settings_ResetColumns" xml:space="preserve">
+    <value>Spalten zurücksetzen</value>
+  </data>
+  <data name="Scan_ProgressMods" xml:space="preserve">
+    <value>{0} von {1} Mods gelesen · {2}</value>
+  </data>
+  <data name="Mods_Title" xml:space="preserve">
+    <value>Gefundene Mods</value>
+  </data>
+  <data name="Mods_Summary" xml:space="preserve">
+    <value>{0} Mods · {1} Texturen · bei {2} Mods wird etwas verkleinert · Einsparung {3}</value>
+  </data>
+  <data name="Mods_Hint" xml:space="preserve">
+    <value>Nur angehakte Mods werden verkleinert; abgewählte bleiben unverändert und sind in der Texturliste ausgeblendet. Ein Klick auf einen Mod zeigt in der Liste nur seine Texturen.</value>
+  </data>
+  <data name="Mods_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Mods_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="Mods_Linked" xml:space="preserve">
+    <value>verknüpft → {0}</value>
+  </data>
+  <data name="Mods_HintNoMips" xml:space="preserve">
+    <value>{0} ohne Mipmaps</value>
+  </data>
+  <data name="Mods_HintUncompressed" xml:space="preserve">
+    <value>{0} unkomprimiert</value>
+  </data>
+  <data name="Mods_HintUnsupported" xml:space="preserve">
+    <value>{0} nicht lesbar</value>
+  </data>
+  <data name="Mods_HintNested" xml:space="preserve">
+    <value>verschachteltes Paket</value>
+  </data>
+  <data name="Mods_HintThumbs" xml:space="preserve">
+    <value>Vorschaubild übergroß</value>
+  </data>
+  <data name="Col_Mod" xml:space="preserve">
+    <value>Mod</value>
+  </data>
+  <data name="List_AllMods" xml:space="preserve">
+    <value>Alle Mods</value>
+  </data>
+  <data name="Chip_Mods" xml:space="preserve">
+    <value>{0} Mods</value>
+  </data>
+  <data name="Chip_LinkedMods" xml:space="preserve">
+    <value>{0} verknüpft</value>
+  </data>
+  <data name="Chip_ReducedMods" xml:space="preserve">
+    <value>{0} bereits verkleinert</value>
+  </data>
+  <data name="Summary_Mods" xml:space="preserve">
+    <value>{0} von {1} Mods ausgewählt · </value>
+  </data>
+  <data name="Run_StartMods" xml:space="preserve">
+    <value>{0} Mods verkleinern</value>
+  </data>
+  <data name="Run_StartReplaceMods" xml:space="preserve">
+    <value>{0} Mods verkleinern und ersetzen</value>
+  </data>
+  <data name="Run_ProgressMod" xml:space="preserve">
+    <value>Mod {0} von {1}: {2} · {3} von {4} Dateien</value>
+  </data>
+  <data name="Run_ReplacedMods_Text" xml:space="preserve">
+    <value>{0} Mods ersetzt und geprüft ({1} Texturen), Texturen {2} → {3}. Die Originale liegen in {4}.</value>
+  </data>
+  <data name="Run_ReplacedSkipped" xml:space="preserve">
+    <value>Übersprungen (schon verkleinert): {0}.</value>
+  </data>
+  <data name="Run_ReplacedFailed" xml:space="preserve">
+    <value>Fehler bei: {0}.</value>
+  </data>
+  <data name="Run_CancelledMods" xml:space="preserve">
+    <value>Abgebrochen – bereits ersetzte Mods behalten ihr Backup und lassen sich unter „Backups“ wiederherstellen.</value>
+  </data>
+  <data name="Dlg_ConfirmReplaceMods" xml:space="preserve">
+    <value>{0} Mods werden direkt verkleinert ({1} Texturen). Die Originale werden verschoben nach:{2}{3}{4}{2}{2}Fortfahren?</value>
+  </data>
+  <data name="Dlg_SkipReduced" xml:space="preserve">
+    <value>{0} Mods wurden schon verkleinert und werden übersprungen. Stelle sie zuerst wieder her, wenn sie mit den neuen Regeln verkleinert werden sollen.</value>
+  </data>
+  <data name="Dlg_NothingToReplace" xml:space="preserve">
+    <value>Alle ausgewählten Mods wurden schon verkleinert. Stelle sie zuerst wieder her („Alle wiederherstellen“ oder unter „Backups“).</value>
+  </data>
+  <data name="Dlg_ConfirmRestoreMods" xml:space="preserve">
+    <value>Die Originale von {0} Mods werden aus ihren Backups zurückgeholt. Die verkleinerten Dateien werden dabei gelöscht.{1}{1}Fortfahren?</value>
+  </data>
+  <data name="Restore_RunningMod" xml:space="preserve">
+    <value>Stelle Originale wieder her … Mod {0} von {1}: {2}</value>
+  </data>
+  <data name="Restore_DoneMods_Text" xml:space="preserve">
+    <value>{0} Mods wiederhergestellt.</value>
+  </data>
+  <data name="Restore_PartialMods" xml:space="preserve">
+    <value>Bei {0} Mods wurden Dateien seit dem Verkleinern verändert; deren Originale bleiben im Backup.</value>
+  </data>
+  <data name="Msg_ReducedMods_Title" xml:space="preserve">
+    <value>{0} Mods sind bereits verkleinert.</value>
+  </data>
+  <data name="Msg_ReducedMods_Text" xml:space="preserve">
+    <value>Ihre Originale liegen im Backup. Beim direkten Ersetzen werden sie übersprungen; eine Kopie würde von den verkleinerten Dateien ausgehen.</value>
+  </data>
+  <data name="Msg_Reduced_RestoreAll" xml:space="preserve">
+    <value>Alle wiederherstellen</value>
+  </data>
+  <data name="Convert_NoteMods" xml:space="preserve">
+    <value>Gleiche Unterordner wie im gewählten Ordner. Lass im Simulator immer nur eine Version eines Mods aktiv.</value>
+  </data>
+  <data name="Convert_OutputResultMods" xml:space="preserve">
+    <value>Ergebnis: alle Mods in diesem Ordner, z. B. {0}</value>
+  </data>
+  <data name="Dlg_ExistsMods" xml:space="preserve">
+    <value>{0} Mods liegen schon im Ausgabeordner.{1}{1}Sollen sie durch das neue Ergebnis ersetzt werden? Andere Mods dort bleiben unverändert.</value>
+  </data>
+  <data name="Run_DoneModsText" xml:space="preserve">
+    <value>{0} Mods geschrieben und geprüft: {1} Texturen verlustfrei verkleinert, {2} neu berechnet. Texturen {3} → {4}. Die Mods liegen unter ihrem Originalnamen in {5}. Lass im Simulator immer nur eine Version eines Mods aktiv.</value>
+  </data>
+  <data name="Run_CancelledCopy" xml:space="preserve">
+    <value>Abgebrochen – bereits fertige Mods bleiben als Kopie erhalten, der unterbrochene wurde verworfen.</value>
+  </data>
+  <data name="Progress_Overall" xml:space="preserve">
+    <value>Gesamt: {0} %</value>
+  </data>
+  <data name="Progress_Current" xml:space="preserve">
+    <value>{0}: {1} %</value>
+  </data>
+  <data name="Progress_File" xml:space="preserve">
+    <value>Datei: {0}</value>
+  </data>
+  <data name="Output_BlockedTitle" xml:space="preserve">
+    <value>Es gibt schon einen Ausgabeordner.</value>
+  </data>
+  <data name="Output_Blocked" xml:space="preserve">
+    <value>„{0}“ existiert bereits. Verschiebe oder lösche diesen Ordner zuerst – solange er da ist, kann nicht weitergearbeitet werden.</value>
+  </data>
+  <data name="Msg_NoTextures_Title" xml:space="preserve">
+    <value>{0} Mods ohne Texturen ausgeblendet.</value>
+  </data>
+  <data name="Msg_NoTextures_Text" xml:space="preserve">
+    <value>Darin gibt es nichts zu verkleinern: {0}.</value>
+  </data>
+  <data name="Settings_Reports" xml:space="preserve">
+    <value>Fehlersuche</value>
+  </data>
+  <data name="Settings_ReportsOption" xml:space="preserve">
+    <value>Nach jedem Lauf einen Bericht als Textdatei speichern</value>
+  </data>
+  <data name="Settings_ReportsHint" xml:space="preserve">
+    <value>Nur zur Fehlersuche nötig. Der Bericht liegt dann im Ausgabeordner (bzw. beim direkten Ersetzen im Backup).</value>
+  </data>
+  <data name="Result_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Replace_BackupAuto" xml:space="preserve">
+    <value>Automatisch</value>
+  </data>
+  <data name="Replace_BackupFixedNote" xml:space="preserve">
+    <value>Fester Backup-Ordner – gespeichert in den Einstellungen und für alle Läufe gültig. Liegt er auf einem anderen Laufwerk als ein Mod, werden dessen Originale kopiert statt verschoben (dauert länger). Über „Backups“ stellst du alles wieder her.</value>
+  </data>
+  <data name="Dlg_BackupInside" xml:space="preserve">
+    <value>Der Backup-Ordner darf nicht im gewählten Ordner oder in einem Mod liegen – die Backups würden sonst als Mods eingelesen. Wähle einen Ordner außerhalb.</value>
+  </data>
+  <data name="Backups_DeleteAll" xml:space="preserve">
+    <value>Alle Backups löschen</value>
+  </data>
+  <data name="Backups_DeleteAllHint" xml:space="preserve">
+    <value>Löscht alle gefundenen Backups endgültig. Danach lässt sich kein Mod mehr wiederherstellen.</value>
+  </data>
+  <data name="Dlg_DeleteAllBackups" xml:space="preserve">
+    <value>Achtung: {0} Backups ({1} Originaltexturen) werden endgültig gelöscht.{2}{2}Die Mods behalten ihre verkleinerten Texturen, lassen sich danach aber NICHT mehr in den Originalzustand zurücksetzen. Das kann nicht rückgängig gemacht werden.{2}{2}Wirklich alle Backups löschen?</value>
+  </data>
+  <data name="Dlg_DeleteIncomplete" xml:space="preserve">
+    <value>Darunter sind {0} unvollständige Backups (Ersetzen wurde unterbrochen). Die betroffenen Mods sind dann womöglich nur teilweise verkleinert und lassen sich nicht mehr reparieren.</value>
+  </data>
+  <data name="Dlg_DeleteFailed" xml:space="preserve">
+    <value>Diese Backups konnten nicht gelöscht werden:{0}{1}</value>
+  </data>
+  <data name="Format_Packed" xml:space="preserve">
+    <value>gepackt</value>
+  </data>
+  <data name="Method_PackedNoLevel" xml:space="preserve">
+    <value>Gepackt – bleibt</value>
+  </data>
+  <data name="Method_Empty" xml:space="preserve">
+    <value>Leer – bleibt</value>
+  </data>
+  <data name="Msg_Empty_Title" xml:space="preserve">
+    <value>{0} leere Texturdateien (0 Byte).</value>
+  </data>
+  <data name="Msg_Empty_Text" xml:space="preserve">
+    <value>So liegen sie schon im Original vor. Es gibt nichts zu verkleinern; sie werden unverändert übernommen.</value>
+  </data>
+  <data name="Msg_Packed_Title" xml:space="preserve">
+    <value>{0} Texturen sind gepackt (MSFS-2024-Format mit gepackten Mip-Stufen).</value>
+  </data>
+  <data name="Msg_Packed_Text" xml:space="preserve">
+    <value>Sie werden verlustfrei verkleinert, indem die vorhandenen kleineren Stufen 1:1 übernommen werden. Neu berechnen oder Mipmaps erzeugen geht bei ihnen nicht – ohne passende Stufe bleiben sie unverändert.</value>
+  </data>
+  <data name="Convert_CompressHint" xml:space="preserve">
+    <value>{0} unkomprimierte Texturen gefunden. Komprimieren dauert lange (Warnung beim Einschalten).</value>
+  </data>
+  <data name="Convert_CompressNone" xml:space="preserve">
+    <value>Keine unkomprimierten Texturen gefunden – nichts zu komprimieren.</value>
+  </data>
+  <data name="Dlg_CompressWarning" xml:space="preserve">
+    <value>Achtung: Das Komprimieren dauert lange.{2}{2}{0} unkomprimierte Texturen werden neu berechnet und nach BC komprimiert (nicht verlustfrei). Geschätzte Dauer: {1} – je nach Prozessor auch deutlich länger.{2}{2}Willst du das wirklich einschalten?</value>
+  </data>
+  <data name="Time_Minutes" xml:space="preserve">
+    <value>ca. {0} Min.</value>
+  </data>
+  <data name="Time_UnderMinute" xml:space="preserve">
+    <value>unter 1 Min.</value>
+  </data>
+  <data name="Time_Remaining" xml:space="preserve">
+    <value>Restzeit: {0}</value>
+  </data>
+  <data name="Time_Estimating" xml:space="preserve">
+    <value>Restzeit wird berechnet …</value>
+  </data>
+  <data name="Missing_Title" xml:space="preserve">
+    <value>Bitte noch einstellen (rot mit * markiert):</value>
+  </data>
+  <data name="Missing_Tooltip" xml:space="preserve">
+    <value>Muss noch eingestellt werden</value>
+  </data>
+  <data name="Missing_Preset" xml:space="preserve">
+    <value>Voreinstellung wählen – oder für jede Kategorie eine Zielgröße</value>
+  </data>
+  <data name="Missing_Mods" xml:space="preserve">
+    <value>Mindestens einen Mod ankreuzen</value>
+  </data>
+  <data name="Missing_Output" xml:space="preserve">
+    <value>Ausgabeordner: {0}</value>
+  </data>
+  <data name="Run_CompressChecked" xml:space="preserve">
+    <value>Nachgeprüft: {0} komprimierte Texturen sind wirklich im BC-Format und kleiner als vorher.</value>
+  </data>
+  <data name="Run_CompressFailed" xml:space="preserve">
+    <value>Nachprüfung der Kompression: {0} Texturen sind NICHT richtig komprimiert: {1}</value>
+  </data>
+  <data name="Dlg_UnexpectedError" xml:space="preserve">
+    <value>Unerwarteter Fehler – die Aktion wurde abgebrochen.{0}{0}{1}</value>
+  </data>
+  <data name="Dlg_BusyRunning" xml:space="preserve">
+    <value>Gerade läuft ein Verkleinern oder Wiederherstellen. Warte, bis es fertig ist.</value>
+  </data>
+  <data name="Scan_FailedTitle" xml:space="preserve">
+    <value>Einlesen fehlgeschlagen.</value>
+  </data>
+  <data name="Run_RereadNeeded" xml:space="preserve">
+    <value>Der Ordner konnte danach nicht neu eingelesen werden – die Anzeige zeigt noch den Stand vor dem Lauf. Bitte „Neu einlesen“ klicken.</value>
+  </data>
+  <data name="Window_Minimize" xml:space="preserve">
+    <value>Minimieren</value>
+  </data>
+  <data name="Window_Maximize" xml:space="preserve">
+    <value>Maximieren</value>
+  </data>
+  <data name="Window_Restore" xml:space="preserve">
+    <value>Wiederherstellen</value>
+  </data>
+  <data name="Window_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Mode_CopyAddOn" xml:space="preserve">
+    <value>Kopie – als Zusatz-Mod</value>
+  </data>
+  <data name="Convert_NoteAddOn" xml:space="preserve">
+    <value>Zusatz-Mod „{0}“ mit nur den verkleinerten Texturen samt .json/.FLAGS, eigener manifest.json und layout.json. In den Community-Ordner (oder Addon Linker) neben das Original legen – das Original bleibt unverändert und aktiv. Nach einem Update des Originals neu erzeugen.</value>
+  </data>
+  <data name="Convert_NoteModsAddOn" xml:space="preserve">
+    <value>Je Mod ein Zusatz-Mod „zzz-downscaler24k-&lt;Name&gt;“ mit nur den verkleinerten Texturen samt .json/.FLAGS, eigener manifest.json und layout.json. Neben die Originale legen – die Originale bleiben unverändert und aktiv. Nach einem Update eines Originals neu erzeugen.</value>
+  </data>
+  <data name="Run_Done_TextAddOn" xml:space="preserve">
+    <value>{0} Texturen verlustfrei verkleinert, {1} neu berechnet, alle geprüft. Texturen {2} → {3}. Der Zusatz-Mod liegt in {4}. Leg ihn neben das Original in den Community-Ordner (oder Addon Linker); das Original bleibt aktiv.</value>
+  </data>
+  <data name="Run_DoneModsTextAddOn" xml:space="preserve">
+    <value>{0} Zusatz-Mods geschrieben und geprüft: {1} Texturen verlustfrei verkleinert, {2} neu berechnet. Texturen {3} → {4}. Sie liegen in {5}. Leg sie neben die Originale; die Originale bleiben aktiv.</value>
+  </data>
+  <data name="Run_CancelledPartial" xml:space="preserve">
+    <value>Verkleinern abgebrochen.</value>
+  </data>
+  <data name="Output_BlockedForeign" xml:space="preserve">
+    <value>„{0}“ enthält schon Dateien, die nicht von DownScaler24K stammen. Wähle einen anderen (leeren) Ausgabeordner – dieser wird nicht angetastet.</value>
+  </data>
+</root>
