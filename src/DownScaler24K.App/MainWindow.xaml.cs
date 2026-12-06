@@ -29,6 +29,21 @@ public partial class MainWindow : Window
             await vm.Package.OpenAsync(args[1]);
     }
 
+    /// <summary>
+    /// Closing in the middle of a run (above all while originals are being replaced) could leave an add-on half done,
+    /// so the window stays open until the work is finished or cancelled.
+    /// </summary>
+    protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
+    {
+        if (Services.BusyMarker.IsBusy)
+        {
+            e.Cancel = true;
+            MessageBox.Show(this, Strings.Dlg_BusyRunning, Strings.Dlg_Title, MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        base.OnClosing(e);
+    }
+
     // ---- Own caption buttons ----
 
     private void OnMinimize(object sender, RoutedEventArgs e) => SystemCommands.MinimizeWindow(this);

@@ -204,6 +204,9 @@ public sealed partial class PackageViewModel : ObservableObject
      NotifyPropertyChangedFor(nameof(ShowRunProgress), nameof(IsIdle))]
     private bool isRunning;
 
+    /// <summary>The installer must not close the app while it works (see BusyMarker).</summary>
+    partial void OnIsRunningChanged(bool value) => Services.BusyMarker.Set(this, value);
+
     /// <summary>A restore is going (counts as running, but has no progress bars and cannot be cancelled).</summary>
     [ObservableProperty, NotifyPropertyChangedFor(nameof(ShowRunProgress))] private bool isRestoring;
 

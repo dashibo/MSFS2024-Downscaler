@@ -1,6 +1,6 @@
 # DownScaler24K – by kobiwaldi
 
-**Version 1.3.0** · Windows 10/11 (64-bit) · for Microsoft Flight Simulator 2024 and 2020
+**Version 1.3.1** · Windows 10/11 (64-bit) · for Microsoft Flight Simulator 2024 and 2020
 
 DownScaler24K makes the textures of your add-ons smaller – for example from 8K or 4K down to 2K – so the simulator needs less VRAM, loads faster and stutters less. It works on MSFS 2024 textures (KTX2) and MSFS 2020 textures (DDS).
 
@@ -15,6 +15,8 @@ Get the files from the [latest release](https://github.com/dashibo/MSFS2024-Down
 - **Installer** – `DownScaler24K-Setup-<version>.exe`
   - Installs for your user account only, without administrator rights.
   - Adds a Start menu entry and, if you want, a desktop icon.
+  - Run a newer setup over an installed version to update it: the setup recognises the installation and updates it in place. An open DownScaler24K is closed first – never while it is reducing, replacing or restoring. Settings, presets and backups are kept.
+  - It does not install while Microsoft Flight Simulator is running, and it asks before replacing a newer version with an older one.
   - Uninstall under *Windows Settings → Apps → Installed apps*.
 - **Portable** – `DownScaler24K.exe`
   - Put the file into any folder you can write to (for example `C:\Tools\DownScaler24K`) and start it.
@@ -79,7 +81,7 @@ If something is still missing (no preset chosen, no add-on ticked, output folder
   - If replacing fails half-way, everything is put back. An original that cannot be put back at that moment (locked file) stays safe in its backup and can be restored later on the *Backups* page.
   - Backups and add-on mods made by the app are never read in as add-ons again.
   - A texture that hangs is stopped after 3 minutes without progress, with an error message naming the file.
-  - The run can be cancelled at any time.
+  - The run can be cancelled at any time. While it runs, the window cannot be closed – cancel the run first.
 - **Backups page:** lists all backups and restores the originals with one click. Files changed after the replace (e.g. by an add-on update) are left alone. *Delete all backups* asks for confirmation first – after that, the originals are gone.
 
 ## Settings (gear icon)
@@ -103,6 +105,18 @@ DownScaler24K is free, without ads and without collecting data. If it saves you 
 ---
 
 ## Changelog
+
+### v1.3.1 – 6 December 2026
+
+**New – installer**
+- Recognises an installed version and updates it in place, with its own "Ready to update" page. Folder and desktop icon are taken over; settings, presets and backups are kept.
+- An open DownScaler24K is closed before updating – but never while it is reducing, replacing or restoring; then the setup waits and offers *Retry*.
+- Does not install while Microsoft Flight Simulator 2020 or 2024 is running (checked at the start and again right before files are replaced).
+- Asks before replacing a newer installed version with an older one.
+- A silent update (`/VERYSILENT`) restarts the app if it had to close it. Uninstalling closes an open app first.
+
+**Fixed**
+- The window could be closed in the middle of a run, for example while originals were being replaced, which could leave an add-on half done. It now stays open until the run is finished or cancelled.
 
 ### v1.3.0 – 6 December 2026
 

@@ -44,6 +44,7 @@ public sealed partial class BackupsViewModel : ObservableObject
     public ObservableCollection<BackupRowViewModel> Items { get; } = [];
     [ObservableProperty, NotifyCanExecuteChangedFor(nameof(DeleteAllCommand))] private bool isEmpty = true;
     [ObservableProperty, NotifyCanExecuteChangedFor(nameof(DeleteAllCommand), nameof(RestoreCommand))] private bool isBusy;
+    partial void OnIsBusyChanged(bool value) => Services.BusyMarker.Set(this, value);
     [ObservableProperty] private string summary = "";
 
     [RelayCommand]
