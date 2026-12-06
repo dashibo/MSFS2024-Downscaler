@@ -1,6 +1,6 @@
 ﻿# DownScaler24K – Funktionsplan Version 1
 
-Stand: 01.12.2026 · Titel in der App: „DownScaler24K - by kobiwaldi v1.2.1“ (Version kommt aus `<Version>` in DownScaler24K.App.csproj) („Scaler“ in Akzentblau, „24K“ in Gold und fett)
+Stand: 01.12.2026 · Titel in der App: „DownScaler24K - by kobiwaldi v1.3“ (Version kommt aus `<Version>` in DownScaler24K.App.csproj) („Scaler“ in Akzentblau, „24K“ in Gold und fett)
 
 Design-Vorschau: `design/Downscaler24K-Design.html` · App-Icon: `design/DownScaler24K-icon.svg`
 

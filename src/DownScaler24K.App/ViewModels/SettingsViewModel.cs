@@ -16,8 +16,12 @@ public sealed partial class SettingsViewModel : ObservableObject
     private readonly string _startLanguage;
     private bool _loading;
 
-    public SettingsViewModel()
+    /// <summary>Update check and links (shared with the main window).</summary>
+    public UpdateViewModel Updates { get; }
+
+    public SettingsViewModel(UpdateViewModel updates)
     {
+        Updates = updates;
         _loading = true;
         var s = SettingsService.Load();
         _startLanguage = s.Language;

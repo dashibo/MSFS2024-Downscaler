@@ -23,7 +23,9 @@ public partial class MainWindow : Window
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
         string[] args = Environment.GetCommandLineArgs();
-        if (args.Length > 1 && Directory.Exists(args[1]) && DataContext is MainViewModel vm)
+        if (DataContext is not MainViewModel vm) return;
+        _ = vm.Updates.CheckAtStartupAsync();   // only when switched on in the settings, at most about once a day
+        if (args.Length > 1 && Directory.Exists(args[1]))
             await vm.Package.OpenAsync(args[1]);
     }
 

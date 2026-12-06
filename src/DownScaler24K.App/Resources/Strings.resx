@@ -876,4 +876,73 @@
   <data name="Output_BlockedForeign" xml:space="preserve">
     <value>„{0}“ enthält schon Dateien, die nicht von DownScaler24K stammen. Wähle einen anderen (leeren) Ausgabeordner – dieser wird nicht angetastet.</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Update_Current" xml:space="preserve">
+    <value>Installierte Version: {0}</value>
+  </data>
+  <data name="Update_CheckAtStartup" xml:space="preserve">
+    <value>Beim Start nach einer neuen Version suchen</value>
+  </data>
+  <data name="Update_CheckHint" xml:space="preserve">
+    <value>Fragt höchstens einmal am Tag bei GitHub nach der neuesten Version. Dabei wird nichts über dich oder deinen PC gesendet. Installiert wird nie von selbst, sondern erst nach deinem Klick.</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Jetzt prüfen</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Suche nach einer neuen Version …</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>Du hast die neueste Version ({0}).</value>
+  </data>
+  <data name="Update_NoRelease" xml:space="preserve">
+    <value>Auf GitHub ist noch keine Version veröffentlicht.</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>Version {0} ist verfügbar (installiert: {1}).</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>Die Prüfung ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>Jetzt aktualisieren</value>
+  </data>
+  <data name="Update_ReleasePage" xml:space="preserve">
+    <value>Was ist neu?</value>
+  </data>
+  <data name="Update_Dismiss" xml:space="preserve">
+    <value>Hinweis schließen</value>
+  </data>
+  <data name="Update_Confirm" xml:space="preserve">
+    <value>Version {0} herunterladen und installieren? (installiert: {1}){2}{2}Die App lädt die neue Version von GitHub, prüft sie gegen die veröffentlichte Prüfsumme und startet danach neu. Einstellungen und Backups bleiben erhalten.</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Lade neue Version … {0} %</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Aktualisierung fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Update_FailedDialog" xml:space="preserve">
+    <value>Die Aktualisierung ist fehlgeschlagen:{1}{0}{1}{1}Es wurde nichts verändert. Du kannst die neue Version auch über „Was ist neu?“ von der Release-Seite laden.</value>
+  </data>
+  <data name="Update_ManualOnly" xml:space="preserve">
+    <value>Version {0} kann hier nicht automatisch installiert werden (das Release enthält keine einzelne EXE mit Prüfsumme, oder dies ist ein Entwicklungs-Build).{1}{1}Release-Seite im Browser öffnen?</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Über DownScaler24K</value>
+  </data>
+  <data name="About_Text" xml:space="preserve">
+    <value>Kostenlos, ohne Werbung und ohne Datensammlung. Wenn dir die App Zeit oder VRAM spart, freue ich mich über einen Kaffee.</value>
+  </data>
+  <data name="About_Project" xml:space="preserve">
+    <value>Projektseite auf GitHub</value>
+  </data>
+  <data name="Kofi_Button" xml:space="preserve">
+    <value>Auf Ko-fi unterstützen</value>
+  </data>
+  <data name="Kofi_Tooltip" xml:space="preserve">
+    <value>Öffnet ko-fi.com/devnull53891 im Browser</value>
+  </data>
 </root>

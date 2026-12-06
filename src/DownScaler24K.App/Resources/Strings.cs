@@ -301,4 +301,27 @@ public static class Strings
     public static string Run_DoneModsTextAddOn => Get();
     public static string Run_CancelledPartial => Get();
     public static string Output_BlockedForeign => Get();
+    public static string Update_Title => Get();
+    public static string Update_Current => Get();
+    public static string Update_CheckAtStartup => Get();
+    public static string Update_CheckHint => Get();
+    public static string Update_CheckNow => Get();
+    public static string Update_Checking => Get();
+    public static string Update_UpToDate => Get();
+    public static string Update_NoRelease => Get();
+    public static string Update_Available => Get();
+    public static string Update_CheckFailed => Get();
+    public static string Update_Install => Get();
+    public static string Update_ReleasePage => Get();
+    public static string Update_Dismiss => Get();
+    public static string Update_Confirm => Get();
+    public static string Update_Downloading => Get();
+    public static string Update_Failed => Get();
+    public static string Update_FailedDialog => Get();
+    public static string Update_ManualOnly => Get();
+    public static string About_Title => Get();
+    public static string About_Text => Get();
+    public static string About_Project => Get();
+    public static string Kofi_Button => Get();
+    public static string Kofi_Tooltip => Get();
 }

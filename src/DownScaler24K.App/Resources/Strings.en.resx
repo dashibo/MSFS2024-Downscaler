@@ -876,4 +876,73 @@
   <data name="Output_BlockedForeign" xml:space="preserve">
     <value>“{0}” already contains files that were not made by DownScaler24K. Choose another (empty) output folder – this one is not touched.</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Update_Current" xml:space="preserve">
+    <value>Installed version: {0}</value>
+  </data>
+  <data name="Update_CheckAtStartup" xml:space="preserve">
+    <value>Look for a new version at startup</value>
+  </data>
+  <data name="Update_CheckHint" xml:space="preserve">
+    <value>Asks GitHub for the latest version at most once a day. Nothing about you or your PC is sent. Nothing is ever installed by itself, only after your click.</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Check now</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Looking for a new version …</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>You have the latest version ({0}).</value>
+  </data>
+  <data name="Update_NoRelease" xml:space="preserve">
+    <value>No version has been published on GitHub yet.</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>Version {0} is available (installed: {1}).</value>
+  </data>
+  <data name="Update_CheckFailed" xml:space="preserve">
+    <value>The check failed: {0}</value>
+  </data>
+  <data name="Update_Install" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="Update_ReleasePage" xml:space="preserve">
+    <value>What's new?</value>
+  </data>
+  <data name="Update_Dismiss" xml:space="preserve">
+    <value>Close notice</value>
+  </data>
+  <data name="Update_Confirm" xml:space="preserve">
+    <value>Download and install version {0}? (installed: {1}){2}{2}The app downloads the new version from GitHub, checks it against the published checksum and then restarts. Settings and backups are kept.</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Downloading the new version … {0} %</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Update failed: {0}</value>
+  </data>
+  <data name="Update_FailedDialog" xml:space="preserve">
+    <value>The update failed:{1}{0}{1}{1}Nothing was changed. You can also get the new version from the release page (“What's new?”).</value>
+  </data>
+  <data name="Update_ManualOnly" xml:space="preserve">
+    <value>Version {0} cannot be installed automatically here (the release has no single EXE with a checksum, or this is a development build).{1}{1}Open the release page in the browser?</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>About DownScaler24K</value>
+  </data>
+  <data name="About_Text" xml:space="preserve">
+    <value>Free, without ads and without collecting data. If the app saves you time or VRAM, I'm happy about a coffee.</value>
+  </data>
+  <data name="About_Project" xml:space="preserve">
+    <value>Project page on GitHub</value>
+  </data>
+  <data name="Kofi_Button" xml:space="preserve">
+    <value>Support on Ko-fi</value>
+  </data>
+  <data name="Kofi_Tooltip" xml:space="preserve">
+    <value>Opens ko-fi.com/devnull53891 in the browser</value>
+  </data>
 </root>

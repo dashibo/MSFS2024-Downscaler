@@ -72,5 +72,53 @@
                 </StackPanel>
             </DockPanel>
         </Border>
+
+        <!-- Updates over GitHub Releases (the check at startup is opt-in) -->
+        <Border Style="{StaticResource Card}" Margin="0,10,0,0" DataContext="{Binding Updates}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding CurrentVersion}" Style="{StaticResource SecondaryText}" VerticalAlignment="Center" />
+                    <TextBlock Text="{x:Static res:Strings.Update_Title}" Style="{StaticResource SectionTitle}" />
+                </DockPanel>
+                <CheckBox Content="{x:Static res:Strings.Update_CheckAtStartup}" IsChecked="{Binding CheckAtStartup}" />
+                <TextBlock Text="{x:Static res:Strings.Update_CheckHint}" Style="{StaticResource SecondaryText}" FontSize="12" Margin="28,4,0,0" TextWrapping="Wrap" />
+                <DockPanel Margin="0,12,0,0">
+                    <Button DockPanel.Dock="Left" Content="{x:Static res:Strings.Update_CheckNow}" Command="{Binding CheckNowCommand}" VerticalAlignment="Center" />
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                                Visibility="{Binding HasUpdate, Converter={StaticResource BoolToVis}}">
+                        <Button Content="{x:Static res:Strings.Update_ReleasePage}" Command="{Binding OpenReleasePageCommand}" Margin="8,0,0,0" />
+                        <Button Content="{x:Static res:Strings.Update_Install}" Command="{Binding InstallCommand}" Style="{DynamicResource AccentButtonStyle}" Margin="8,0,0,0" />
+                    </StackPanel>
+                    <TextBlock x:Name="UpdateStatus" Text="{Binding Status}" Margin="12,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding StatusIsError}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </DockPanel>
+                <ProgressBar Maximum="100" Value="{Binding Progress, Mode=OneWay}" Height="4" Margin="0,10,0,0"
+                             Visibility="{Binding IsInstalling, Converter={StaticResource BoolToVis}}" />
+            </StackPanel>
+        </Border>
+
+        <!-- About and voluntary support -->
+        <Border Style="{StaticResource Card}" Margin="0,10,0,0" DataContext="{Binding Updates}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,0,0">
+                    <Button Style="{StaticResource KofiButton}" Content="{x:Static res:Strings.Kofi_Button}" Command="{Binding OpenKofiCommand}"
+                            ToolTip="{x:Static res:Strings.Kofi_Tooltip}" AutomationProperties.Name="{x:Static res:Strings.Kofi_Button}" />
+                    <Button Content="{x:Static res:Strings.About_Project}" Command="{Binding OpenRepoCommand}" Margin="0,8,0,0" HorizontalAlignment="Stretch" />
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{x:Static res:Strings.About_Title}" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{x:Static res:Strings.About_Text}" Style="{StaticResource SecondaryText}" Margin="0,4,0,0" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
     </StackPanel>
 </UserControl>

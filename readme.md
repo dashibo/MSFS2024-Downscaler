@@ -1,6 +1,6 @@
 # DownScaler24K – by kobiwaldi
 
-**Version 1.2.1** · Windows 10/11 (64-bit) · for Microsoft Flight Simulator 2024 and 2020
+**Version 1.3.0** · Windows 10/11 (64-bit) · for Microsoft Flight Simulator 2024 and 2020
 
 DownScaler24K makes the textures of your add-ons smaller – for example from 8K or 4K down to 2K – so the simulator needs less VRAM, loads faster and stutters less. It works on MSFS 2024 textures (KTX2) and MSFS 2020 textures (DDS).
 
@@ -10,13 +10,25 @@ DownScaler24K makes the textures of your add-ons smaller – for example from 8K
 
 ## Installation
 
-1. Unpack the zip into any folder (for example `C:\Tools\DownScaler24K`).
-2. Start `DownScaler24K.exe`.
+Get the files from the [latest release](https://github.com/dashibo/MSFS2024-Downscaler/releases/latest). There are two ways:
 
-No installation and no extra runtime needed – everything is included in the single exe.
-The first start can take a few seconds while Windows checks the file.
+- **Installer** – `DownScaler24K-Setup-<version>.exe`
+  - Installs for your user account only, without administrator rights.
+  - Adds a Start menu entry and, if you want, a desktop icon.
+  - Uninstall under *Windows Settings → Apps → Installed apps*.
+- **Portable** – `DownScaler24K.exe`
+  - Put the file into any folder you can write to (for example `C:\Tools\DownScaler24K`) and start it.
+  - Uninstall: delete the file.
 
-**Uninstall:** delete the folder. Settings are stored in `%AppData%\DownScaler24K`; delete that folder too if you want to remove everything.
+No extra runtime is needed – everything is included in the exe. The first start can take a few seconds while Windows checks the file. The files are not code-signed, so Windows SmartScreen may ask once ("More info" → "Run anyway").
+
+Settings are stored in `%AppData%\DownScaler24K`. They and your backups are kept when you uninstall; delete that folder too if you want to remove everything.
+
+### Updates
+
+- The app can look for a new version on GitHub. This is **off by default**: switch it on under *Settings → Updates*, or click *Check now* there.
+- Nothing about you or your PC is sent – the app only reads the public release list, at most once a day.
+- A new version is only shown. It is installed after you click *Update now* and confirm: the app downloads the new exe, checks it against the published SHA-256 checksum and restarts. Without a matching checksum nothing is replaced.
 
 ---
 
@@ -77,6 +89,11 @@ If something is still missing (no preset chosen, no add-on ticked, output folder
 - **Backup folder** for "Replace directly": automatic (on the same drive as the add-on) or a fixed folder. This can also be chosen directly on the main page.
 - **Table columns:** right-click a column header to show or hide columns.
 - **Troubleshooting:** optionally save a text report after every run.
+- **Updates:** look for a new version at startup (off by default), *Check now*, and *Update now* when there is one.
+
+## Support
+
+DownScaler24K is free, without ads and without collecting data. If it saves you time or VRAM, you can buy me a coffee: **[ko-fi.com/devnull53891](https://ko-fi.com/devnull53891)**. The same link is in the app (bottom left, and under *Settings*).
 
 ## Known limits
 
@@ -86,6 +103,19 @@ If something is still missing (no preset chosen, no add-on ticked, output folder
 ---
 
 ## Changelog
+
+### v1.3.0 – 6 December 2026
+
+**New**
+- **Update check and self-update over GitHub Releases.**
+  - Off by default; switch it on under *Settings → Updates* or use *Check now*.
+  - A new version is shown in a bar at the top; *Update now* downloads it, checks its SHA-256 checksum and restarts the app.
+  - Nothing about you or your PC is sent.
+- **Installer** (`DownScaler24K-Setup-<version>.exe`): per-user setup without administrator rights, with Start menu entry, optional desktop icon and uninstall entry. The single `DownScaler24K.exe` stays available as the portable version.
+- **Support button:** a Ko-fi link at the bottom of the navigation and under *Settings*.
+
+**Changed**
+- Releases now contain `DownScaler24K.exe`, its checksum file and the installer instead of a zip.
 
 ### v1.2.1 – 3 December 2026
 

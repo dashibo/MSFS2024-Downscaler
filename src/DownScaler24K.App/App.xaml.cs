@@ -8,6 +8,8 @@ public partial class App : Application
 {
     protected override void OnStartup(StartupEventArgs e)
     {
+        // After an update: wait for the old process, remove the EXE it left behind.
+        Updater.OnStartup(e.Args);
         var settings = SettingsService.Load();
         ApplyLanguage(settings.Language);
         // An unexpected error in the window must not close the app silently: show it and keep going.

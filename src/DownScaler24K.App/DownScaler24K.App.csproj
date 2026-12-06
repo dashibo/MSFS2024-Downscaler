@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -10,7 +10,6 @@
     <RootNamespace>DownScaler24K.App</RootNamespace>
     <ApplicationIcon>Assets\DownScaler24K.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.2.1</Version>
     <Product>DownScaler24K</Product>
     <Authors>kobiwaldi</Authors>
     <Company>kobiwaldi</Company>
@@ -31,6 +30,11 @@
 
   <ItemGroup>
     <Resource Include="Assets\DownScaler24K.ico" />
+  </ItemGroup>
+
+  <!-- Version and UpdateRepo come from Directory.Build.props; the repository is stored in the EXE for the update check. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="UpdateRepo" Value="$(UpdateRepo)" />
   </ItemGroup>
 
 </Project>

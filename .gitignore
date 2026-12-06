@@ -10,3 +10,4 @@ Beispiele/
 
 # Built releases are published under GitHub Releases, not in the repository.
 release/
+dist/

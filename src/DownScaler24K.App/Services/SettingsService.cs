@@ -34,6 +34,12 @@ public sealed class AppSettings
     /// <summary>Save a text report after each run (only for troubleshooting).</summary>
     public bool WriteReports { get; set; }
 
+    /// <summary>Ask GitHub for a newer version at startup (off by default; at most about once a day).</summary>
+    public bool CheckUpdates { get; set; }
+
+    /// <summary>When GitHub was asked last (UTC).</summary>
+    public DateTime? LastUpdateCheck { get; set; }
+
     /// <summary>All places where backups may be: used roots plus the default on the system drive.</summary>
     /// <remarks>
     /// Also the automatic folder X:\DownScaler24K_Backup on every fixed drive: backups there are found again even

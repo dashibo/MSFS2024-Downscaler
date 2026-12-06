@@ -88,6 +88,7 @@
     <Grid x:Name="Root">
         <Grid.RowDefinitions>
             <RowDefinition Height="40" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
@@ -122,14 +123,41 @@
             </StackPanel>
         </Grid>
 
+        <!-- A newer version is available (only shown, never installed without a click) -->
+        <Border Grid.Row="1" Margin="12,0,16,8" Padding="14,8" CornerRadius="6" BorderThickness="1"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" Background="{DynamicResource SystemFillColorAttentionBackgroundBrush}"
+                Visibility="{Binding Updates.ShowNotice, Converter={StaticResource BoolToVis}}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="&#xE711;" FontFamily="{StaticResource IconFont}" FontSize="10" Padding="8,4" Margin="8,0,0,0"
+                        VerticalAlignment="Center" Background="Transparent" BorderThickness="0" Command="{Binding Updates.DismissNoticeCommand}"
+                        ToolTip="{x:Static res:Strings.Update_Dismiss}" AutomationProperties.Name="{x:Static res:Strings.Update_Dismiss}" />
+                <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Update_ReleasePage}" Command="{Binding Updates.OpenReleasePageCommand}"
+                        Margin="8,0,0,0" VerticalAlignment="Center" />
+                <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Update_Install}" Command="{Binding Updates.InstallCommand}"
+                        Style="{DynamicResource AccentButtonStyle}" Margin="12,0,0,0" VerticalAlignment="Center" />
+                <TextBlock Text="&#xE896;" FontFamily="{StaticResource IconFont}" FontSize="16" Margin="0,0,12,0" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SystemFillColorAttentionBrush}" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Updates.NoticeText}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <ProgressBar Maximum="100" Value="{Binding Updates.Progress, Mode=OneWay}" Height="4" Margin="0,6,0,0"
+                                 Visibility="{Binding Updates.IsInstalling, Converter={StaticResource BoolToVis}}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
         <!-- Navigation and page -->
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="200" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <ListBox Grid.Column="0" ItemsSource="{Binding NavItems}" SelectedItem="{Binding SelectedNav}"
+            <DockPanel Grid.Column="0">
+            <!-- Voluntary support: always at the bottom of the navigation, on every page -->
+            <Button DockPanel.Dock="Bottom" Style="{StaticResource KofiButton}" Margin="10,8,6,12"
+                    Content="{x:Static res:Strings.Kofi_Button}" Command="{Binding Updates.OpenKofiCommand}"
+                    ToolTip="{x:Static res:Strings.Kofi_Tooltip}" AutomationProperties.Name="{x:Static res:Strings.Kofi_Button}" />
+            <ListBox ItemsSource="{Binding NavItems}" SelectedItem="{Binding SelectedNav}"
                      Background="Transparent" BorderThickness="0" Margin="6,4,6,0">
                 <ListBox.ItemContainerStyle>
                     <!-- Navigation selection: subtle fill plus a short accent bar, as in the design preview. -->
@@ -176,6 +204,7 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
+            </DockPanel>
 
             <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="6,4,16,12" Focusable="False" FocusVisualStyle="{x:Null}">
                 <ContentControl Content="{Binding CurrentPage}" />
@@ -183,7 +212,7 @@
         </Grid>
 
         <!-- Footer: result of the last run, progress while running, action bar -->
-        <Border Grid.Row="2" Padding="16,12" BorderThickness="0,1,0,0"
+        <Border Grid.Row="3" Padding="16,12" BorderThickness="0,1,0,0"
                 BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                 Background="{DynamicResource LayerFillColorDefaultBrush}">
             <StackPanel>

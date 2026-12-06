@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DownScaler24K.App.Resources;
@@ -18,7 +18,8 @@ public sealed partial class MainViewModel : ObservableObject
     {
         Package = new PackageViewModel(text => StatusText = text);
         Backups = new BackupsViewModel(Package);
-        Settings = new SettingsViewModel();
+        Updates = new UpdateViewModel(Package);
+        Settings = new SettingsViewModel(Updates);
         Package.BackupsChanged += () => _ = Backups.Refresh();
         NavItems =
         [
@@ -33,6 +34,9 @@ public sealed partial class MainViewModel : ObservableObject
     public PackageViewModel Package { get; }
     public BackupsViewModel Backups { get; }
     public SettingsViewModel Settings { get; }
+
+    /// <summary>Update check, and the links to the project page and Ko-fi.</summary>
+    public UpdateViewModel Updates { get; }
 
     public ObservableCollection<NavItem> NavItems { get; }
 

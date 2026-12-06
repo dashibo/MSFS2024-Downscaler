@@ -60,6 +60,57 @@
                 <Setter Property="TextWrapping" Value="Wrap" />
             </Style>
 
+            <!-- Ko-fi cup with heart, drawn as line art in the current text colour so it fits both themes. -->
+            <ControlTemplate x:Key="KofiIcon" TargetType="Control">
+                <Viewbox Stretch="Uniform">
+                    <Canvas Width="24" Height="24">
+                        <Path Data="M3.5,6.5 H16.5 V12.5 A5.5,5.5 0 0 1 11,18 H9 A5.5,5.5 0 0 1 3.5,12.5 Z" Stroke="{TemplateBinding Foreground}"
+                              StrokeThickness="1.6" StrokeLineJoin="Round" />
+                        <Path Data="M16.5,8.5 H18 A3,3 0 0 1 18,14.5 H16" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.6"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        <Path Data="M4,21 H16" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        <Path Fill="#E5484D"
+                              Data="M10,15.2 C10,15.2 6.6,13.1 6.6,10.9 C6.6,9.8 7.4,9 8.4,9 C9.1,9 9.7,9.4 10,9.9 C10.3,9.4 10.9,9 11.6,9 C12.6,9 13.4,9.8 13.4,10.9 C13.4,13.1 10,15.2 10,15.2 Z" />
+                    </Canvas>
+                </Viewbox>
+            </ControlTemplate>
+
+            <!-- "Support on Ko-fi": a quiet button in the app's look (not Ko-fi's own colours). Content = the label. -->
+            <Style x:Key="KofiButton" TargetType="Button">
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+                <Setter Property="Padding" Value="12,7" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" CornerRadius="6" BorderThickness="1" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}" Padding="{TemplateBinding Padding}">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}">
+                                    <Control Template="{StaticResource KofiIcon}" Width="20" Height="20" Margin="0,0,10,0" Focusable="False"
+                                             Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" />
+                                    <TextBlock Text="{TemplateBinding Content}" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#E5484D" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlFillColorTertiaryBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource FocusStrokeColorOuterBrush}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
             <BooleanToVisibilityConverter x:Key="BoolToVis" />
             <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
             <conv:NullToCollapsedConverter x:Key="NullToCollapsed" />
