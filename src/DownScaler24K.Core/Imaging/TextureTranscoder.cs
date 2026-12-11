@@ -22,13 +22,25 @@ public sealed record TranscodeRequest(
         var info = entry.Info ?? throw new ArgumentException("Textur ohne lesbaren Kopf.", nameof(entry));
         var mode = info.Format == PixelFormat.BC5 || (entry.Role == TextureRole.Normal && info.Format is PixelFormat.RG8)
             ? SampleMode.Normal
-            : entry.IsSrgb && entry.Role == TextureRole.Color ? SampleMode.Srgb : SampleMode.Linear;
+            : entry.IsSrgb && entry.Role == TextureRole.Color ? SampleMode.Srgb
+            : IsMsfs2024Comp(entry, info) ? SampleMode.OcclusionRoughMetal : SampleMode.Linear;
         // No alpha weighting, even for textures marked as transparent: add-on makers and the MSFS tools average plainly
         // (measured on 531 such textures: their stored mips match plain averaging, Δ 0.05 of 255; alpha weighting was off by 45).
         // Recalculated levels must look like the maker's own ones, or the reduced texture changes colour.
         return new TranscodeRequest(info, factor, mode, AlphaWeighted: false,
             output ?? OutputFormatFor(info.Format, entry.Role), info.IsSrgb, info.IsSigned, generateMipmaps || info.HasMipmaps);
     }
+
+    /// <summary>
+    /// An MSFS 2024 occlusion/roughness/metal texture: a .ktx2 file marked FL_BITMAP_METAL_ROUGH_AO_DATA or named
+    /// "…_COMP", with all three channels. Only shown for MSFS 2024 – for MSFS 2020 (.dds) the makers' mipmaps
+    /// gave no clear picture, so those keep the plain averaging.
+    /// </summary>
+    private static bool IsMsfs2024Comp(TextureEntry entry, TextureInfo info) =>
+        entry.Role == TextureRole.Material
+        && entry.FullPath.EndsWith(".ktx2", StringComparison.OrdinalIgnoreCase)
+        && (info.Format is PixelFormat.BC1 or PixelFormat.BC2 or PixelFormat.BC3 or PixelFormat.BC7 or PixelFormat.RGBA8 or PixelFormat.BGRA8)
+        && (entry.Sidecar?.IsMetalRoughAo == true || TextureClassifier.IsCompName(entry.Name));
 
     /// <summary>
     /// Same format for BC textures. Uncompressed data becomes the matching BC format when <paramref name="compress"/>

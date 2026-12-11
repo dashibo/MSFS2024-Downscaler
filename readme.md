@@ -1,6 +1,6 @@
 # DownScaler24K – by kobiwaldi
 
-**Version 1.3.1** · Windows 10/11 (64-bit) · for Microsoft Flight Simulator 2024 and 2020
+**Version 1.3.2** · Windows 10/11 (64-bit) · for Microsoft Flight Simulator 2024 and 2020
 
 DownScaler24K makes the textures of your add-ons smaller – for example from 8K or 4K down to 2K – so the simulator needs less VRAM, loads faster and stutters less. It works on MSFS 2024 textures (KTX2) and MSFS 2020 textures (DDS).
 
@@ -67,7 +67,7 @@ If something is still missing (no preset chosen, no add-on ticked, output folder
   - The format, the sRGB/UNORM flag and the colour-space description (DFD) of every texture are kept exactly. MSFS 2024 stores even colour textures as UNORM and applies the gamma in the simulator.
   - Recalculating and compressing work in the texture's own colour space and never add a gamma/sRGB lift.
   - This was measured on real add-ons (brightness shift below 1 of 255) and is guarded by automated tests.
-- **Textures without mipmaps** are recalculated in the correct colour space (sRGB, linear, normal maps) and compressed again in the same format. A minimal loss of quality is possible; the app shows how many textures are affected. Optionally, mipmaps can be generated for them.
+- **Textures without mipmaps** are recalculated in the correct colour space (sRGB, linear, normal maps; ambient occlusion in MSFS 2024 material textures like the simulator's compiler does) and compressed again in the same format. A minimal loss of quality is possible; the app shows how many textures are affected. Optionally, mipmaps can be generated for them.
 - **Uncompressed textures** (RGBA8 etc.) keep their format when they are reduced. Optionally they can be compressed to BC7 / BC5:
   - This is off by default, takes a long time (about half a minute per 4K texture, depending on your processor) and asks for confirmation.
   - With the option on, you can also choose a size that keeps the resolution and only compresses.
@@ -105,6 +105,12 @@ DownScaler24K is free, without ads and without collecting data. If it saves you 
 ---
 
 ## Changelog
+
+### v1.3.2 – 11 December 2026
+
+**Fixed**
+- **Material textures without mipmaps (MSFS 2024):** when a COMP texture (ambient occlusion, roughness, metal) had to be recalculated, the ambient-occlusion channel was averaged differently from the simulator's own texture compiler, so shading at hard light/dark edges came out slightly too dark. It is now averaged the same way; measured against the makers' own mipmaps the difference dropped from about 17 to 4 of 255 at such edges.
+- Roughness and metal, colour textures, normal maps and all textures with mipmaps (reduced losslessly) are unchanged. MSFS 2020 textures are unchanged as well.
 
 ### v1.3.1 – 6 December 2026
 

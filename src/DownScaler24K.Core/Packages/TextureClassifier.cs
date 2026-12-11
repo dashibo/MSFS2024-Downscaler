@@ -28,6 +28,9 @@ public static partial class TextureClassifier
         return role == TextureRole.Color ? TextureCategory.ExteriorColor : TextureCategory.ExteriorNormalMaterial;
     }
 
+    /// <summary>"…_COMP": the MSFS name for a combined occlusion (R), roughness (G) and metal (B) texture.</summary>
+    public static bool IsCompName(string fileName) => BaseName(fileName).EndsWith("_COMP", StringComparison.OrdinalIgnoreCase);
+
     /// <summary>"PMDG_NG3_VC_08_ALBEDO.PNG.KTX2" → "PMDG_NG3_VC_08_ALBEDO".</summary>
     public static string BaseName(string fileName)
     {
