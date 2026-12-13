@@ -945,4 +945,55 @@
   <data name="Kofi_Tooltip" xml:space="preserve">
     <value>Opens ko-fi.com/devnull53891 in the browser</value>
   </data>
+  <data name="Mode_Overwrite" xml:space="preserve">
+    <value>Replace directly without backup</value>
+  </data>
+  <data name="Overwrite_Title" xml:space="preserve">
+    <value>Warning: no backup</value>
+  </data>
+  <data name="Overwrite_Warning" xml:space="preserve">
+    <value>The original textures are overwritten for good and cannot be restored. Use this mode only for add-ons you can download again at any time.</value>
+  </data>
+  <data name="Run_StartOverwrite" xml:space="preserve">
+    <value>Reduce and overwrite</value>
+  </data>
+  <data name="Run_StartOverwriteMods" xml:space="preserve">
+    <value>Reduce and overwrite {0} mods</value>
+  </data>
+  <data name="Dlg_ConfirmOverwrite" xml:space="preserve">
+    <value>{0} textures will be overwritten in the package – WITHOUT a backup:{1}{2}{1}{1}The originals are gone for good afterwards and cannot be restored. Continue?</value>
+  </data>
+  <data name="Dlg_ConfirmOverwriteMods" xml:space="preserve">
+    <value>{0} mods will be reduced directly ({1} textures) – WITHOUT a backup.{3}{2}{2}The originals are gone for good afterwards and cannot be restored. Continue?</value>
+  </data>
+  <data name="Dlg_OverwriteHasBackup" xml:space="preserve">
+    <value>There is a backup of this package from {0}.{1}{1}Reducing always starts from the originals: they are restored first (which uses up the backup) and then overwritten without a backup. Continue?</value>
+  </data>
+  <data name="Dlg_OverwriteSkipBackup" xml:space="preserve">
+    <value>{0} mods have a backup and are skipped. Restore them first if they should be reduced without a backup.</value>
+  </data>
+  <data name="Dlg_NothingToOverwrite" xml:space="preserve">
+    <value>All selected mods have a backup. Restore them first (&quot;Restore all&quot; or on the &quot;Backups&quot; page).</value>
+  </data>
+  <data name="Run_Overwritten_Title" xml:space="preserve">
+    <value>Overwritten.</value>
+  </data>
+  <data name="Run_Overwritten_Text" xml:space="preserve">
+    <value>{0} textures overwritten and checked, textures {1} → {2}. There is no backup.</value>
+  </data>
+  <data name="Run_OverwrittenMods_Text" xml:space="preserve">
+    <value>{0} mods overwritten and checked ({1} textures), textures {2} → {3}. There is no backup.</value>
+  </data>
+  <data name="Run_OverwrittenStatus" xml:space="preserve">
+    <value>Overwritten: {0} textures · {1} → {2}</value>
+  </data>
+  <data name="Run_OverwriteSkipped" xml:space="preserve">
+    <value>Skipped (they have a backup): {0}.</value>
+  </data>
+  <data name="Run_OverwriteCancelled" xml:space="preserve">
+    <value>Nothing was overwritten.</value>
+  </data>
+  <data name="Run_OverwriteCancelledMods" xml:space="preserve">
+    <value>Cancelled – mods already overwritten stay reduced, the others are unchanged.</value>
+  </data>
 </root>

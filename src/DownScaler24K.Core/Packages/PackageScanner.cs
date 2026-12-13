@@ -98,6 +98,8 @@ public static class PackageScanner
         foreach (var d in dir.EnumerateDirectories())
         {
             if (d.Attributes.HasFlag(FileAttributes.ReparsePoint)) { links.Add(Rel(root, d)); continue; }
+            // New files of an unfinished "replace without backup" (removed by the next run) are not part of the package.
+            if (dir.FullName == root.FullName && d.Name.Equals(Backup.PackageReplacer.OverwriteStagingFolder, StringComparison.OrdinalIgnoreCase)) continue;
             if (File.Exists(Path.Combine(d.FullName, "manifest.json"))) nested.Add(Rel(root, d));
             Walk(root, d, files, nested, links, cancel);
         }

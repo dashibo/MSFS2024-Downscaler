@@ -37,7 +37,8 @@ public sealed record TargetOption(int Value, string Title) { public override str
 public sealed record MipmapOption(bool Generate, string Title) { public override string ToString() => Title; }
 
 /// <summary>How a run writes: a copy (complete package, or an add-on mod next to the original) or replacing in place with a backup.</summary>
-public sealed record ModeOption(bool Replace, OutputContent Content, string Title) { public override string ToString() => Title; }
+/// <param name="NoBackup">Replace without backup: the originals are overwritten for good.</param>
+public sealed record ModeOption(bool Replace, OutputContent Content, string Title, bool NoBackup = false) { public override string ToString() => Title; }
 
 /// <summary>Texture list filter by mod (null = all mods).</summary>
 public sealed record ModFilterOption(ModRowViewModel? Mod, string Title) { public override string ToString() => Title; }
@@ -626,15 +627,21 @@ public sealed partial class PackageViewModel : ObservableObject
         new(false, OutputContent.CompletePackage, Strings.Mode_Copy),
         new(false, OutputContent.AddOnMod, Strings.Mode_CopyAddOn),
         new(true, OutputContent.CompletePackage, Strings.Mode_Replace),   // content is not used when replacing
+        new(true, OutputContent.CompletePackage, Strings.Mode_Overwrite, NoBackup: true),
     ];
-    [ObservableProperty, NotifyPropertyChangedFor(nameof(IsReplaceMode), nameof(IsCopyMode), nameof(RunButtonText))]
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(IsReplaceMode), nameof(IsCopyMode), nameof(IsBackupMode), nameof(IsOverwriteMode), nameof(RunButtonText))]
     private ModeOption? selectedMode;
+    /// <summary>The textures are replaced in the package itself (with or without backup).</summary>
     public bool IsReplaceMode => SelectedMode?.Replace == true;
     public bool IsCopyMode => !IsReplaceMode;
+    /// <summary>Replace with backup: the backup folder is shown and used.</summary>
+    public bool IsBackupMode => IsReplaceMode && !IsOverwriteMode;
+    /// <summary>Replace without backup: the originals are gone afterwards.</summary>
+    public bool IsOverwriteMode => SelectedMode?.NoBackup == true;
 
     public string RunButtonText => IsMulti && IncludedMods.Count(m => m.HasChanges && !(IsReplaceMode && m.HasBackup)) is > 0 and var count   // already reduced mods are skipped when replacing
-        ? Display.F(IsReplaceMode ? Strings.Run_StartReplaceMods : Strings.Run_StartMods, Display.Count(count))
-        : IsReplaceMode ? Strings.Run_StartReplace : Strings.Run_Start;
+        ? Display.F(IsOverwriteMode ? Strings.Run_StartOverwriteMods : IsReplaceMode ? Strings.Run_StartReplaceMods : Strings.Run_StartMods, Display.Count(count))
+        : IsOverwriteMode ? Strings.Run_StartOverwrite : IsReplaceMode ? Strings.Run_StartReplace : Strings.Run_Start;
 
     [ObservableProperty] private string backupRoot = "";
     [ObservableProperty] private string simStatus = "";
@@ -829,6 +836,7 @@ public sealed partial class PackageViewModel : ObservableObject
         if (Scan is null || Folder is null) return;
         RefreshSimStatus();
         if (SimRunning) { Show(Display.F(Strings.Dlg_SimRunning, string.Join(", ", SimulatorCheck.Running())), MessageBoxImage.Warning); return; }
+        if (IsOverwriteMode) { await (IsMulti ? RunOverwriteMods() : RunOverwrite()); return; }
         if (IsMulti) { await RunReplaceMods(); return; }
 
         if (ActiveBackup is { } existing)
@@ -990,6 +998,133 @@ public sealed partial class PackageViewModel : ObservableObject
         RunMessage = reread ? message : WithRereadHint(message);
         RunFinished = ok > 0 || !reread;
         _setStatus(Display.F(Strings.Run_ReplacedStatus, Display.Count(replaced), Display.Bytes(before), Display.Bytes(after)));
+    }
+
+    /// <summary>One mod, replace without backup: the originals are overwritten for good.</summary>
+    private async Task RunOverwrite()
+    {
+        if (Scan is null || Folder is null) return;
+        if (ActiveBackup is { } existing)
+        {
+            // Overwriting would leave a backup that no longer fits: start from the originals, and the backup is used up.
+            if (!Ask(Display.F(Strings.Dlg_OverwriteHasBackup, Display.DateTime(existing.Created), Environment.NewLine), MessageBoxImage.Warning)) return;
+            if (await RestoreAsync(existing, askFirst: false) != true) return;
+            string restored = Folder.RootPath;
+            if (!await OpenAsync(restored, keepChoices: true) || !StillShows(restored) || Scan is null || !HasChanges) return;
+        }
+
+        var scan = Scan;
+        var plans = _plans;
+        if (!Ask(Display.F(Strings.Dlg_ConfirmOverwrite, Display.Count(plans.Count(p => p.ChangesFile)), Environment.NewLine, scan.RootPath), MessageBoxImage.Warning)) return;
+
+        var cts = _runCancel = new CancellationTokenSource();
+        IsRunning = true;
+        RunMessage = null;
+        LastOutputPackage = null;
+        StartProgress(false);
+        string rules = RulesDescription();
+        var progress = ItemProgress([1.0], 0, scan.Title);
+        var roots = KnownBackupRoots();
+        bool done = false;
+        InfoMessage? message;
+        string status;
+        try
+        {
+            bool reports = WriteReports;
+            var result = await Task.Run(() => PackageReplacer.Overwrite(scan, plans, rules, progress, cts.Token, reports, roots), cts.Token);
+            done = true;
+            message = new InfoMessage(result.Compression.Problems.Count > 0 ? Severity.Error : Severity.Success, Strings.Run_Overwritten_Title,
+                Display.F(Strings.Run_Overwritten_Text, Display.Count(result.Replaced), Display.Bytes(result.TextureBytesBefore), Display.Bytes(result.TextureBytesAfter))
+                + CompressionText(result.Compression));
+            status = Display.F(Strings.Run_OverwrittenStatus, Display.Count(result.Replaced), Display.Bytes(result.TextureBytesBefore), Display.Bytes(result.TextureBytesAfter));
+        }
+        catch (OperationCanceledException)
+        {
+            message = new InfoMessage(Severity.Info, Strings.Run_Cancelled, Strings.Run_OverwriteCancelled);
+            status = Strings.Run_Cancelled;
+        }
+        catch (Exception ex) when (IsRunError(ex))
+        {
+            done = ex is IOException && ex.InnerException is not null;   // failed half-way during the swap: the package changed
+            message = new InfoMessage(Severity.Error, Strings.Run_Failed_Title, ex.Message);
+            status = Strings.Run_Failed_Title + " " + ex.Message;
+        }
+        finally
+        {
+            IsRunning = false;
+        }
+
+        string shown = Folder.RootPath;
+        bool reread = await OpenAsync(shown);
+        if (!StillShows(shown)) return;
+        RunMessage = reread ? message : WithRereadHint(message);
+        RunFinished = done || !reread;
+        _setStatus(status);
+    }
+
+    /// <summary>Many mods, replace without backup, one after the other. Mods with a backup are skipped.</summary>
+    private async Task RunOverwriteMods()
+    {
+        var folder = Folder!;
+        var candidates = IncludedMods.Where(m => m.HasChanges).ToList();
+        var skipped = candidates.Where(m => m.HasBackup).ToList();
+        var todo = candidates.Except(skipped).ToList();
+        if (todo.Count == 0) { Show(Strings.Dlg_NothingToOverwrite, MessageBoxImage.Information); return; }
+
+        var work = todo.Select(m => (Mod: m, Plans: m.Plans)).ToList();
+        string skipText = skipped.Count > 0 ? Environment.NewLine + Environment.NewLine + Display.F(Strings.Dlg_OverwriteSkipBackup, Display.Count(skipped.Count)) : "";
+        if (!Ask(Display.F(Strings.Dlg_ConfirmOverwriteMods, Display.Count(todo.Count), Display.Count(todo.Sum(m => m.Changing)), Environment.NewLine, skipText),
+                MessageBoxImage.Warning)) return;
+
+        var cts = _runCancel = new CancellationTokenSource();
+        IsRunning = true;
+        RunMessage = null;
+        StartProgress(true);
+        var weights = work.Select(w => WorkWeight(w.Mod.Scan, w.Plans, completeCopy: false)).ToList();
+        bool reports = WriteReports;
+        string rules = RulesDescription();
+        var roots = KnownBackupRoots();
+        int ok = 0, replaced = 0;
+        long before = 0, after = 0;
+        var failed = new List<string>();
+        bool cancelled = false, changedAny = false;
+        var compression = CompressionCheckResult.None;
+
+        try
+        {
+            for (int i = 0; i < work.Count; i++)
+            {
+                var (mod, plans) = work[i];
+                var progress = ItemProgress(weights, i, mod.Title);
+                try
+                {
+                    var r = await Task.Run(() => PackageReplacer.Overwrite(mod.Scan, plans, rules, progress, cts.Token, reports, roots), cts.Token);
+                    ok++; replaced += r.Replaced; before += r.TextureBytesBefore; after += r.TextureBytesAfter;
+                    compression = compression.Add(r.Compression);
+                }
+                catch (OperationCanceledException) { cancelled = true; break; }
+                catch (Exception ex) when (IsRunError(ex))
+                {
+                    if (ex is IOException && ex.InnerException is not null) changedAny = true;
+                    failed.Add($"{mod.Title} ({ex.Message})");
+                }
+            }
+        }
+        finally { IsRunning = false; }
+
+        string text = Display.F(Strings.Run_OverwrittenMods_Text, Display.Count(ok), Display.Count(replaced), Display.Bytes(before), Display.Bytes(after));
+        if (skipped.Count > 0) text += " " + Display.F(Strings.Run_OverwriteSkipped, string.Join(", ", skipped.Select(m => m.Title)));
+        if (failed.Count > 0) text += " " + Display.F(Strings.Run_ReplacedFailed, string.Join("; ", failed));
+        if (cancelled) text += " " + Strings.Run_OverwriteCancelledMods;
+        text += CompressionText(compression);
+        var message = new InfoMessage(failed.Count > 0 || compression.Problems.Count > 0 ? Severity.Error : cancelled ? Severity.Info : Severity.Success,
+            cancelled ? (ok > 0 ? Strings.Run_CancelledPartial : Strings.Run_Cancelled) : Strings.Run_Overwritten_Title, text);
+
+        bool reread = await OpenAsync(folder.RootPath);
+        if (!StillShows(folder.RootPath)) return;
+        RunMessage = reread ? message : WithRereadHint(message);
+        RunFinished = ok > 0 || changedAny || !reread;
+        _setStatus(Display.F(Strings.Run_OverwrittenStatus, Display.Count(replaced), Display.Bytes(before), Display.Bytes(after)));
     }
 
     private static void RememberBackupRoots(IEnumerable<string> roots)
@@ -1239,7 +1374,8 @@ public sealed partial class PackageViewModel : ObservableObject
     [RelayCommand]
     private void OpenOutput()
     {
-        string? path = IsReplaceMode
+        string? path = IsOverwriteMode ? Folder?.RootPath
+            : IsReplaceMode
             ? ActiveBackup?.Directory ?? BackupRoot.Split("; ").FirstOrDefault(Directory.Exists)
             : LastOutputPackage ?? (Folder is null ? null : IsMulti ? OutputParent : OutputRoot);
         if (path is not null && Directory.Exists(path))

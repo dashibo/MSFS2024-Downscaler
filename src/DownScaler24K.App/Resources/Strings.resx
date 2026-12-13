@@ -945,4 +945,55 @@
   <data name="Kofi_Tooltip" xml:space="preserve">
     <value>Öffnet ko-fi.com/devnull53891 im Browser</value>
   </data>
+  <data name="Mode_Overwrite" xml:space="preserve">
+    <value>Direkt ersetzen ohne Backup</value>
+  </data>
+  <data name="Overwrite_Title" xml:space="preserve">
+    <value>Achtung: kein Backup</value>
+  </data>
+  <data name="Overwrite_Warning" xml:space="preserve">
+    <value>Die Originaltexturen werden endgültig überschrieben und lassen sich nicht wiederherstellen. Nutze diesen Modus nur für Add-ons, die du jederzeit neu herunterladen kannst.</value>
+  </data>
+  <data name="Run_StartOverwrite" xml:space="preserve">
+    <value>Verkleinern und überschreiben</value>
+  </data>
+  <data name="Run_StartOverwriteMods" xml:space="preserve">
+    <value>{0} Mods verkleinern und überschreiben</value>
+  </data>
+  <data name="Dlg_ConfirmOverwrite" xml:space="preserve">
+    <value>{0} Texturen werden im Paket überschrieben – OHNE Backup:{1}{2}{1}{1}Die Originale sind danach endgültig weg und lassen sich nicht wiederherstellen. Fortfahren?</value>
+  </data>
+  <data name="Dlg_ConfirmOverwriteMods" xml:space="preserve">
+    <value>{0} Mods werden direkt verkleinert ({1} Texturen) – OHNE Backup.{3}{2}{2}Die Originale sind danach endgültig weg und lassen sich nicht wiederherstellen. Fortfahren?</value>
+  </data>
+  <data name="Dlg_OverwriteHasBackup" xml:space="preserve">
+    <value>Für dieses Paket gibt es ein Backup vom {0}.{1}{1}Verkleinert wird immer vom Original: Die Originale werden zuerst wiederhergestellt (das Backup wird dabei aufgelöst) und danach ohne Backup überschrieben. Fortfahren?</value>
+  </data>
+  <data name="Dlg_OverwriteSkipBackup" xml:space="preserve">
+    <value>{0} Mods haben ein Backup und werden übersprungen. Stelle sie zuerst wieder her, wenn sie ohne Backup verkleinert werden sollen.</value>
+  </data>
+  <data name="Dlg_NothingToOverwrite" xml:space="preserve">
+    <value>Alle ausgewählten Mods haben ein Backup. Stelle sie zuerst wieder her („Alle wiederherstellen“ oder unter „Backups“).</value>
+  </data>
+  <data name="Run_Overwritten_Title" xml:space="preserve">
+    <value>Überschrieben.</value>
+  </data>
+  <data name="Run_Overwritten_Text" xml:space="preserve">
+    <value>{0} Texturen überschrieben und geprüft, Texturen {1} → {2}. Es gibt kein Backup.</value>
+  </data>
+  <data name="Run_OverwrittenMods_Text" xml:space="preserve">
+    <value>{0} Mods überschrieben und geprüft ({1} Texturen), Texturen {2} → {3}. Es gibt kein Backup.</value>
+  </data>
+  <data name="Run_OverwrittenStatus" xml:space="preserve">
+    <value>Überschrieben: {0} Texturen · {1} → {2}</value>
+  </data>
+  <data name="Run_OverwriteSkipped" xml:space="preserve">
+    <value>Übersprungen (haben ein Backup): {0}.</value>
+  </data>
+  <data name="Run_OverwriteCancelled" xml:space="preserve">
+    <value>Es wurde nichts überschrieben.</value>
+  </data>
+  <data name="Run_OverwriteCancelledMods" xml:space="preserve">
+    <value>Abgebrochen – bereits überschriebene Mods bleiben verkleinert, die übrigen sind unverändert.</value>
+  </data>
 </root>

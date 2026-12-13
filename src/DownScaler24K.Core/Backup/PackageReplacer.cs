@@ -11,6 +11,12 @@ public sealed record ReplaceResult(BackupInfo Backup, int Replaced, long Texture
 
 public sealed record RestoreResult(int Restored, IReadOnlyList<string> Skipped, bool BackupRemoved);
 
+/// <summary>Result of "replace without backup".</summary>
+public sealed record OverwriteResult(int Replaced, long TextureBytesBefore, long TextureBytesAfter, string? ReportPath, IReadOnlyList<string> Notes)
+{
+    public CompressionCheckResult Compression { get; init; } = CompressionCheckResult.None;
+}
+
 /// <summary>
 /// Replaces textures directly in the package. All new files are written and verified first (cancellable);
 /// only then the originals are moved into the backup and the new files moved in. If a move fails, everything
@@ -170,6 +176,130 @@ public static class PackageReplacer
         {
             Compression = CompressionCheck.Run(reduce, scan.RootPath),   // the files now in the package
         };
+    }
+
+    /// <summary>Hidden folder inside the package that holds the new files while they are written ("replace without backup").</summary>
+    public const string OverwriteStagingFolder = ".downscaler24k-neu";
+
+    /// <summary>
+    /// Replaces textures directly in the package <b>without a backup</b> – the originals are gone afterwards.
+    /// All new files are written and verified first in a hidden folder inside the package (same drive, so the swap is
+    /// a rename; cancellable, the package stays untouched). Then each original is replaced in one step, and
+    /// layout.json / manifest.json follow. If a replace fails half-way, the files replaced so far stay (there is no
+    /// copy to go back to), the rest stays original and layout.json is written to match what is really in the package.
+    /// </summary>
+    public static OverwriteResult Overwrite(PackageScan scan, IReadOnlyList<TexturePlan> plans, string rulesText,
+        IProgress<ConversionProgress>? progress = null, CancellationToken cancel = default, bool writeReport = true,
+        IEnumerable<string>? knownBackupRoots = null)
+    {
+        if (SimulatorCheck.Running() is { Count: > 0 } running)
+            throw new InvalidOperationException($"{string.Join(", ", running)} läuft. Beende den Simulator, bevor Dateien im Paket überschrieben werden.");
+        // An existing backup would no longer match the package (restoring would skip every overwritten file).
+        if (knownBackupRoots is not null && BackupStore.ActiveFor(scan.RootPath, knownBackupRoots) is { } existing)
+            throw new InvalidOperationException($"Für dieses Paket gibt es ein Backup vom {existing.Created:dd.MM.yyyy HH:mm}. Stelle es zuerst wieder her.");
+
+        var reduce = plans.Where(p => p.ChangesFile).ToList();
+        if (reduce.Count == 0) throw new InvalidOperationException("Mit diesen Regeln wird keine Textur verkleinert.");
+
+        string staging = Path.Combine(scan.RootPath, OverwriteStagingFolder);
+        TryDelete(staging);   // left over from an earlier run that was killed
+        long needed = reduce.Sum(p => p.NewBytes) + 64L * 1024 * 1024;
+        if (FreeBytes(scan.RootPath) is long free && free < needed)
+            throw new IOException("Auf dem Laufwerk des Pakets ist nicht genug Platz für die neuen Texturen frei.");
+
+        var started = DateTime.Now;
+        var changed = new HashSet<string>(reduce.Select(p => p.Texture.RelativePath), StringComparer.OrdinalIgnoreCase);
+        List<string> notes;
+        string? report = null;
+
+        // Phase 1: write and verify everything new (cancellable, the package itself is untouched).
+        try
+        {
+            var dirInfo = Directory.CreateDirectory(staging);
+            dirInfo.Attributes |= FileAttributes.Hidden;
+            var work = new WorkTracker(progress, reduce.Count, reduce.Sum(p => p.Texture.FileLength));
+            work.Report();
+            PackageWriter.WriteTextures(reduce, staging, work, cancel);
+            notes = PackageWriter.Notes(scan, plans);
+            if (writeReport)
+                report = ConversionReport.Build(scan, plans, "Direkt überschrieben, ohne Backup", scan.RootPath, staging, started, notes);
+            cancel.ThrowIfCancellationRequested();
+        }
+        catch
+        {
+            TryDelete(staging);
+            throw;
+        }
+
+        if (SimulatorCheck.Running() is { Count: > 0 } runningNow)
+        {
+            TryDelete(staging);
+            throw new InvalidOperationException($"{string.Join(", ", runningNow)} wurde inzwischen gestartet. Es wurde nichts überschrieben.");
+        }
+
+        long before = reduce.Sum(p => p.Texture.FileLength);
+        long after = reduce.Sum(p => new FileInfo(Path.Combine(staging, p.Texture.RelativePath)).Length);
+
+        // Phase 2: replace the originals, one file at a time (each replace is a single rename). Not cancellable.
+        var swapped = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        Exception? failure = null;
+        foreach (var p in reduce)
+        {
+            string target = Path.Combine(scan.RootPath, p.Texture.RelativePath);
+            try
+            {
+                var existingFile = new FileInfo(target);
+                if (existingFile.Exists && existingFile.IsReadOnly) existingFile.IsReadOnly = false;
+                File.Move(Path.Combine(staging, p.Texture.RelativePath), target, overwrite: true);
+                swapped.Add(p.Texture.RelativePath);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                failure = ex;
+                break;
+            }
+        }
+
+        // layout.json and manifest.json describe what is really in the package now (all, or the part that was replaced).
+        if (swapped.Count > 0)
+        {
+            WriteReplacing(Path.Combine(scan.RootPath, LayoutJson.FileName), PackageWriter.BuildLayout(scan, swapped, scan.RootPath));
+            if (PackageWriter.UpdatedManifest(scan, swapped, scan.RootPath) is { } manifest)
+                WriteReplacing(Path.Combine(scan.RootPath, "manifest.json"), manifest);
+        }
+        TryDelete(staging);
+
+        if (failure is not null)
+            throw new IOException($"{failure.Message} {swapped.Count} von {reduce.Count} Texturen wurden überschrieben, die übrigen sind unverändert. "
+                + "layout.json passt zum jetzigen Stand.", failure);
+
+        string? reportPath = null;
+        if (report is not null)
+        {
+            // Next to the package (never inside it: the simulator would see an unknown file in the package folder).
+            string? parent = Path.GetDirectoryName(Path.GetFullPath(scan.RootPath).TrimEnd('\\'));
+            if (parent is not null)
+            {
+                reportPath = Path.Combine(parent, $"{Safe(scan.FolderName)} - {PackageWriter.ReportFileName}");
+                try { File.WriteAllText(reportPath, report, System.Text.Encoding.UTF8); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { reportPath = null; }
+            }
+        }
+
+        return new OverwriteResult(reduce.Count, before, after, reportPath, notes)
+        {
+            Compression = CompressionCheck.Run(reduce, scan.RootPath),
+        };
+    }
+
+    /// <summary>Writes a small text file next to the target first and then replaces the target in one step.</summary>
+    private static void WriteReplacing(string path, string content)
+    {
+        string temp = path + ".d24k.tmp";
+        File.WriteAllText(temp, content, LayoutJson.FileEncoding);
+        var existing = new FileInfo(path);
+        if (existing.Exists && existing.IsReadOnly) existing.IsReadOnly = false;
+        File.Move(temp, path, overwrite: true);
     }
 
     /// <summary>

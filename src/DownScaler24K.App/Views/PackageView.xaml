@@ -251,14 +251,32 @@
                             <ColumnDefinition Width="290" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <!-- Three modes: copy (complete), copy (changed files only), replace with backup -->
+                        <!-- Four modes: copy (complete), copy (add-on mod), replace with backup, replace without backup -->
                         <StackPanel Margin="0,0,16,0">
                             <TextBlock Text="{x:Static res:Strings.Mode_Label}" FontWeight="SemiBold" Margin="0,0,0,6" />
                             <ComboBox ItemsSource="{Binding ModeOptions}" SelectedItem="{Binding SelectedMode}" DisplayMemberPath="Title" HorizontalAlignment="Stretch"
                                       AutomationProperties.Name="{x:Static res:Strings.Mode_Label}" />
                         </StackPanel>
-                        <!-- Replace: backup location and simulator state -->
-                        <StackPanel Grid.Column="1" Visibility="{Binding IsReplaceMode, Converter={StaticResource BoolToVis}}">
+                        <!-- Replace without backup: a clear warning and the simulator state -->
+                        <StackPanel Grid.Column="1" Visibility="{Binding IsOverwriteMode, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="{x:Static res:Strings.Overwrite_Title}" FontWeight="SemiBold" Margin="0,0,0,6"
+                                       Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+                            <TextBlock Text="{x:Static res:Strings.Overwrite_Warning}" TextWrapping="Wrap" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+                            <TextBlock Text="{Binding SimStatus}" FontSize="12" Margin="0,6,0,0" Foreground="{DynamicResource SystemFillColorSuccessBrush}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SimRunning}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                        <!-- Replace with backup: backup location and simulator state -->
+                        <StackPanel Grid.Column="1" Visibility="{Binding IsBackupMode, Converter={StaticResource BoolToVis}}">
                             <TextBlock Text="{x:Static res:Strings.Replace_BackupFolder}" FontWeight="SemiBold" Margin="0,0,0,6" />
                             <DockPanel>
                                 <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Replace_BackupAuto}" Command="{Binding UseAutomaticBackupFolderCommand}"

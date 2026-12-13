@@ -103,7 +103,8 @@ Voreinstellungen (jede Zelle frei änderbar, Änderungen ergeben „Benutzerdefi
 ### 9. Ausgabe
 - **Kopie erzeugen:** `converted_<Name>\<Name>\…` mit identischer Ordnerstruktur; Inhalt wahlweise komplettes Paket oder nur geänderte Dateien.
 - **Direkt ersetzen mit Backup:** Originale vorher nach `DownScaler24K_Backup\<Name>\<Datum Uhrzeit>\` (gleiche Struktur, gleiches Laufwerk, schnelles Verschieben). Knopf „Wiederherstellen“.
-- In beiden Fällen wird `layout.json` neu erzeugt.
+- **Direkt ersetzen ohne Backup** (seit 1.4.0): Originale werden endgültig überschrieben. Rote Warnung und Rückfrage (Standard „Nein“); neue Dateien werden zuerst in `<Paket>\.downscaler24k-neu` geschrieben und geprüft, dann einzeln ersetzt. Pakete mit Backup werden erst wiederhergestellt (ein Mod) oder übersprungen (viele Mods).
+- In allen Fällen wird `layout.json` neu erzeugt.
 
 ### 10. Sicherheit
 - Läuft MSFS 2020 oder 2024, ist „Direkt ersetzen“ gesperrt.

@@ -1,6 +1,6 @@
 # DownScaler24K – by kobiwaldi
 
-**Version 1.3.2** · Windows 10/11 (64-bit) · for Microsoft Flight Simulator 2024 and 2020
+**Version 1.4.0** · Windows 10/11 (64-bit) · for Microsoft Flight Simulator 2024 and 2020
 
 DownScaler24K makes the textures of your add-ons smaller – for example from 8K or 4K down to 2K – so the simulator needs less VRAM, loads faster and stutters less. It works on MSFS 2024 textures (KTX2) and MSFS 2020 textures (DDS).
 
@@ -52,6 +52,7 @@ Settings are stored in `%AppData%\DownScaler24K`. They and your backups are kept
      - If the output folder already exists, the app refuses to start and shows this in red.
    - **Copy – as add-on mod** – a separate mod `zzz-downscaler24k-<Name>` that you put **next to** the original (Community folder or Addon Linker). It contains only the reduced textures with their `.json`/`.FLAGS` files, its own `layout.json` and a `manifest.json` that depends on the original and loads after it. The original stays unchanged and active; switch the mod on or off to compare. **After an update of the original, create the add-on mod again** – otherwise it covers new textures with old ones.
    - **Replace directly with backup** – the textures are replaced in place; the originals go into a backup and can be restored at any time on the *Backups* page.
+   - **Replace directly without backup** – the textures are replaced in place and the originals are **overwritten for good**; nothing can be restored. Use it only for add-ons you can download again. The app shows a red warning and asks before it starts. All new files are written and checked first, so a cancelled run leaves the add-on untouched. Add-ons that already have a backup are restored first (single add-on, after asking) or skipped (many add-ons).
 5. Click **Reduce**. You see the overall progress, the remaining time, the progress of the current add-on and the full path of every file being worked on. At the end, a summary shows what was done – every written file is checked.
 
 If something is still missing (no preset chosen, no add-on ticked, output folder exists), clicking **Reduce** lists it and marks the controls concerned with a red **\***. If there is simply nothing to reduce with your choice, the button stays grey.
@@ -105,6 +106,15 @@ DownScaler24K is free, without ads and without collecting data. If it saves you 
 ---
 
 ## Changelog
+
+### v1.4.0 – 13 December 2026
+
+**New**
+- Fourth mode **"Replace directly without backup"**: the textures are replaced in place and the originals are overwritten for good – no backup, no restore, no extra disk space for the originals.
+  - A red warning is shown as soon as the mode is chosen, and the app asks before it starts (preselected: *No*).
+  - All new files are written and checked first; a cancelled run leaves the add-on untouched. Then each original is replaced in one step, and `layout.json` / `manifest.json` are updated.
+  - If replacing stops half-way (for example a locked file), the files replaced so far stay reduced, the rest stays original, and `layout.json` matches what is really in the add-on.
+  - Not while the simulator is running. Add-ons with an existing backup are restored first (single add-on, after asking) or skipped (many add-ons).
 
 ### v1.3.2 – 11 December 2026
 

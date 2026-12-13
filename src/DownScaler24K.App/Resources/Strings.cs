@@ -324,4 +324,21 @@ public static class Strings
     public static string About_Project => Get();
     public static string Kofi_Button => Get();
     public static string Kofi_Tooltip => Get();
+    public static string Mode_Overwrite => Get();
+    public static string Overwrite_Title => Get();
+    public static string Overwrite_Warning => Get();
+    public static string Run_StartOverwrite => Get();
+    public static string Run_StartOverwriteMods => Get();
+    public static string Dlg_ConfirmOverwrite => Get();
+    public static string Dlg_ConfirmOverwriteMods => Get();
+    public static string Dlg_OverwriteHasBackup => Get();
+    public static string Dlg_OverwriteSkipBackup => Get();
+    public static string Dlg_NothingToOverwrite => Get();
+    public static string Run_Overwritten_Title => Get();
+    public static string Run_Overwritten_Text => Get();
+    public static string Run_OverwrittenMods_Text => Get();
+    public static string Run_OverwrittenStatus => Get();
+    public static string Run_OverwriteSkipped => Get();
+    public static string Run_OverwriteCancelled => Get();
+    public static string Run_OverwriteCancelledMods => Get();
 }
